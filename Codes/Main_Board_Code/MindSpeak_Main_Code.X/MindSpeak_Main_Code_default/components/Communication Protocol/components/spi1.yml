@@ -1,6 +1,6 @@
 configVersion: 1.0.0
 componentName: spi1
-coreVersion: 5.9.0
+coreVersion: 5.9.2
 device: PIC32MX250F128B
 library: []
 dependency:
@@ -76,7 +76,7 @@ data:
       children:
       - children:
         - attributes:
-            value: '1000000'
+            value: '110000'
           type: User
         type: Values
       type: Integer
@@ -88,7 +88,7 @@ data:
       - children:
         - attributes:
             id: spi1
-            value: '23'
+            value: '217'
           type: Dynamic
         type: Values
       type: Integer
@@ -150,6 +150,9 @@ data:
             id: spi1
             value: '4294967295'
           type: Dynamic
+        - attributes:
+            value: '4294967295'
+          type: User
         type: Values
       type: Hex
     SPI_ERROR_NAME:

@@ -59,14 +59,21 @@
 void GPIO_Initialize ( void )
 {
     /* PORTA Initialization */
+    ANSELACLR = 0x3; /* Digital Mode Enable */
 
     /* PORTB Initialization */
+    LATB = 0x400; /* Initial Latch Value */
+    TRISBCLR = 0x400; /* Direction Control */
+    ANSELBCLR = 0xc000; /* Digital Mode Enable */
 
 
 
     /* PPS Input Remapping */
+    SDI1R = 3;
 
     /* PPS Output Remapping */
+    RPA1R = 3;
+    RPB15R = 3;
 
 
 }

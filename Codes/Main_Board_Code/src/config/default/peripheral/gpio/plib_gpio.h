@@ -62,6 +62,41 @@
 // *****************************************************************************
 
 
+/*** Macros for GPIO_RA0_DRDY pin ***/
+#define GPIO_RA0_DRDY_Set()               (LATASET = (1<<0))
+#define GPIO_RA0_DRDY_Clear()             (LATACLR = (1<<0))
+#define GPIO_RA0_DRDY_Toggle()            (LATAINV= (1<<0))
+#define GPIO_RA0_DRDY_OutputEnable()      (TRISACLR = (1<<0))
+#define GPIO_RA0_DRDY_InputEnable()       (TRISASET = (1<<0))
+#define GPIO_RA0_DRDY_Get()               ((PORTA >> 0) & 0x1)
+#define GPIO_RA0_DRDY_GetLatch()          ((LATA >> 0) & 0x1)
+#define GPIO_RA0_DRDY_PIN                  GPIO_PIN_RA0
+
+/*** Macros for GPIO_RB10_ADC_RESET pin ***/
+#define GPIO_RB10_ADC_RESET_Set()               (LATBSET = (1<<10))
+#define GPIO_RB10_ADC_RESET_Clear()             (LATBCLR = (1<<10))
+#define GPIO_RB10_ADC_RESET_Toggle()            (LATBINV= (1<<10))
+#define GPIO_RB10_ADC_RESET_OutputEnable()      (TRISBCLR = (1<<10))
+#define GPIO_RB10_ADC_RESET_InputEnable()       (TRISBSET = (1<<10))
+#define GPIO_RB10_ADC_RESET_Get()               ((PORTB >> 10) & 0x1)
+#define GPIO_RB10_ADC_RESET_GetLatch()          ((LATB >> 10) & 0x1)
+#define GPIO_RB10_ADC_RESET_PIN                  GPIO_PIN_RB10
+
+/*** Macros for SPI1_RB11_MISO pin ***/
+#define SPI1_RB11_MISO_Get()               ((PORTB >> 11) & 0x1)
+#define SPI1_RB11_MISO_GetLatch()          ((LATB >> 11) & 0x1)
+#define SPI1_RB11_MISO_PIN                  GPIO_PIN_RB11
+
+/*** Macros for SPI1_RB14_SCLK pin ***/
+#define SPI1_RB14_SCLK_Get()               ((PORTB >> 14) & 0x1)
+#define SPI1_RB14_SCLK_GetLatch()          ((LATB >> 14) & 0x1)
+#define SPI1_RB14_SCLK_PIN                  GPIO_PIN_RB14
+
+/*** Macros for SPI1_RB15_CS1 pin ***/
+#define SPI1_RB15_CS1_Get()               ((PORTB >> 15) & 0x1)
+#define SPI1_RB15_CS1_GetLatch()          ((LATB >> 15) & 0x1)
+#define SPI1_RB15_CS1_PIN                  GPIO_PIN_RB15
+
 
 // *****************************************************************************
 /* GPIO Port

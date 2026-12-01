@@ -43,9 +43,7 @@ int main ( void )
     {
         /* Maintain state machines of all polled MPLAB Harmony modules. */
         SYS_Tasks ( );
-        SPI1_Write("Moatasem", 9);
-        SPI1_Write("Omar", 5);
-
+        
     }
 
     /* Execution should not come here during normal operation */
