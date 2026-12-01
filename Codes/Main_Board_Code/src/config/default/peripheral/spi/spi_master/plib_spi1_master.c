@@ -82,7 +82,7 @@ void SPI1_Initialize ( void )
     IFS1CLR = 0x40;
 
     /* BAUD Rate register Setup */
-    SPI1BRG = 23;
+    SPI1BRG = 217;
 
     /* CLear the Overflow */
     SPI1STATCLR = _SPI1STAT_SPIROV_MASK;

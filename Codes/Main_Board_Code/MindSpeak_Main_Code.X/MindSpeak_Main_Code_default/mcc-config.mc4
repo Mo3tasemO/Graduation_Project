@@ -1,6 +1,6 @@
 configVersion: 1.0.0
-coreVersion: 5.9.0
-spaHostVersion: 1.3.0
+coreVersion: 5.9.2
+spaHostVersion: 1.3.1
 device: PIC32MX250F128B
 deviceLibrary: {}
 groupModules:
@@ -21,7 +21,7 @@ generatedFileHashHistoryMap:
 - file: ..\src\config\default\initialization.c
   hash: e7e5333e7bfe250c9c0c5b363be8267d5d0ed731b4bc5d9d6586d745fb427508
 - file: ..\src\config\default\interrupts.c
-  hash: 09679e0f83f3c07069ff2503ce67a70a537c459355f18efde8ddb0ade6382a7c
+  hash: 9a1d85f712045ef48cc8e1b66c9834652f0742023598da5d73390f218748d756
 - file: ..\src\config\default\interrupts.h
   hash: 87f8dfb2418be8145f95a8200999f2340ad334e623e0c7417f15662db0dc9985
 - file: ..\src\config\default\p32MX250F128B.ld
@@ -31,15 +31,15 @@ generatedFileHashHistoryMap:
 - file: ..\src\config\default\peripheral\clk\plib_clk.h
   hash: 35384f2e13e59b7190bf77f6996baf3ea2377ec42df94979a6f793326def5255
 - file: ..\src\config\default\peripheral\evic\plib_evic.c
-  hash: 977abe06d7db70842883f61c186b0d712d619987ff373409b76e5d1eb45954f1
+  hash: b383be2e43bc91714c73872d7d30bab417565e447434524b59d752b2b82b3399
 - file: ..\src\config\default\peripheral\evic\plib_evic.h
   hash: 65ddf691b7fbc1fcd57a07a93a4442732effb8c53fc7ceca4464dade923f80f8
 - file: ..\src\config\default\peripheral\gpio\plib_gpio.c
-  hash: 9a10012d9287b7b61726f5e399345524bd0c438b151cd98bf858a619b70e7add
+  hash: 0a551d6b7bea58f98792123888aca03c7d03657e2740f7f23d600bc2e3c6e561
 - file: ..\src\config\default\peripheral\gpio\plib_gpio.h
-  hash: dfa0f6a69e32c599555d0ebea5cca4a9f32436dec6ecfad8e1f7887fed550581
+  hash: 71245a95eee3fca216eea6d99dbd1624a3801d78723b972b3f6fa40debde551f
 - file: ..\src\config\default\peripheral\spi\spi_master\plib_spi1_master.c
-  hash: 43be60360856de75b1df0e4027960bbfdd94169dae14c70ef9060903f0de475d
+  hash: 1e677d5371b8e6e21f2a47689c6196cd135fbe1ce03178151c4da0021a467478
 - file: ..\src\config\default\peripheral\spi\spi_master\plib_spi1_master.h
   hash: e022deaa6bc614442c072622acf6a7ebb292ba4db067510bd6e37af805bea226
 - file: ..\src\config\default\peripheral\spi\spi_master\plib_spi_master_common.h

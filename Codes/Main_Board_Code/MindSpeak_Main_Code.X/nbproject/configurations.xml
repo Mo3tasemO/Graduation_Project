@@ -33,6 +33,12 @@
           <itemPath>../src/config/default/interrupts.h</itemPath>
         </logicalFolder>
       </logicalFolder>
+      <logicalFolder name="HAL_LAYER" displayName="HAL_LAYER" projectFiles="true">
+        <logicalFolder name="ADS1299" displayName="ADS1299" projectFiles="true">
+          <itemPath>HAL_LAYER/ADS1299/HAL_ADS1299_CFG.h</itemPath>
+          <itemPath>HAL_LAYER/ADS1299/HAL_ADS1299.h</itemPath>
+        </logicalFolder>
+      </logicalFolder>
       <itemPath>Application.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
@@ -42,12 +48,14 @@
                      displayName="MindSpeak_Main_Code_default"
                      projectFiles="true">
         <logicalFolder name="components" displayName="components" projectFiles="true">
-          <logicalFolder name="SPI" displayName="SPI" projectFiles="true">
+          <logicalFolder name="Communication Protocol"
+                         displayName="Communication Protocol"
+                         projectFiles="true">
             <logicalFolder name="components" displayName="components" projectFiles="true">
-              <itemPath>MindSpeak_Main_Code_default/components/SPI/components/spi1.yml</itemPath>
-              <itemPath>MindSpeak_Main_Code_default/components/SPI/components/uart1.yml</itemPath>
+              <itemPath>MindSpeak_Main_Code_default/components/Communication Protocol/components/uart1.yml</itemPath>
+              <itemPath>MindSpeak_Main_Code_default/components/Communication Protocol/components/spi1.yml</itemPath>
             </logicalFolder>
-            <itemPath>MindSpeak_Main_Code_default/components/SPI/SPI.yml</itemPath>
+            <itemPath>MindSpeak_Main_Code_default/components/Communication Protocol/Communication Protocol.yml</itemPath>
           </logicalFolder>
           <itemPath>MindSpeak_Main_Code_default/components/core.yml</itemPath>
           <itemPath>MindSpeak_Main_Code_default/components/dfp.yml</itemPath>
@@ -101,9 +109,17 @@
           <itemPath>../src/config/default/exceptions.c</itemPath>
         </logicalFolder>
       </logicalFolder>
+      <logicalFolder name="HAL_LAYER" displayName="HAL_LAYER" projectFiles="true">
+        <logicalFolder name="ADS1299" displayName="ADS1299" projectFiles="true">
+          <itemPath>HAL_LAYER/ADS1299/HAL_ADS1299.c</itemPath>
+        </logicalFolder>
+      </logicalFolder>
       <itemPath>../src/main.c</itemPath>
     </logicalFolder>
   </logicalFolder>
+  <sourceRootList>
+    <Elem>HAL_LAYER</Elem>
+  </sourceRootList>
   <projectmakefile>Makefile</projectmakefile>
   <confs>
     <conf name="default" type="2">
@@ -150,6 +166,7 @@
       <C32>
         <property key="additional-warnings" value="false"/>
         <property key="addresss-attribute-use" value="false"/>
+        <property key="appendMe" value=""/>
         <property key="cast-align" value="false"/>
         <property key="code-model" value="default"/>
         <property key="const-model" value="default"/>
@@ -227,6 +244,7 @@
         <property key="additional-options-use-response-files" value="false"/>
         <property key="additional-options-write-sla" value="false"/>
         <property key="allocate-dinit" value="false"/>
+        <property key="appendMe" value=""/>
         <property key="code-dinit" value="false"/>
         <property key="ebase-addr" value=""/>
         <property key="enable-check-sections" value="false"/>
@@ -272,6 +290,7 @@
       <C32CPP>
         <property key="additional-warnings" value="false"/>
         <property key="addresss-attribute-use" value="false"/>
+        <property key="appendMe" value=""/>
         <property key="check-new" value="false"/>
         <property key="eh-specs" value="true"/>
         <property key="enable-app-io" value="false"/>

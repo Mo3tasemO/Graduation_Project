@@ -80,7 +80,7 @@ void __attribute__((used)) __ISR(_SPI_1_VECTOR, ipl1SOFT) SPI_1_Handler (void)
     SPI_1_InterruptHandler();
 }
 
-void __attribute__((used)) __ISR(_UART_1_VECTOR, ipl1SOFT) UART_1_Handler (void)
+void __attribute__((used)) __ISR(_UART_1_VECTOR, ipl2SOFT) UART_1_Handler (void)
 {
     UART_1_InterruptHandler();
 }

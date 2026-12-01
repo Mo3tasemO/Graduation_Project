@@ -57,7 +57,7 @@ void EVIC_Initialize( void )
 
     /* Set up priority and subpriority of enabled interrupts */
     IPC7SET = 0x4000000U | 0x0U;  /* SPI_1:  Priority 1 / Subpriority 0 */
-    IPC8SET = 0x4U | 0x0U;  /* UART_1:  Priority 1 / Subpriority 0 */
+    IPC8SET = 0x8U | 0x0U;  /* UART_1:  Priority 2 / Subpriority 0 */
 
 
 }

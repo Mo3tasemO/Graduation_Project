@@ -10,5 +10,15 @@
 
 #include "pic32m_builtins.h"
 #include "device.h"
+#include "HAL_LAYER/ADS1299/HAL_ADS1299.h"
+
+
+
+
+
+
+
+
+
 #endif	/* APPLICATION_H */
 
