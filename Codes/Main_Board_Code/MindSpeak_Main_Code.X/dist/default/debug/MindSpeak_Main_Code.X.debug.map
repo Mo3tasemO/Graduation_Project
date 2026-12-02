@@ -5,99 +5,97 @@ Optional file libmchp_peripheral_32MX250F128B.a not found
 Archive member included to satisfy reference by file (symbol)
 
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o (_on_reset)
+                              C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o (_on_reset)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o (_on_bootstrap)
+                              C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o (_on_bootstrap)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-nmi-handler.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o (_nmi_handler)
+                              C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o (_nmi_handler)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(pic32_data_init_core.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o (__pic32_data_init)
+                              C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o (__pic32_data_init)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(general-exception.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o (_general_exception_context)
+                              C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o (_general_exception_context)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector0.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_0)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_0)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector1.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_1)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_1)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector2.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_2)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_2)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector3.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_3)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_3)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector4.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_4)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_4)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector5.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_5)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_5)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector6.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_6)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_6)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector7.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_7)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_7)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector8.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_8)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_8)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector9.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_9)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_9)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector10.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_10)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_10)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector11.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_11)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_11)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector12.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_12)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_12)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector13.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_13)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_13)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector14.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_14)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_14)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector15.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_15)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_15)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector16.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_16)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_16)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector17.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_17)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_17)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector18.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_18)
-C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector19.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_19)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_18)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector20.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_20)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_20)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector21.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_21)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_21)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector22.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_22)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_22)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector23.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_23)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_23)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector24.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_24)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_24)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector25.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_25)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_25)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector26.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_26)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_26)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector27.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_27)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_27)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector28.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_28)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_28)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector29.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_29)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_29)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector30.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_30)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_30)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector33.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_33)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_33)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector34.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_34)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_34)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector35.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_35)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_35)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector36.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_36)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_36)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector37.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_37)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_37)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector38.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_38)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_38)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector39.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_39)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_39)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector40.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_40)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_40)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector41.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_41)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_41)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector42.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_42)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_42)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector43.o)
-                              C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o (__vector_dispatch_43)
+                              C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o (__vector_dispatch_43)
 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
                               C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector0.o) (_DefaultInterrupt)
 
@@ -116,34 +114,36 @@ section                    address  length [bytes]      (dec)  Description
 .text.SPI1_TX_Interrupt 0x9d000310          0x15c         348   
 .text.UART1_TX_Interrup 0x9d00046c          0x12c         300   
 .text.UART1_RX_Interrup 0x9d000598          0x128         296   
-.text.SPI_1_Handler     0x9d0006c0          0x120         288   
-.text.UART_1_Handler    0x9d0007e0          0x120         288   
-.text.general_exception 0x9d000900           0xdc         220   
-.text.UART_1_InterruptH 0x9d0009dc           0x98         152   
-.text.SPI1_Initialize   0x9d000a74           0x88         136   
-.text.UART1_Initialize  0x9d000afc           0x84         132   
-.text                   0x9d000b80           0x7c         124  App's exec code 
-.text.UART1_ErrorClear  0x9d000bfc           0x74         116   
-.text.CLK_Initialize    0x9d000c70           0x70         112   
-.text.UART1_FAULT_Inter 0x9d000ce0           0x70         112   
-.text.SPI_1_InterruptHa 0x9d000d50           0x6c         108   
-.text.SYS_Initialize    0x9d000dbc           0x6c         108   
-.text.main_entry        0x9d000e28           0x54          84   
-.text.GPIO_Initialize   0x9d000e7c           0x4c          76   
-.vector_default         0x9d000ec8           0x48          72   
-.text                   0x9d000f10           0x44          68  App's exec code 
-.text.EVIC_Initialize   0x9d000f54           0x2c          44   
-.dinit                  0x9d000f80           0x20          32   
-.text._general_exceptio 0x9d000fa0           0x1c          28   
-.text._bootstrap_except 0x9d000fbc           0x1c          28   
-.MIPS.abiflags          0x9d000fd8           0x18          24   
-.text.main              0x9d000ff0           0x18          24   
-.text                   0x9d001008           0x30          48  App's exec code 
-.rodata                 0x9d001038           0x14          20  Read-only const 
-.text.__exception_handl 0x9d00104c            0xc          12   
-.text._on_reset         0x9d001058            0x8           8   
-.text._on_bootstrap     0x9d001060            0x8           8   
-      Total kseg0_program_mem used  :      0x1068        4200  3.3% of 0x1f000
+.text.EXTERNAL_4_Handle 0x9d0006c0          0x120         288   
+.text.SPI_1_Handler     0x9d0007e0          0x120         288   
+.text.UART_1_Handler    0x9d000900          0x120         288   
+.text.general_exception 0x9d000a20           0xdc         220   
+.text.UART_1_InterruptH 0x9d000afc           0x98         152   
+.text.SPI1_Initialize   0x9d000b94           0x88         136   
+.text.UART1_Initialize  0x9d000c1c           0x84         132   
+.text                   0x9d000ca0           0x7c         124  App's exec code 
+.text.UART1_ErrorClear  0x9d000d1c           0x74         116   
+.text.CLK_Initialize    0x9d000d90           0x70         112   
+.text.UART1_FAULT_Inter 0x9d000e00           0x70         112   
+.text.SPI_1_InterruptHa 0x9d000e70           0x6c         108   
+.text.SYS_Initialize    0x9d000edc           0x6c         108   
+.text.GPIO_Initialize   0x9d000f48           0x54          84   
+.text.main_entry        0x9d000f9c           0x54          84   
+.vector_default         0x9d000ff0           0x48          72   
+.text                   0x9d001038           0x44          68  App's exec code 
+.text.EVIC_Initialize   0x9d00107c           0x3c          60   
+.text.EXTERNAL_4_Interr 0x9d0010b8           0x3c          60   
+.dinit                  0x9d0010f4           0x30          48   
+.text._general_exceptio 0x9d001124           0x1c          28   
+.text._bootstrap_except 0x9d001140           0x1c          28   
+.MIPS.abiflags          0x9d001160           0x18          24   
+.text.main              0x9d001178           0x18          24   
+.text                   0x9d001190           0x30          48  App's exec code 
+.rodata                 0x9d0011c0           0x14          20  Read-only const 
+.text.__exception_handl 0x9d0011d4            0xc          12   
+.text._on_reset         0x9d0011e0            0x8           8   
+.text._on_bootstrap     0x9d0011e8            0x8           8   
+      Total kseg0_program_mem used  :      0x11ec        4588  3.6% of 0x1f000
 
 Exception-Memory Usage 
 section                    address  length [bytes]      (dec)  Description
@@ -203,7 +203,7 @@ section                    address  length [bytes]      (dec)  Description
 .dbg_excpt              0xbfc00480            0x8           8   
          Total kseg1_boot_mem used  :       0x164         356  30.5% of 0x490
         --------------------------------------------------------------------------
-         Total Program Memory used  :      0x133c        4924  3.7% of 0x20490
+         Total Program Memory used  :      0x14c0        5312  4.0% of 0x20490
         --------------------------------------------------------------------------
 
 
@@ -211,19 +211,20 @@ Data-Memory Usage
 section                    address  length [bytes]      (dec)  Description
 -------                 ----------  -------------------------  -----------
 .dbg_data               0xa0000000          0x200         512  Memory reserved for debugger exec 
-.bss.uart1Obj           0xa0000200           0x34          52   
-.bss.spi1Obj            0xa0000234           0x28          40   
-         Total kseg0/kseg1 data_mem used  :       0x25c         604  1.8% of 0x8000
+.sbss                   0xa0000200            0x8           8  Small uninit data 
+.bss.uart1Obj           0xa0000208           0x34          52   
+.bss.spi1Obj            0xa000023c           0x28          40   
+         Total kseg0/kseg1 data_mem used  :       0x264         612  1.9% of 0x8000
         --------------------------------------------------------------------------
-            Total Data Memory used  :       0x25c         604  1.8% of 0x8000
+            Total Data Memory used  :       0x264         612  1.9% of 0x8000
         --------------------------------------------------------------------------
 
 
 Dynamic Data-Memory Reservation
 section                    address  length [bytes]      (dec)  Description
 -------                 ----------  -------------------------  -----------
-heap                    0xa0000260          0x200         512  Reserved for heap 
-stack                   0xa0000478         0x7b80       31616  Reserved for stack 
+heap                    0xa0000268          0x200         512  Reserved for heap 
+stack                   0xa0000480         0x7b78       31608  Reserved for stack 
 
         --------------------------------------------------------------------------
 
@@ -233,18 +234,18 @@ Microchip PIC32 Memory-Usage Report By Module
 --------------------------------------------------------------------------------
         1376           0          40        1416         588    plib_spi1_master.o     build/default/debug/_ext/298189674/plib_spi1_master.o
         1108           0          52        1160         488    plib_uart1.o           build/default/debug/_ext/1865657120/plib_uart1.o
-         592           0           0         592         250    interrupts.o           build/default/debug/_ext/1171490990/interrupts.o
-         448           0           0         448         1c0    ccH6ugXk.o             C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
+         888           0           0         888         378    interrupts.o           build/default/debug/_ext/1171490990/interrupts.o
+         448           0           0         448         1c0    cceOhD3t.o             C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
          220           0           0         220          dc    general-exception.o    libpic32.a
          144           0           0         144          90    pic32_data_init_core.o libpic32.a
          136           0           0         136          88    plib_clk.o             build/default/debug/_ext/60165520/plib_clk.o
+         120           0           8         128          80    plib_evic.o            build/default/debug/_ext/1865200349/plib_evic.o
          124           0           0         124          7c    initialization.o       build/default/debug/_ext/1171490990/initialization.o
-          76           0           0          76          4c    plib_gpio.o            build/default/debug/_ext/1865254177/plib_gpio.o
+          84           0           0          84          54    plib_gpio.o            build/default/debug/_ext/1865254177/plib_gpio.o
           72           0           0          72          48    defaultinterrupt.o     libpic32.a
           68           0           0          68          44    pic32_software_reset.o C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\pic32_software_reset.o
           56           0           0          56          38    exceptions.o           build/default/debug/_ext/1171490990/exceptions.o
-          44           0           0          44          2c    plib_evic.o            build/default/debug/_ext/1865200349/plib_evic.o
-          32           0           0          32          20    data_init              data_init
+          48           0           0          48          30    data_init              data_init
           24           0           0          24          18    pic32_data_init_clear.olibpic32.a
           24           0           0          24          18    default-nmi-handler.o  libpic32.a
           24           0           0          24          18    main.o                 build/default/debug/_ext/1360937237/main.o
@@ -256,15 +257,14 @@ Microchip PIC32 Memory-Usage Report By Module
            8           0           0           8           8    vector22.o             libpic32.a
            8           0           0           8           8    vector21.o             libpic32.a
            8           0           0           8           8    vector20.o             libpic32.a
-           8           0           0           8           8    vector19.o             libpic32.a
            8           0           0           8           8    vector18.o             libpic32.a
            8           0           0           8           8    vector17.o             libpic32.a
            8           0           0           8           8    vector16.o             libpic32.a
            8           0           0           8           8    vector15.o             libpic32.a
            8           0           0           8           8    vector14.o             libpic32.a
            8           0           0           8           8    vector13.o             libpic32.a
+           8           0           0           8           8    vector12.o             libpic32.a
            8           0           0           8           8    vector26.o             libpic32.a
-           8           0           0           8           8    vector11.o             libpic32.a
            8           0           0           8           8    vector10.o             libpic32.a
            8           0           0           8           8    vector9.o              libpic32.a
            8           0           0           8           8    vector8.o              libpic32.a
@@ -283,11 +283,11 @@ Microchip PIC32 Memory-Usage Report By Module
            8           0           0           8           8    default-on-reset.o     libpic32.a
            8           0           0           8           8    vector35.o             libpic32.a
            8           0           0           8           8    vector28.o             libpic32.a
-           8           0           0           8           8    vector12.o             libpic32.a
+           8           0           0           8           8    vector11.o             libpic32.a
            8           0           0           8           8    vector39.o             libpic32.a
            8           0           0           8           8    vector36.o             libpic32.a
-           8           0           0           8           8    vector43.o             libpic32.a
            8           0           0           8           8    vector29.o             libpic32.a
+           8           0           0           8           8    vector43.o             libpic32.a
            8           0           0           8           8    vector37.o             libpic32.a
            8           0           0           8           8    vector38.o             libpic32.a
            8           0           0           8           8    vector42.o             libpic32.a
@@ -295,7 +295,7 @@ Microchip PIC32 Memory-Usage Report By Module
            8           0           0           8           8    vector40.o             libpic32.a
            0           0        2408        2408         968    misc                   misc
 --------------------------------------------------------------------------------
-        4932           0        2500        7432        1d08    dist/default/debug/MindSpeak_Main_Code.X.debug.elf
+        5320           0        2508        7828        1e94    dist/default/debug/MindSpeak_Main_Code.X.debug.elf
 
 
 Discarded input sections
@@ -310,7 +310,7 @@ Discarded input sections
  .reginfo       0x00000000       0x18 build/default/debug/_ext/1865200349/plib_evic.o
  .MIPS.abiflags
                 0x00000000       0x18 build/default/debug/_ext/1865200349/plib_evic.o
- .pdr           0x00000000      0x180 build/default/debug/_ext/1865200349/plib_evic.o
+ .pdr           0x00000000      0x200 build/default/debug/_ext/1865200349/plib_evic.o
  .text.EVIC_SourceEnable
                 0x00000000       0x28 build/default/debug/_ext/1865200349/plib_evic.o
  .text.EVIC_SourceDisable
@@ -333,6 +333,12 @@ Discarded input sections
                 0x00000000       0x58 build/default/debug/_ext/1865200349/plib_evic.o
  .text.EVIC_INT_SourceRestore
                 0x00000000       0x2c build/default/debug/_ext/1865200349/plib_evic.o
+ .text.EVIC_ExternalInterruptEnable
+                0x00000000       0x10 build/default/debug/_ext/1865200349/plib_evic.o
+ .text.EVIC_ExternalInterruptDisable
+                0x00000000       0x10 build/default/debug/_ext/1865200349/plib_evic.o
+ .text.EVIC_ExternalInterruptCallbackRegister
+                0x00000000       0x24 build/default/debug/_ext/1865200349/plib_evic.o
  .text          0x00000000        0x0 build/default/debug/_ext/1865254177/plib_gpio.o
  .data          0x00000000        0x0 build/default/debug/_ext/1865254177/plib_gpio.o
  .bss           0x00000000        0x0 build/default/debug/_ext/1865254177/plib_gpio.o
@@ -443,7 +449,7 @@ Discarded input sections
  .reginfo       0x00000000       0x18 build/default/debug/_ext/1171490990/interrupts.o
  .MIPS.abiflags
                 0x00000000       0x18 build/default/debug/_ext/1171490990/interrupts.o
- .pdr           0x00000000       0x80 build/default/debug/_ext/1171490990/interrupts.o
+ .pdr           0x00000000       0xc0 build/default/debug/_ext/1171490990/interrupts.o
  .text          0x00000000        0x0 build/default/debug/_ext/1171490990/exceptions.o
  .data          0x00000000        0x0 build/default/debug/_ext/1171490990/exceptions.o
  .bss           0x00000000        0x0 build/default/debug/_ext/1171490990/exceptions.o
@@ -451,6 +457,43 @@ Discarded input sections
  .MIPS.abiflags
                 0x00000000       0x18 build/default/debug/_ext/1171490990/exceptions.o
  .pdr           0x00000000       0x40 build/default/debug/_ext/1171490990/exceptions.o
+ .text          0x00000000        0x0 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .data          0x00000000        0x0 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .bss           0x00000000        0x0 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .reginfo       0x00000000       0x18 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .MIPS.abiflags
+                0x00000000       0x18 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .pdr           0x00000000      0x140 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .text.ADS1299_INIT
+                0x00000000        0x8 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .text.ADS1299_DEINIT
+                0x00000000        0x8 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .text.ADS1299_START_CONV
+                0x00000000        0x8 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .text.ADS1299_SEND_COMMAND
+                0x00000000        0x8 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .text.ADS1299_WRITE_REGISTER_COMMAND
+                0x00000000        0x8 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .text.ADS1299_READ_COMMAND
+                0x00000000        0x8 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .text.ADS1299_READ_DATA
+                0x00000000        0x8 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .text.ADS1299_STOP_CONV
+                0x00000000        0x8 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .text.ADS1299_RESET_CHIP
+                0x00000000        0x8 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .text.ADS1299_CONV_STATUS
+                0x00000000        0x8 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .debug_frame   0x00000000       0xb0 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .debug_info    0x00000000      0x5dc build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .debug_abbrev  0x00000000      0x111 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .debug_loc     0x00000000      0x1e6 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .debug_aranges
+                0x00000000       0x68 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .debug_ranges  0x00000000       0x58 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .debug_line    0x00000000      0x1dd build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .debug_str     0x00000000      0x6b4 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .comment       0x00000000       0x36 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
  .text          0x00000000        0x0 build/default/debug/_ext/1360937237/main.o
  .data          0x00000000        0x0 build/default/debug/_ext/1360937237/main.o
  .bss           0x00000000        0x0 build/default/debug/_ext/1360937237/main.o
@@ -458,46 +501,28 @@ Discarded input sections
  .MIPS.abiflags
                 0x00000000       0x18 build/default/debug/_ext/1360937237/main.o
  .pdr           0x00000000       0x20 build/default/debug/_ext/1360937237/main.o
- .text          0x00000000        0x0 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
- .data          0x00000000        0x0 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
- .bss           0x00000000        0x0 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
- .reginfo       0x00000000       0x18 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .text          0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
+ .data          0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
+ .bss           0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
+ .reginfo       0x00000000       0x18 C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
  .MIPS.abiflags
-                0x00000000       0x18 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
- .pdr           0x00000000       0x20 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
- .text.ADS1299_INIT
-                0x00000000        0x8 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
- .debug_frame   0x00000000       0x20 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
- .debug_info    0x00000000       0xa2 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
- .debug_abbrev  0x00000000       0x46 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
- .debug_aranges
-                0x00000000       0x20 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
- .debug_ranges  0x00000000       0x10 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
- .debug_line    0x00000000       0x54 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
- .debug_str     0x00000000      0x356 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
- .comment       0x00000000       0x36 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
- .text          0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
- .data          0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
- .bss           0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
- .reginfo       0x00000000       0x18 C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
+                0x00000000       0x18 C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
+ .pdr           0x00000000       0xa0 C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
+ .text          0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\cciA4is5.o
+ .data          0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\cciA4is5.o
+ .bss           0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\cciA4is5.o
+ .reginfo       0x00000000       0x18 C:\Users\Moata\AppData\Local\Temp\cciA4is5.o
  .MIPS.abiflags
-                0x00000000       0x18 C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
- .pdr           0x00000000       0xa0 C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
- .text          0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\ccGU0zaO.o
- .data          0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\ccGU0zaO.o
- .bss           0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\ccGU0zaO.o
- .reginfo       0x00000000       0x18 C:\Users\Moata\AppData\Local\Temp\ccGU0zaO.o
+                0x00000000       0x18 C:\Users\Moata\AppData\Local\Temp\cciA4is5.o
+ .pdr           0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\cciA4is5.o
+ .text          0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o
+ .data          0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o
+ .bss           0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o
+ .reginfo       0x00000000       0x18 C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o
  .MIPS.abiflags
-                0x00000000       0x18 C:\Users\Moata\AppData\Local\Temp\ccGU0zaO.o
- .pdr           0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\ccGU0zaO.o
- .text          0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o
- .data          0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o
- .bss           0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o
- .reginfo       0x00000000       0x18 C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o
- .MIPS.abiflags
-                0x00000000       0x18 C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o
- .pdr           0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o
- .discard       0x00000000       0xb0 C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o
+                0x00000000       0x18 C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o
+ .pdr           0x00000000        0x0 C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o
+ .discard       0x00000000       0xb0 C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o
  .text          0x00000000        0x0 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
  .data          0x00000000        0x0 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
  .bss           0x00000000        0x0 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
@@ -781,17 +806,6 @@ Discarded input sections
                 0x00000000        0xe C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector18.o)
  .xc_stack_usage
                 0x00000000       0x22 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector18.o)
- .text          0x00000000        0x0 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector19.o)
- .data          0x00000000        0x0 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector19.o)
- .bss           0x00000000        0x0 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector19.o)
- .reginfo       0x00000000       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector19.o)
- .MIPS.abiflags
-                0x00000000       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector19.o)
- .pdr           0x00000000       0x20 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector19.o)
- .xc_stack_usage.hdr
-                0x00000000        0xe C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector19.o)
- .xc_stack_usage
-                0x00000000       0x22 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector19.o)
  .text          0x00000000        0x0 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector20.o)
  .data          0x00000000        0x0 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector20.o)
  .bss           0x00000000        0x0 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector20.o)
@@ -1085,8 +1099,8 @@ LOAD build/default/debug/_ext/163028504/xc32_monitor.o
 LOAD build/default/debug/_ext/1171490990/initialization.o
 LOAD build/default/debug/_ext/1171490990/interrupts.o
 LOAD build/default/debug/_ext/1171490990/exceptions.o
-LOAD build/default/debug/_ext/1360937237/main.o
 LOAD build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+LOAD build/default/debug/_ext/1360937237/main.o
                 0x00000001                        __MPLAB_BUILD = 0x1
                 0x00000400                        PROVIDE (_min_stack_size = 0x400)
 START GROUP
@@ -1134,16 +1148,16 @@ END GROUP
 
 .reset          0xbfc00000      0x14c
  *(.reset)
- .reset         0xbfc00000        0x8 C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
+ .reset         0xbfc00000        0x8 C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
                 0xbfc00000                _reset
  *(.reset.startup)
  .reset.startup
-                0xbfc00008      0x144 C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
+                0xbfc00008      0x144 C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
                 0xbfc00008                _startup
 
 .bev_excpt      0xbfc00380       0x10
  *(.bev_handler)
- .bev_handler   0xbfc00380       0x10 C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
+ .bev_handler   0xbfc00380       0x10 C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
 
 .dbg_excpt      0xbfc00480        0x8
                 0xbfc00488                        . = (. + DEFINED (_DEBUGGER)?0x8:0x0)
@@ -1155,7 +1169,7 @@ END GROUP
 
 .app_excpt      0x9d01f180       0x10
  *(.gen_handler)
- .gen_handler   0x9d01f180       0x10 C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
+ .gen_handler   0x9d01f180       0x10 C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
 
 .vector_0       0x9d01f200        0x8
  *(.vector_0)
@@ -1273,7 +1287,7 @@ END GROUP
 
 .vector_19      0x9d01f460        0x8
  *(.vector_19)
- .vector_19     0x9d01f460        0x8 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector19.o)
+ .vector_19     0x9d01f460        0x8 build/default/debug/_ext/1171490990/interrupts.o
                 0x9d01f460                __vector_dispatch_19
                 0x00000001                        ASSERT (((_vector_spacing == 0x0) || (SIZEOF (.vector_19) <= (_vector_spacing << 0x5))), function at exception vector 19 too large)
 
@@ -1634,21 +1648,23 @@ END GROUP
                 0xa0000200                        _data_end = .
                 0xa0000200                        _bss_begin = .
 
-.sbss           0xa0000200        0x0
+.sbss           0xa0000200        0x8
                 0xa0000200                        _sbss_begin = .
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
+ .sbss.extInt4CbObj
+                0xa0000200        0x8 build/default/debug/_ext/1865200349/plib_evic.o
  *(.scommon)
-                0xa0000200                        _sbss_end = .
-                0xa0000200                        . = ALIGN (0x4)
+                0xa0000208                        _sbss_end = .
+                0xa0000208                        . = ALIGN (0x4)
 
-.bss            0xa0000200        0x0
+.bss            0xa0000208        0x0
  *(.dynbss)
  *(COMMON)
-                0xa0000200                        . = ALIGN ((. != 0x0)?0x4:0x1)
-                0xa0000200                        . = ALIGN (0x4)
-                0xa0000200                        _end = .
-                0xa0000200                        _bss_end = .
+                0xa0000208                        . = ALIGN ((. != 0x0)?0x4:0x1)
+                0xa0000208                        . = ALIGN (0x4)
+                0xa0000208                        _end = .
+                0xa0000208                        _bss_end = .
                 0x00008000                        _bmxdudba_address = LENGTH (kseg1_data_mem)
                 0x00008000                        _bmxdupba_address = LENGTH (kseg1_data_mem)
 
@@ -1674,8 +1690,8 @@ END GROUP
  .mdebug.abi32  0x00000000        0x0 build/default/debug/_ext/1171490990/initialization.o
  .mdebug.abi32  0x00000000        0x0 build/default/debug/_ext/1171490990/interrupts.o
  .mdebug.abi32  0x00000000        0x0 build/default/debug/_ext/1171490990/exceptions.o
- .mdebug.abi32  0x00000000        0x0 build/default/debug/_ext/1360937237/main.o
  .mdebug.abi32  0x00000000        0x0 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .mdebug.abi32  0x00000000        0x0 build/default/debug/_ext/1360937237/main.o
  .mdebug.abi32  0x00000000        0x0 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
  .mdebug.abi32  0x00000000        0x0 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
  .mdebug.abi32  0x00000000        0x0 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
@@ -1753,143 +1769,143 @@ END GROUP
  *.elf(.debug_sfnames)
  *(.debug_sfnames)
 
-.debug_aranges  0x00000000      0x380
+.debug_aranges  0x00000000      0x3b0
  *.elf(.debug_aranges)
  *(.debug_aranges)
  .debug_aranges
                 0x00000000       0x20 build/default/debug/_ext/60165520/plib_clk.o
  .debug_aranges
-                0x00000020       0x78 build/default/debug/_ext/1865200349/plib_evic.o
+                0x00000020       0x98 build/default/debug/_ext/1865200349/plib_evic.o
  .debug_aranges
-                0x00000098       0x60 build/default/debug/_ext/1865254177/plib_gpio.o
+                0x000000b8       0x60 build/default/debug/_ext/1865254177/plib_gpio.o
  .debug_aranges
-                0x000000f8       0x70 build/default/debug/_ext/298189674/plib_spi1_master.o
+                0x00000118       0x70 build/default/debug/_ext/298189674/plib_spi1_master.o
  .debug_aranges
-                0x00000168       0xb8 build/default/debug/_ext/1865657120/plib_uart1.o
+                0x00000188       0xb8 build/default/debug/_ext/1865657120/plib_uart1.o
  .debug_aranges
-                0x00000220       0x20 build/default/debug/_ext/1171490990/initialization.o
+                0x00000240       0x20 build/default/debug/_ext/1171490990/initialization.o
  .debug_aranges
-                0x00000240       0x38 build/default/debug/_ext/1171490990/interrupts.o
+                0x00000260       0x48 build/default/debug/_ext/1171490990/interrupts.o
  .debug_aranges
-                0x00000278       0x28 build/default/debug/_ext/1171490990/exceptions.o
+                0x000002a8       0x28 build/default/debug/_ext/1171490990/exceptions.o
  .debug_aranges
-                0x000002a0       0x20 build/default/debug/_ext/1360937237/main.o
+                0x000002d0       0x20 build/default/debug/_ext/1360937237/main.o
  .debug_aranges
-                0x000002c0       0x40 C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
+                0x000002f0       0x40 C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
  .debug_aranges
-                0x00000300       0x20 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
+                0x00000330       0x20 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
  .debug_aranges
-                0x00000320       0x20 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
+                0x00000350       0x20 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
  .debug_aranges
-                0x00000340       0x20 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
+                0x00000370       0x20 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
  .debug_aranges
-                0x00000360       0x20 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
+                0x00000390       0x20 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
 
 .debug_pubnames
  *.elf(.debug_pubnames)
  *(.debug_pubnames)
 
-.debug_info     0x00000000     0x2294
+.debug_info     0x00000000     0x24a7
  *.elf(.debug_info .gnu.linkonce.wi.*)
  *(.debug_info .gnu.linkonce.wi.*)
  .debug_info    0x00000000      0x3f1 build/default/debug/_ext/60165520/plib_clk.o
- .debug_info    0x000003f1      0x469 build/default/debug/_ext/1865200349/plib_evic.o
- .debug_info    0x0000085a      0x381 build/default/debug/_ext/1865254177/plib_gpio.o
- .debug_info    0x00000bdb      0x753 build/default/debug/_ext/298189674/plib_spi1_master.o
- .debug_info    0x0000132e      0x85c build/default/debug/_ext/1865657120/plib_uart1.o
- .debug_info    0x00001b8a      0x284 build/default/debug/_ext/1171490990/initialization.o
- .debug_info    0x00001e0e       0xe8 build/default/debug/_ext/1171490990/interrupts.o
- .debug_info    0x00001ef6      0x10c build/default/debug/_ext/1171490990/exceptions.o
- .debug_info    0x00002002       0xce build/default/debug/_ext/1360937237/main.o
- .debug_info    0x000020d0       0x69 C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
- .debug_info    0x00002139       0x40 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
- .debug_info    0x00002179       0x40 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
- .debug_info    0x000021b9       0x40 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
- .debug_info    0x000021f9       0x9b C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
+ .debug_info    0x000003f1      0x63c build/default/debug/_ext/1865200349/plib_evic.o
+ .debug_info    0x00000a2d      0x391 build/default/debug/_ext/1865254177/plib_gpio.o
+ .debug_info    0x00000dbe      0x753 build/default/debug/_ext/298189674/plib_spi1_master.o
+ .debug_info    0x00001511      0x85c build/default/debug/_ext/1865657120/plib_uart1.o
+ .debug_info    0x00001d6d      0x284 build/default/debug/_ext/1171490990/initialization.o
+ .debug_info    0x00001ff1      0x118 build/default/debug/_ext/1171490990/interrupts.o
+ .debug_info    0x00002109      0x10c build/default/debug/_ext/1171490990/exceptions.o
+ .debug_info    0x00002215       0xce build/default/debug/_ext/1360937237/main.o
+ .debug_info    0x000022e3       0x69 C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
+ .debug_info    0x0000234c       0x40 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
+ .debug_info    0x0000238c       0x40 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
+ .debug_info    0x000023cc       0x40 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
+ .debug_info    0x0000240c       0x9b C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
 
-.debug_abbrev   0x00000000      0xc3d
+.debug_abbrev   0x00000000      0xcaa
  *.elf(.debug_abbrev)
  *(.debug_abbrev)
  .debug_abbrev  0x00000000       0xde build/default/debug/_ext/60165520/plib_clk.o
- .debug_abbrev  0x000000de      0x195 build/default/debug/_ext/1865200349/plib_evic.o
- .debug_abbrev  0x00000273       0xe0 build/default/debug/_ext/1865254177/plib_gpio.o
- .debug_abbrev  0x00000353      0x258 build/default/debug/_ext/298189674/plib_spi1_master.o
- .debug_abbrev  0x000005ab      0x26d build/default/debug/_ext/1865657120/plib_uart1.o
- .debug_abbrev  0x00000818      0x149 build/default/debug/_ext/1171490990/initialization.o
- .debug_abbrev  0x00000961       0x80 build/default/debug/_ext/1171490990/interrupts.o
- .debug_abbrev  0x000009e1       0x98 build/default/debug/_ext/1171490990/exceptions.o
- .debug_abbrev  0x00000a79       0x82 build/default/debug/_ext/1360937237/main.o
- .debug_abbrev  0x00000afb       0x1f C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
- .debug_abbrev  0x00000b1a       0x30 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
- .debug_abbrev  0x00000b4a       0x30 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
- .debug_abbrev  0x00000b7a       0x30 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
- .debug_abbrev  0x00000baa       0x93 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
+ .debug_abbrev  0x000000de      0x202 build/default/debug/_ext/1865200349/plib_evic.o
+ .debug_abbrev  0x000002e0       0xe0 build/default/debug/_ext/1865254177/plib_gpio.o
+ .debug_abbrev  0x000003c0      0x258 build/default/debug/_ext/298189674/plib_spi1_master.o
+ .debug_abbrev  0x00000618      0x26d build/default/debug/_ext/1865657120/plib_uart1.o
+ .debug_abbrev  0x00000885      0x149 build/default/debug/_ext/1171490990/initialization.o
+ .debug_abbrev  0x000009ce       0x80 build/default/debug/_ext/1171490990/interrupts.o
+ .debug_abbrev  0x00000a4e       0x98 build/default/debug/_ext/1171490990/exceptions.o
+ .debug_abbrev  0x00000ae6       0x82 build/default/debug/_ext/1360937237/main.o
+ .debug_abbrev  0x00000b68       0x1f C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
+ .debug_abbrev  0x00000b87       0x30 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
+ .debug_abbrev  0x00000bb7       0x30 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
+ .debug_abbrev  0x00000be7       0x30 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
+ .debug_abbrev  0x00000c17       0x93 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
 
-.debug_line     0x00000000     0x2273
+.debug_line     0x00000000     0x2366
  *.elf(.debug_line)
  *(.debug_line)
  .debug_line    0x00000000      0x163 build/default/debug/_ext/60165520/plib_clk.o
- .debug_line    0x00000163      0x373 build/default/debug/_ext/1865200349/plib_evic.o
- .debug_line    0x000004d6      0x27c build/default/debug/_ext/1865254177/plib_gpio.o
- .debug_line    0x00000752      0x951 build/default/debug/_ext/298189674/plib_spi1_master.o
- .debug_line    0x000010a3      0x8b2 build/default/debug/_ext/1865657120/plib_uart1.o
- .debug_line    0x00001955      0x2b2 build/default/debug/_ext/1171490990/initialization.o
- .debug_line    0x00001c07       0xb1 build/default/debug/_ext/1171490990/interrupts.o
- .debug_line    0x00001cb8      0x13f build/default/debug/_ext/1171490990/exceptions.o
- .debug_line    0x00001df7       0x70 build/default/debug/_ext/1360937237/main.o
- .debug_line    0x00001e67      0x13a C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
- .debug_line    0x00001fa1       0xb1 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
- .debug_line    0x00002052       0xa5 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
- .debug_line    0x000020f7       0xa9 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
- .debug_line    0x000021a0       0xd3 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
+ .debug_line    0x00000163      0x42f build/default/debug/_ext/1865200349/plib_evic.o
+ .debug_line    0x00000592      0x284 build/default/debug/_ext/1865254177/plib_gpio.o
+ .debug_line    0x00000816      0x951 build/default/debug/_ext/298189674/plib_spi1_master.o
+ .debug_line    0x00001167      0x8b2 build/default/debug/_ext/1865657120/plib_uart1.o
+ .debug_line    0x00001a19      0x2b2 build/default/debug/_ext/1171490990/initialization.o
+ .debug_line    0x00001ccb       0xe0 build/default/debug/_ext/1171490990/interrupts.o
+ .debug_line    0x00001dab      0x13f build/default/debug/_ext/1171490990/exceptions.o
+ .debug_line    0x00001eea       0x70 build/default/debug/_ext/1360937237/main.o
+ .debug_line    0x00001f5a      0x13a C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
+ .debug_line    0x00002094       0xb1 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
+ .debug_line    0x00002145       0xa5 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
+ .debug_line    0x000021ea       0xa9 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
+ .debug_line    0x00002293       0xd3 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
 
-.debug_frame    0x00000000      0x644
+.debug_frame    0x00000000      0x6f0
  *.elf(.debug_frame)
  *(.debug_frame)
  .debug_frame   0x00000000       0x20 build/default/debug/_ext/60165520/plib_clk.o
- .debug_frame   0x00000020      0x110 build/default/debug/_ext/1865200349/plib_evic.o
- .debug_frame   0x00000130       0xa0 build/default/debug/_ext/1865254177/plib_gpio.o
- .debug_frame   0x000001d0       0xfc build/default/debug/_ext/298189674/plib_spi1_master.o
- .debug_frame   0x000002cc      0x194 build/default/debug/_ext/1865657120/plib_uart1.o
- .debug_frame   0x00000460       0x2c build/default/debug/_ext/1171490990/initialization.o
- .debug_frame   0x0000048c       0xd0 build/default/debug/_ext/1171490990/interrupts.o
- .debug_frame   0x0000055c       0x40 build/default/debug/_ext/1171490990/exceptions.o
- .debug_frame   0x0000059c       0x28 build/default/debug/_ext/1360937237/main.o
- .debug_frame   0x000005c4       0x20 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
- .debug_frame   0x000005e4       0x20 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
- .debug_frame   0x00000604       0x20 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
- .debug_frame   0x00000624       0x20 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
+ .debug_frame   0x00000020      0x15c build/default/debug/_ext/1865200349/plib_evic.o
+ .debug_frame   0x0000017c       0xa0 build/default/debug/_ext/1865254177/plib_gpio.o
+ .debug_frame   0x0000021c       0xfc build/default/debug/_ext/298189674/plib_spi1_master.o
+ .debug_frame   0x00000318      0x194 build/default/debug/_ext/1865657120/plib_uart1.o
+ .debug_frame   0x000004ac       0x2c build/default/debug/_ext/1171490990/initialization.o
+ .debug_frame   0x000004d8      0x130 build/default/debug/_ext/1171490990/interrupts.o
+ .debug_frame   0x00000608       0x40 build/default/debug/_ext/1171490990/exceptions.o
+ .debug_frame   0x00000648       0x28 build/default/debug/_ext/1360937237/main.o
+ .debug_frame   0x00000670       0x20 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
+ .debug_frame   0x00000690       0x20 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
+ .debug_frame   0x000006b0       0x20 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
+ .debug_frame   0x000006d0       0x20 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
 
-.debug_str      0x00000000     0x17e8
+.debug_str      0x00000000     0x1915
  *.elf(.debug_str)
  *(.debug_str)
- .debug_str     0x00000000     0x17e8 build/default/debug/_ext/60165520/plib_clk.o
+ .debug_str     0x00000000     0x1915 build/default/debug/_ext/60165520/plib_clk.o
                                 0x490 (size before relaxing)
- .debug_str     0x000017e8      0x512 build/default/debug/_ext/1865200349/plib_evic.o
- .debug_str     0x000017e8      0x479 build/default/debug/_ext/1865254177/plib_gpio.o
- .debug_str     0x000017e8      0x73d build/default/debug/_ext/298189674/plib_spi1_master.o
- .debug_str     0x000017e8      0x713 build/default/debug/_ext/1865657120/plib_uart1.o
- .debug_str     0x000017e8      0x47f build/default/debug/_ext/1171490990/initialization.o
- .debug_str     0x000017e8      0x398 build/default/debug/_ext/1171490990/interrupts.o
- .debug_str     0x000017e8      0x3db build/default/debug/_ext/1171490990/exceptions.o
- .debug_str     0x000017e8      0x34b build/default/debug/_ext/1360937237/main.o
- .debug_str     0x000017e8       0xf3 C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
- .debug_str     0x000017e8      0x2cd C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
- .debug_str     0x000017e8      0x2b7 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
- .debug_str     0x000017e8      0x2bf C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
- .debug_str     0x000017e8      0x349 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
+ .debug_str     0x00001915      0x641 build/default/debug/_ext/1865200349/plib_evic.o
+ .debug_str     0x00001915      0x47f build/default/debug/_ext/1865254177/plib_gpio.o
+ .debug_str     0x00001915      0x73d build/default/debug/_ext/298189674/plib_spi1_master.o
+ .debug_str     0x00001915      0x713 build/default/debug/_ext/1865657120/plib_uart1.o
+ .debug_str     0x00001915      0x47f build/default/debug/_ext/1171490990/initialization.o
+ .debug_str     0x00001915      0x3c7 build/default/debug/_ext/1171490990/interrupts.o
+ .debug_str     0x00001915      0x3db build/default/debug/_ext/1171490990/exceptions.o
+ .debug_str     0x00001915      0x34b build/default/debug/_ext/1360937237/main.o
+ .debug_str     0x00001915       0xf3 C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
+ .debug_str     0x00001915      0x2cd C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
+ .debug_str     0x00001915      0x2b7 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
+ .debug_str     0x00001915      0x2bf C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
+ .debug_str     0x00001915      0x349 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
 
-.debug_loc      0x00000000     0x1025
+.debug_loc      0x00000000     0x10d0
  *.elf(.debug_loc)
  *(.debug_loc)
- .debug_loc     0x00000000      0x29d build/default/debug/_ext/1865200349/plib_evic.o
- .debug_loc     0x0000029d      0x183 build/default/debug/_ext/1865254177/plib_gpio.o
- .debug_loc     0x00000420      0x500 build/default/debug/_ext/298189674/plib_spi1_master.o
- .debug_loc     0x00000920      0x5c0 build/default/debug/_ext/1865657120/plib_uart1.o
- .debug_loc     0x00000ee0       0x57 build/default/debug/_ext/1171490990/initialization.o
- .debug_loc     0x00000f37       0x8e build/default/debug/_ext/1171490990/interrupts.o
- .debug_loc     0x00000fc5       0x40 build/default/debug/_ext/1171490990/exceptions.o
- .debug_loc     0x00001005       0x20 build/default/debug/_ext/1360937237/main.o
+ .debug_loc     0x00000000      0x301 build/default/debug/_ext/1865200349/plib_evic.o
+ .debug_loc     0x00000301      0x183 build/default/debug/_ext/1865254177/plib_gpio.o
+ .debug_loc     0x00000484      0x500 build/default/debug/_ext/298189674/plib_spi1_master.o
+ .debug_loc     0x00000984      0x5c0 build/default/debug/_ext/1865657120/plib_uart1.o
+ .debug_loc     0x00000f44       0x57 build/default/debug/_ext/1171490990/initialization.o
+ .debug_loc     0x00000f9b       0xd5 build/default/debug/_ext/1171490990/interrupts.o
+ .debug_loc     0x00001070       0x40 build/default/debug/_ext/1171490990/exceptions.o
+ .debug_loc     0x000010b0       0x20 build/default/debug/_ext/1360937237/main.o
 
 .debug_macinfo
  *.elf(.debug_macinfo)
@@ -1915,23 +1931,23 @@ END GROUP
  *.elf(.debug_pubtypes)
  *(.debug_pubtypes)
 
-.debug_ranges   0x00000000      0x370
+.debug_ranges   0x00000000      0x3a0
  *.elf(.debug_ranges)
  *(.debug_ranges)
  .debug_ranges  0x00000000       0x10 build/default/debug/_ext/60165520/plib_clk.o
- .debug_ranges  0x00000010       0x68 build/default/debug/_ext/1865200349/plib_evic.o
- .debug_ranges  0x00000078       0x50 build/default/debug/_ext/1865254177/plib_gpio.o
- .debug_ranges  0x000000c8       0xd0 build/default/debug/_ext/298189674/plib_spi1_master.o
- .debug_ranges  0x00000198      0x100 build/default/debug/_ext/1865657120/plib_uart1.o
- .debug_ranges  0x00000298       0x10 build/default/debug/_ext/1171490990/initialization.o
- .debug_ranges  0x000002a8       0x28 build/default/debug/_ext/1171490990/interrupts.o
- .debug_ranges  0x000002d0       0x18 build/default/debug/_ext/1171490990/exceptions.o
- .debug_ranges  0x000002e8       0x10 build/default/debug/_ext/1360937237/main.o
- .debug_ranges  0x000002f8       0x38 C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
- .debug_ranges  0x00000330       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
- .debug_ranges  0x00000340       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
- .debug_ranges  0x00000350       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
- .debug_ranges  0x00000360       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
+ .debug_ranges  0x00000010       0x88 build/default/debug/_ext/1865200349/plib_evic.o
+ .debug_ranges  0x00000098       0x50 build/default/debug/_ext/1865254177/plib_gpio.o
+ .debug_ranges  0x000000e8       0xd0 build/default/debug/_ext/298189674/plib_spi1_master.o
+ .debug_ranges  0x000001b8      0x100 build/default/debug/_ext/1865657120/plib_uart1.o
+ .debug_ranges  0x000002b8       0x10 build/default/debug/_ext/1171490990/initialization.o
+ .debug_ranges  0x000002c8       0x38 build/default/debug/_ext/1171490990/interrupts.o
+ .debug_ranges  0x00000300       0x18 build/default/debug/_ext/1171490990/exceptions.o
+ .debug_ranges  0x00000318       0x10 build/default/debug/_ext/1360937237/main.o
+ .debug_ranges  0x00000328       0x38 C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
+ .debug_ranges  0x00000360       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
+ .debug_ranges  0x00000370       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
+ .debug_ranges  0x00000380       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
+ .debug_ranges  0x00000390       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
 
 /DISCARD/
  *(.rel.dyn)
@@ -1958,15 +1974,15 @@ END GROUP
  .gnu.attributes
                 0x00000080       0x10 build/default/debug/_ext/1171490990/exceptions.o
  .gnu.attributes
-                0x00000090       0x10 build/default/debug/_ext/1360937237/main.o
+                0x00000090       0x10 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
  .gnu.attributes
-                0x000000a0       0x10 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+                0x000000a0       0x10 build/default/debug/_ext/1360937237/main.o
  .gnu.attributes
-                0x000000b0       0x10 C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
+                0x000000b0       0x10 C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
  .gnu.attributes
-                0x000000c0       0x10 C:\Users\Moata\AppData\Local\Temp\ccGU0zaO.o
+                0x000000c0       0x10 C:\Users\Moata\AppData\Local\Temp\cciA4is5.o
  .gnu.attributes
-                0x000000d0       0x10 C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o
+                0x000000d0       0x10 C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o
  .gnu.attributes
                 0x000000e0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
  .gnu.attributes
@@ -2020,55 +2036,53 @@ END GROUP
  .gnu.attributes
                 0x00000270       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector18.o)
  .gnu.attributes
-                0x00000280       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector19.o)
+                0x00000280       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector20.o)
  .gnu.attributes
-                0x00000290       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector20.o)
+                0x00000290       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector21.o)
  .gnu.attributes
-                0x000002a0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector21.o)
+                0x000002a0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector22.o)
  .gnu.attributes
-                0x000002b0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector22.o)
+                0x000002b0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector23.o)
  .gnu.attributes
-                0x000002c0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector23.o)
+                0x000002c0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector24.o)
  .gnu.attributes
-                0x000002d0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector24.o)
+                0x000002d0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector25.o)
  .gnu.attributes
-                0x000002e0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector25.o)
+                0x000002e0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector26.o)
  .gnu.attributes
-                0x000002f0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector26.o)
+                0x000002f0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector27.o)
  .gnu.attributes
-                0x00000300       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector27.o)
+                0x00000300       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector28.o)
  .gnu.attributes
-                0x00000310       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector28.o)
+                0x00000310       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector29.o)
  .gnu.attributes
-                0x00000320       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector29.o)
+                0x00000320       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector30.o)
  .gnu.attributes
-                0x00000330       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector30.o)
+                0x00000330       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector33.o)
  .gnu.attributes
-                0x00000340       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector33.o)
+                0x00000340       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector34.o)
  .gnu.attributes
-                0x00000350       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector34.o)
+                0x00000350       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector35.o)
  .gnu.attributes
-                0x00000360       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector35.o)
+                0x00000360       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector36.o)
  .gnu.attributes
-                0x00000370       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector36.o)
+                0x00000370       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector37.o)
  .gnu.attributes
-                0x00000380       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector37.o)
+                0x00000380       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector38.o)
  .gnu.attributes
-                0x00000390       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector38.o)
+                0x00000390       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector39.o)
  .gnu.attributes
-                0x000003a0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector39.o)
+                0x000003a0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector40.o)
  .gnu.attributes
-                0x000003b0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector40.o)
+                0x000003b0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector41.o)
  .gnu.attributes
-                0x000003c0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector41.o)
+                0x000003c0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector42.o)
  .gnu.attributes
-                0x000003d0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector42.o)
+                0x000003d0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector43.o)
  .gnu.attributes
-                0x000003e0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector43.o)
+                0x000003e0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
  .gnu.attributes
-                0x000003f0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
- .gnu.attributes
-                0x00000400       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(pic32_data_init_clear.o)
+                0x000003f0       0x10 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(pic32_data_init_clear.o)
 
 /DISCARD/
  *(.note.GNU-stack)
@@ -2082,9 +2096,9 @@ END GROUP
                 0x00000001                        __DEBUG = 0x1
                 0x00000001                        __MPLAB_DEBUGGER_SIMULATOR = 0x1
                 0x00000200                        _min_heap_size = 0x200
-LOAD C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
-LOAD C:\Users\Moata\AppData\Local\Temp\ccGU0zaO.o
-LOAD C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o
+LOAD C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
+LOAD C:\Users\Moata\AppData\Local\Temp\cciA4is5.o
+LOAD C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o
 LOAD C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
 LOAD C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\pic32_software_reset.o
 LOAD C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1\libgcc.a
@@ -2103,7 +2117,7 @@ LOAD C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1\l
 OUTPUT(dist/default/debug/MindSpeak_Main_Code.X.debug.elf elf32-tradlittlemips)
 LOAD data_init
 
-.note           0x00000000      0x6d8
+.note           0x00000000      0x6c0
  .note          0x00000000       0x18 build/default/debug/_ext/60165520/plib_clk.o
  .note          0x00000018       0x18 build/default/debug/_ext/1865200349/plib_evic.o
  .note          0x00000030       0x18 build/default/debug/_ext/1865254177/plib_gpio.o
@@ -2113,11 +2127,11 @@ LOAD data_init
  .note          0x00000090       0xd8 build/default/debug/_ext/1171490990/initialization.o
  .note          0x00000168       0x18 build/default/debug/_ext/1171490990/interrupts.o
  .note          0x00000180       0x18 build/default/debug/_ext/1171490990/exceptions.o
- .note          0x00000198       0x18 build/default/debug/_ext/1360937237/main.o
- .note          0x000001b0       0x18 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
- .note          0x000001c8       0x18 C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
- .note          0x000001e0       0x18 C:\Users\Moata\AppData\Local\Temp\ccGU0zaO.o
- .note          0x000001f8       0x18 C:\Users\Moata\AppData\Local\Temp\ccVWdstA.o
+ .note          0x00000198       0x18 build/default/debug/HAL_LAYER/ADS1299/HAL_ADS1299.o
+ .note          0x000001b0       0x18 build/default/debug/_ext/1360937237/main.o
+ .note          0x000001c8       0x18 C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
+ .note          0x000001e0       0x18 C:\Users\Moata\AppData\Local\Temp\cciA4is5.o
+ .note          0x000001f8       0x18 C:\Users\Moata\AppData\Local\Temp\ccmKf1iW.o
  .note          0x00000210       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
  .note          0x00000228       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\pic32_software_reset.o
  .note          0x00000240       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
@@ -2144,40 +2158,39 @@ LOAD data_init
  .note          0x00000438       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector16.o)
  .note          0x00000450       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector17.o)
  .note          0x00000468       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector18.o)
- .note          0x00000480       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector19.o)
- .note          0x00000498       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector20.o)
- .note          0x000004b0       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector21.o)
- .note          0x000004c8       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector22.o)
- .note          0x000004e0       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector23.o)
- .note          0x000004f8       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector24.o)
- .note          0x00000510       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector25.o)
- .note          0x00000528       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector26.o)
- .note          0x00000540       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector27.o)
- .note          0x00000558       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector28.o)
- .note          0x00000570       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector29.o)
- .note          0x00000588       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector30.o)
- .note          0x000005a0       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector33.o)
- .note          0x000005b8       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector34.o)
- .note          0x000005d0       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector35.o)
- .note          0x000005e8       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector36.o)
- .note          0x00000600       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector37.o)
- .note          0x00000618       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector38.o)
- .note          0x00000630       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector39.o)
- .note          0x00000648       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector40.o)
- .note          0x00000660       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector41.o)
- .note          0x00000678       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector42.o)
- .note          0x00000690       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector43.o)
- .note          0x000006a8       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
- .note          0x000006c0       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(pic32_data_init_clear.o)
+ .note          0x00000480       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector20.o)
+ .note          0x00000498       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector21.o)
+ .note          0x000004b0       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector22.o)
+ .note          0x000004c8       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector23.o)
+ .note          0x000004e0       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector24.o)
+ .note          0x000004f8       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector25.o)
+ .note          0x00000510       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector26.o)
+ .note          0x00000528       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector27.o)
+ .note          0x00000540       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector28.o)
+ .note          0x00000558       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector29.o)
+ .note          0x00000570       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector30.o)
+ .note          0x00000588       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector33.o)
+ .note          0x000005a0       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector34.o)
+ .note          0x000005b8       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector35.o)
+ .note          0x000005d0       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector36.o)
+ .note          0x000005e8       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector37.o)
+ .note          0x00000600       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector38.o)
+ .note          0x00000618       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector39.o)
+ .note          0x00000630       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector40.o)
+ .note          0x00000648       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector41.o)
+ .note          0x00000660       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector42.o)
+ .note          0x00000678       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(vector43.o)
+ .note          0x00000690       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
+ .note          0x000006a8       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(pic32_data_init_clear.o)
 
 .reginfo        0x00000000       0x18
  .reginfo       0x00000000       0x18 build/default/debug/_ext/60165520/plib_clk.o
 
-.bss.uart1Obj   0xa0000200       0x34
- .bss.uart1Obj  0xa0000200       0x34 build/default/debug/_ext/1865657120/plib_uart1.o
+.bss.uart1Obj   0xa0000208       0x34
+ .bss.uart1Obj  0xa0000208       0x34 build/default/debug/_ext/1865657120/plib_uart1.o
 
-.bss.spi1Obj    0xa0000234       0x28
- .bss.spi1Obj   0xa0000234       0x28 build/default/debug/_ext/298189674/plib_spi1_master.o
+.bss.spi1Obj    0xa000023c       0x28
+ .bss.spi1Obj   0xa000023c       0x28 build/default/debug/_ext/298189674/plib_spi1_master.o
 
 .text.SPI1_RX_InterruptHandler
                 0x9d000000      0x310
@@ -2199,153 +2212,165 @@ LOAD data_init
  .text.UART1_RX_InterruptHandler
                 0x9d000598      0x128 build/default/debug/_ext/1865657120/plib_uart1.o
 
-.text.SPI_1_Handler
+.text.EXTERNAL_4_Handler
                 0x9d0006c0      0x120
- .text.SPI_1_Handler
+ .text.EXTERNAL_4_Handler
                 0x9d0006c0      0x120 build/default/debug/_ext/1171490990/interrupts.o
-                0x9d0006c0                SPI_1_Handler
+                0x9d0006c0                EXTERNAL_4_Handler
+
+.text.SPI_1_Handler
+                0x9d0007e0      0x120
+ .text.SPI_1_Handler
+                0x9d0007e0      0x120 build/default/debug/_ext/1171490990/interrupts.o
+                0x9d0007e0                SPI_1_Handler
 
 .text.UART_1_Handler
-                0x9d0007e0      0x120
+                0x9d000900      0x120
  .text.UART_1_Handler
-                0x9d0007e0      0x120 build/default/debug/_ext/1171490990/interrupts.o
-                0x9d0007e0                UART_1_Handler
+                0x9d000900      0x120 build/default/debug/_ext/1171490990/interrupts.o
+                0x9d000900                UART_1_Handler
 
 .text.general_exception
-                0x9d000900       0xdc
+                0x9d000a20       0xdc
  .text.general_exception
-                0x9d000900       0xdc C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(general-exception.o)
-                0x9d000900                _general_exception_context
+                0x9d000a20       0xdc C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(general-exception.o)
+                0x9d000a20                _general_exception_context
 
 .text.UART_1_InterruptHandler
-                0x9d0009dc       0x98
+                0x9d000afc       0x98
  .text.UART_1_InterruptHandler
-                0x9d0009dc       0x98 build/default/debug/_ext/1865657120/plib_uart1.o
-                0x9d0009dc                UART_1_InterruptHandler
+                0x9d000afc       0x98 build/default/debug/_ext/1865657120/plib_uart1.o
+                0x9d000afc                UART_1_InterruptHandler
 
 .text.SPI1_Initialize
-                0x9d000a74       0x88
+                0x9d000b94       0x88
  .text.SPI1_Initialize
-                0x9d000a74       0x88 build/default/debug/_ext/298189674/plib_spi1_master.o
-                0x9d000a74                SPI1_Initialize
+                0x9d000b94       0x88 build/default/debug/_ext/298189674/plib_spi1_master.o
+                0x9d000b94                SPI1_Initialize
 
 .text.UART1_Initialize
-                0x9d000afc       0x84
+                0x9d000c1c       0x84
  .text.UART1_Initialize
-                0x9d000afc       0x84 build/default/debug/_ext/1865657120/plib_uart1.o
-                0x9d000afc                UART1_Initialize
+                0x9d000c1c       0x84 build/default/debug/_ext/1865657120/plib_uart1.o
+                0x9d000c1c                UART1_Initialize
 
-.text           0x9d000b80       0x7c
- .text          0x9d000b80       0x7c C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(pic32_data_init_core.o)
-                0x9d000b80                __dinit_copy_val_data
-                0x9d000b80                __dinit_copy_emb
-                0x9d000b80                __dinit_decompress
-                0x9d000b80                __dinit_copy
-                0x9d000b88                __pic32_data_init
+.text           0x9d000ca0       0x7c
+ .text          0x9d000ca0       0x7c C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(pic32_data_init_core.o)
+                0x9d000ca0                __dinit_copy_val_data
+                0x9d000ca0                __dinit_copy_emb
+                0x9d000ca0                __dinit_decompress
+                0x9d000ca0                __dinit_copy
+                0x9d000ca8                __pic32_data_init
 
 .text.UART1_ErrorClear
-                0x9d000bfc       0x74
+                0x9d000d1c       0x74
  .text.UART1_ErrorClear
-                0x9d000bfc       0x74 build/default/debug/_ext/1865657120/plib_uart1.o
+                0x9d000d1c       0x74 build/default/debug/_ext/1865657120/plib_uart1.o
 
 .text.CLK_Initialize
-                0x9d000c70       0x70
+                0x9d000d90       0x70
  .text.CLK_Initialize
-                0x9d000c70       0x70 build/default/debug/_ext/60165520/plib_clk.o
-                0x9d000c70                CLK_Initialize
+                0x9d000d90       0x70 build/default/debug/_ext/60165520/plib_clk.o
+                0x9d000d90                CLK_Initialize
 
 .text.UART1_FAULT_InterruptHandler
-                0x9d000ce0       0x70
+                0x9d000e00       0x70
  .text.UART1_FAULT_InterruptHandler
-                0x9d000ce0       0x70 build/default/debug/_ext/1865657120/plib_uart1.o
+                0x9d000e00       0x70 build/default/debug/_ext/1865657120/plib_uart1.o
 
 .text.SPI_1_InterruptHandler
-                0x9d000d50       0x6c
+                0x9d000e70       0x6c
  .text.SPI_1_InterruptHandler
-                0x9d000d50       0x6c build/default/debug/_ext/298189674/plib_spi1_master.o
-                0x9d000d50                SPI_1_InterruptHandler
+                0x9d000e70       0x6c build/default/debug/_ext/298189674/plib_spi1_master.o
+                0x9d000e70                SPI_1_InterruptHandler
 
 .text.SYS_Initialize
-                0x9d000dbc       0x6c
+                0x9d000edc       0x6c
  .text.SYS_Initialize
-                0x9d000dbc       0x6c build/default/debug/_ext/1171490990/initialization.o
-                0x9d000dbc                SYS_Initialize
-
-.text.main_entry
-                0x9d000e28       0x54
- .text.main_entry
-                0x9d000e28       0x54 C:\Users\Moata\AppData\Local\Temp\ccH6ugXk.o
-                0x9d000e5c                __crt0_exit
+                0x9d000edc       0x6c build/default/debug/_ext/1171490990/initialization.o
+                0x9d000edc                SYS_Initialize
 
 .text.GPIO_Initialize
-                0x9d000e7c       0x4c
+                0x9d000f48       0x54
  .text.GPIO_Initialize
-                0x9d000e7c       0x4c build/default/debug/_ext/1865254177/plib_gpio.o
-                0x9d000e7c                GPIO_Initialize
+                0x9d000f48       0x54 build/default/debug/_ext/1865254177/plib_gpio.o
+                0x9d000f48                GPIO_Initialize
+
+.text.main_entry
+                0x9d000f9c       0x54
+ .text.main_entry
+                0x9d000f9c       0x54 C:\Users\Moata\AppData\Local\Temp\cceOhD3t.o
+                0x9d000fd0                __crt0_exit
 
 .vector_default
-                0x9d000ec8       0x48
+                0x9d000ff0       0x48
  .vector_default
-                0x9d000ec8       0x48 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
-                0x9d000ec8                _DefaultInterrupt
+                0x9d000ff0       0x48 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(defaultinterrupt.o)
+                0x9d000ff0                _DefaultInterrupt
 
-.text           0x9d000f10       0x44
- .text          0x9d000f10       0x44 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\pic32_software_reset.o
-                0x9d000f10                __pic32_software_reset
+.text           0x9d001038       0x44
+ .text          0x9d001038       0x44 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\pic32_software_reset.o
+                0x9d001038                __pic32_software_reset
 
 .text.EVIC_Initialize
-                0x9d000f54       0x2c
+                0x9d00107c       0x3c
  .text.EVIC_Initialize
-                0x9d000f54       0x2c build/default/debug/_ext/1865200349/plib_evic.o
-                0x9d000f54                EVIC_Initialize
+                0x9d00107c       0x3c build/default/debug/_ext/1865200349/plib_evic.o
+                0x9d00107c                EVIC_Initialize
 
-.dinit          0x9d000f80       0x20
- .dinit         0x9d000f80       0x20 data_init
+.text.EXTERNAL_4_InterruptHandler
+                0x9d0010b8       0x3c
+ .text.EXTERNAL_4_InterruptHandler
+                0x9d0010b8       0x3c build/default/debug/_ext/1865200349/plib_evic.o
+                0x9d0010b8                EXTERNAL_4_InterruptHandler
+
+.dinit          0x9d0010f4       0x30
+ .dinit         0x9d0010f4       0x30 data_init
 
 .text._general_exception_handler
-                0x9d000fa0       0x1c
+                0x9d001124       0x1c
  .text._general_exception_handler
-                0x9d000fa0       0x1c build/default/debug/_ext/1171490990/exceptions.o
-                0x9d000fa0                _general_exception_handler
+                0x9d001124       0x1c build/default/debug/_ext/1171490990/exceptions.o
+                0x9d001124                _general_exception_handler
 
 .text._bootstrap_exception_handler
-                0x9d000fbc       0x1c
+                0x9d001140       0x1c
  .text._bootstrap_exception_handler
-                0x9d000fbc       0x1c build/default/debug/_ext/1171490990/exceptions.o
-                0x9d000fbc                _bootstrap_exception_handler
+                0x9d001140       0x1c build/default/debug/_ext/1171490990/exceptions.o
+                0x9d001140                _bootstrap_exception_handler
 
-.MIPS.abiflags  0x9d000fd8       0x18
+.MIPS.abiflags  0x9d001160       0x18
  .MIPS.abiflags
-                0x9d000fd8       0x18 build/default/debug/_ext/60165520/plib_clk.o
+                0x9d001160       0x18 build/default/debug/_ext/60165520/plib_clk.o
 
-.text.main      0x9d000ff0       0x18
- .text.main     0x9d000ff0       0x18 build/default/debug/_ext/1360937237/main.o
-                0x9d000ff0                main
+.text.main      0x9d001178       0x18
+ .text.main     0x9d001178       0x18 build/default/debug/_ext/1360937237/main.o
+                0x9d001178                main
 
-.text           0x9d001008       0x30
- .text          0x9d001008       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-nmi-handler.o)
-                0x9d001008                _nmi_handler
- .text          0x9d001020       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(pic32_data_init_clear.o)
-                0x9d001020                __dinit_clear
-                0x9d001020                __dinit_clear_needed
+.text           0x9d001190       0x30
+ .text          0x9d001190       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-nmi-handler.o)
+                0x9d001190                _nmi_handler
+ .text          0x9d0011a8       0x18 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(pic32_data_init_clear.o)
+                0x9d0011a8                __dinit_clear
+                0x9d0011a8                __dinit_clear_needed
 
-.rodata         0x9d001038       0x14
- .rodata        0x9d001038       0x14 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(pic32_data_init_core.o)
+.rodata         0x9d0011c0       0x14
+ .rodata        0x9d0011c0       0x14 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(pic32_data_init_core.o)
 
 .text.__exception_handler_break
-                0x9d00104c        0xc
+                0x9d0011d4        0xc
  .text.__exception_handler_break
-                0x9d00104c        0xc C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
-                0x9d00104c                __exception_handler_break
+                0x9d0011d4        0xc C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\software-debug-break.o
+                0x9d0011d4                __exception_handler_break
 
 .text._on_reset
-                0x9d001058        0x8
+                0x9d0011e0        0x8
  .text._on_reset
-                0x9d001058        0x8 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
-                0x9d001058                _on_reset
+                0x9d0011e0        0x8 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-reset.o)
+                0x9d0011e0                _on_reset
 
 .text._on_bootstrap
-                0x9d001060        0x8
+                0x9d0011e8        0x8
  .text._on_bootstrap
-                0x9d001060        0x8 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
-                0x9d001060                _on_bootstrap
+                0x9d0011e8        0x8 C:/Program Files/Microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib\libpic32.a(default-on-bootstrap.o)
+                0x9d0011e8                _on_bootstrap

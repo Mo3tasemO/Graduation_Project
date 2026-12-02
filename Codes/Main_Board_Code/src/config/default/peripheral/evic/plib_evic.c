@@ -45,6 +45,7 @@
 #include "interrupts.h"
 
 
+static volatile EXT_INT_PIN_CALLBACK_OBJ extInt4CbObj;
 // *****************************************************************************
 // *****************************************************************************
 // Section: IRQ Implementation
@@ -56,9 +57,12 @@ void EVIC_Initialize( void )
     INTCONSET = _INTCON_MVEC_MASK;
 
     /* Set up priority and subpriority of enabled interrupts */
-    IPC7SET = 0x4000000U | 0x0U;  /* SPI_1:  Priority 1 / Subpriority 0 */
+    IPC4SET = 0x4000000U | 0x0U;  /* EXTERNAL_4:  Priority 1 / Subpriority 0 */
+    IPC7SET = 0xc000000U | 0x0U;  /* SPI_1:  Priority 3 / Subpriority 0 */
     IPC8SET = 0x8U | 0x0U;  /* UART_1:  Priority 2 / Subpriority 0 */
 
+    /* Initialize External interrupt 4 callback object */
+    extInt4CbObj.callback = NULL;
 
 }
 
@@ -154,6 +158,61 @@ void EVIC_INT_SourceRestore( INT_SOURCE source, bool status )
     }
 
     return;
+}
+
+void EVIC_ExternalInterruptEnable( EXTERNAL_INT_PIN extIntPin )
+{
+    IEC0SET = (uint32_t)extIntPin;
+}
+
+void EVIC_ExternalInterruptDisable( EXTERNAL_INT_PIN extIntPin )
+{
+    IEC0CLR = (uint32_t)extIntPin;
+}
+
+bool EVIC_ExternalInterruptCallbackRegister(
+    EXTERNAL_INT_PIN extIntPin,
+    const EXTERNAL_INT_PIN_CALLBACK callback,
+    uintptr_t context
+)
+{
+    bool status = true;
+    switch  (extIntPin)
+        {
+        case EXTERNAL_INT_4:
+            extInt4CbObj.callback = callback;
+            extInt4CbObj.context  = context;
+            break;
+        default:
+            status = false;
+            break;
+        }
+
+    return status;
+}
+
+
+// *****************************************************************************
+/* Function:
+    void EXTERNAL_4_InterruptHandler(void)
+
+  Summary:
+    Interrupt Handler for External Interrupt pin 4.
+
+  Remarks:
+    It is an internal function called from ISR, user should not call it directly.
+*/
+void __attribute__((used)) EXTERNAL_4_InterruptHandler(void)
+{
+    uintptr_t context_var;
+
+    IFS0CLR = _IFS0_INT4IF_MASK;
+
+    if(extInt4CbObj.callback != NULL)
+    {
+        context_var = extInt4CbObj.context;
+        extInt4CbObj.callback (EXTERNAL_INT_4, context_var);
+    }
 }
 
 

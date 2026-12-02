@@ -150,7 +150,7 @@ data:
       children:
       - children:
         - attributes:
-            value: GPIO
+            value: INT4
           type: User
         type: Values
       type: String
@@ -1234,6 +1234,137 @@ data:
           type: User
         type: Values
       type: Combo
+    USE_PPS_INPUT_1:
+      attributes:
+        id: USE_PPS_INPUT_1
+        label: USE PPS Input1
+      children:
+      - children:
+        - attributes:
+            value: 'true'
+          type: User
+        type: Values
+      type: Boolean
+    SYS_PORT_PPS_INPUT_PIN_1:
+      attributes:
+        id: SYS_PORT_PPS_INPUT_PIN_1
+        label: Pin
+      children:
+      - children:
+        - attributes:
+            id: visible
+          children:
+          - type: Value
+            value: 'true'
+          type: Boolean
+        type: Attributes
+      - children:
+        - attributes:
+            value: '6'
+          type: User
+        type: Values
+      type: KeyValueSet
+    SYS_PORT_PPS_INPUT_FUNCTION_1:
+      attributes:
+        id: SYS_PORT_PPS_INPUT_FUNCTION_1
+        label: Function
+      children:
+      - children:
+        - attributes:
+            id: visible
+          children:
+          - type: Value
+            value: 'true'
+          type: Boolean
+        type: Attributes
+      - children:
+        - attributes:
+            value: INT4
+          type: User
+        type: Values
+      type: Combo
+    EVIC_31_PRIVALUE:
+      attributes:
+        id: EVIC_31_PRIVALUE
+        label: EVIC_31_PRIVALUE
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: '201326592'
+          type: Dynamic
+        type: Values
+      type: Hex
+    EVIC_31_PRIORITY:
+      attributes:
+        id: EVIC_31_PRIORITY
+        label: Priority
+      children:
+      - children:
+        - attributes:
+            value: '3'
+          type: User
+        type: Values
+      type: Combo
+    EXTERNAL_4_INTERRUPT_ENABLE_UPDATE:
+      attributes:
+        id: EXTERNAL_4_INTERRUPT_ENABLE_UPDATE
+        label: EXTERNAL_4_INTERRUPT_ENABLE_UPDATE
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: 'false'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    EXTERNAL_4_EXTERNAL_INTERRUPT_UPDATE:
+      attributes:
+        id: EXTERNAL_4_EXTERNAL_INTERRUPT_UPDATE
+        label: EXTERNAL_4_EXTERNAL_INTERRUPT_UPDATE
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: 'true'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    EVIC_19_HANDLER_LOCK:
+      attributes:
+        id: EVIC_19_HANDLER_LOCK
+        label: EVIC_19_HANDLER_LOCK
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: 'true'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    EVIC_19_INTERRUPT_HANDLER:
+      attributes:
+        id: EVIC_19_INTERRUPT_HANDLER
+        label: EVIC_19_INTERRUPT_HANDLER
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: EXTERNAL_4_InterruptHandler
+          type: Dynamic
+        type: Values
+      type: String
+    EVIC_19_ENABLE:
+      attributes:
+        id: EVIC_19_ENABLE
+        label: Enable Ext INT 4 Interrupt
+      children:
+      - children:
+        - attributes:
+            value: 'true'
+          type: User
+        type: Values
+      type: Boolean
   userData:
     children:
     - attributes:

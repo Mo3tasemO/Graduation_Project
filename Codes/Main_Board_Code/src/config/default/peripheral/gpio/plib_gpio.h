@@ -63,11 +63,6 @@
 
 
 /*** Macros for GPIO_RA0_DRDY pin ***/
-#define GPIO_RA0_DRDY_Set()               (LATASET = (1<<0))
-#define GPIO_RA0_DRDY_Clear()             (LATACLR = (1<<0))
-#define GPIO_RA0_DRDY_Toggle()            (LATAINV= (1<<0))
-#define GPIO_RA0_DRDY_OutputEnable()      (TRISACLR = (1<<0))
-#define GPIO_RA0_DRDY_InputEnable()       (TRISASET = (1<<0))
 #define GPIO_RA0_DRDY_Get()               ((PORTA >> 0) & 0x1)
 #define GPIO_RA0_DRDY_GetLatch()          ((LATA >> 0) & 0x1)
 #define GPIO_RA0_DRDY_PIN                  GPIO_PIN_RA0
