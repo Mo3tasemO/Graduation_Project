@@ -70,6 +70,7 @@ void GPIO_Initialize ( void )
 
     /* PPS Input Remapping */
     SDI1R = 3;
+    INT4R = 0;
 
     /* PPS Output Remapping */
     RPA1R = 3;
