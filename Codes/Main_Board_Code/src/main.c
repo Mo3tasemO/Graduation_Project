@@ -34,6 +34,22 @@
 // *****************************************************************************
 // *****************************************************************************
 
+
+ADS1299_Config_t ADS1299 = {
+    .data_rate = OUT_DATA_RATE_500SPS,
+    .daisy_cfg = ADS1299_CONFIG1_DAISY_CHAIN_MODE,
+    .clock_output_enable = ADS1299_CONFIG1_CLK_OUTPUT_DISABLED,
+    .test_signal_source = ADS1299_CONFIG2_CAL_INT,
+    .test_signal_amplitude = ADS1299_CONFIG2_CAL_AMP_1X,
+    
+};
+
+
+
+
+
+
+
 int main ( void )
 {
     /* Initialize all modules */

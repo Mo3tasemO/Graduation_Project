@@ -53,6 +53,9 @@
 #define ADS1299_SEND_COMMAND_RDATAC     0x10
 #define ADS1299_SEND_COMMAND_SDATAC     0x11
 #define ADS1299_SEND_COMMAND_RDATA      0x12
+// 3- Register Read Commands
+#define ADS1299_RREG(st_add)            (0x20 | st_add)
+#define ADS1299_WREG(st_add)            (0x40 | st_add)
 /*-------------------------------------------------------------------------------------------------------------------*/
 // Configuration Register 1
 // Daisy-chain mode
@@ -383,13 +386,6 @@ typedef enum {
     OUT_DATA_RATE_250SPS,
 }CONFIG1_REG_DR_CFG_T;
 
-// Test signal frequency These bits determine the calibration signal frequency
-typedef enum {
-    CAL_FREQ_PULSED_AT_FCLK_DIV_21 = 0,
-    CAL_FREQ_PULSED_AT_FCLK_DIV_20,
-    CAL_FREQ_AT_DC = 3,
-}CONFIG2_REG_CAL_FREQ_CFG_T;
-
 
 typedef struct
 {
@@ -414,10 +410,10 @@ typedef struct
     /* Channel configuration: CH1SET to CH8SET */
     struct
     {
-        uint8_t power_down;
-        uint8_t gain;
-        uint8_t srb2_enable;
-        uint8_t input_mux;
+        uint8_t gain : 3;
+        uint8_t input_mux : 3;
+        uint8_t power_down : 1;
+        uint8_t srb2_enable : 1;
     } channel[8];
     /* BIAS configuration */
     uint8_t bias_sensp_mask;
@@ -443,8 +439,7 @@ typedef struct
 ADS1299_STATUS_T ADS1299_INIT(ADS1299_Config_t *ADS1299_CFG);    // INIT ADC CHIP
 ADS1299_STATUS_T ADS1299_DEINIT(ADS1299_Config_t *ADS1299_CFG);  // When PWDN is pulled low, all on-chip circuitry is powered down
 ADS1299_STATUS_T ADS1299_START_CONV(ADS1299_Config_t *ADS1299_CFG);
-ADS1299_STATUS_T ADS1299_SEND_COMMAND(ADS1299_Config_t *ADS1299_CFG, uint8_t command); // System/Data Read Commands
-ADS1299_STATUS_T ADS1299_WRITE_REGISTER_COMMAND(ADS1299_Config_t *ADS1299_CFG, uint8_t reg_address, uint8_t command); // WREG
+ADS1299_STATUS_T ADS1299_SEND_COMMAND(const uint8_t *buf, uint32_t len); // System/Data Read Commands
 ADS1299_STATUS_T ADS1299_READ_COMMAND(ADS1299_Config_t *ADS1299_CFG, uint8_t reg_address, uint8_t *ret_command); // RREG
 ADS1299_STATUS_T ADS1299_READ_DATA(ADS1299_Config_t *ADS1299_CFG, uint8_t *ret_data, size_t len);  // ADC returns 27 Bytes Of data
 ADS1299_STATUS_T ADS1299_STOP_CONV(ADS1299_Config_t *ADS1299_CFG);

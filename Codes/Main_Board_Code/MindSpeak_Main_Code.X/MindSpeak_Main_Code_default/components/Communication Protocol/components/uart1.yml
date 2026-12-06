@@ -21,6 +21,12 @@ data:
       attributes:
         id: BAUD_RATE
         label: Baud Rate
+      children:
+      - children:
+        - attributes:
+            value: '460800'
+          type: User
+        type: Values
       type: Integer
     BRG_VALUE:
       attributes:
@@ -79,6 +85,9 @@ data:
             id: uart1
             value: '1'
           type: Dynamic
+        - attributes:
+            value: '0'
+          type: User
         type: Values
       type: KeyValueSet
     UART_CLOCK_FREQ:
@@ -269,7 +278,7 @@ data:
       - children:
         - attributes:
             id: uart1
-            value: '0'
+            value: '8'
           type: Dynamic
         type: Values
       type: Hex

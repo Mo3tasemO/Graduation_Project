@@ -10,6 +10,9 @@
             <logicalFolder name="clk" displayName="clk" projectFiles="true">
               <itemPath>../src/config/default/peripheral/clk/plib_clk.h</itemPath>
             </logicalFolder>
+            <logicalFolder name="coretimer" displayName="coretimer" projectFiles="true">
+              <itemPath>../src/config/default/peripheral/coretimer/plib_coretimer.h</itemPath>
+            </logicalFolder>
             <logicalFolder name="evic" displayName="evic" projectFiles="true">
               <itemPath>../src/config/default/peripheral/evic/plib_evic.h</itemPath>
             </logicalFolder>
@@ -58,6 +61,7 @@
             <itemPath>MindSpeak_Main_Code_default/components/Communication Protocol/Communication Protocol.yml</itemPath>
           </logicalFolder>
           <itemPath>MindSpeak_Main_Code_default/components/core.yml</itemPath>
+          <itemPath>MindSpeak_Main_Code_default/components/core_timer.yml</itemPath>
           <itemPath>MindSpeak_Main_Code_default/components/dfp.yml</itemPath>
         </logicalFolder>
         <itemPath>MindSpeak_Main_Code_default/mcc-config.mc4</itemPath>
@@ -85,6 +89,9 @@
           <logicalFolder name="peripheral" displayName="peripheral" projectFiles="true">
             <logicalFolder name="clk" displayName="clk" projectFiles="true">
               <itemPath>../src/config/default/peripheral/clk/plib_clk.c</itemPath>
+            </logicalFolder>
+            <logicalFolder name="coretimer" displayName="coretimer" projectFiles="true">
+              <itemPath>../src/config/default/peripheral/coretimer/plib_coretimer.c</itemPath>
             </logicalFolder>
             <logicalFolder name="evic" displayName="evic" projectFiles="true">
               <itemPath>../src/config/default/peripheral/evic/plib_evic.c</itemPath>
