@@ -5,9 +5,9 @@
         <group>
             <file>file:/D:/Projects/Graduation_Project/Codes/Main_Board_Code/src/main.c</file>
             <file>file:/D:/Projects/Graduation_Project/Codes/Main_Board_Code/MindSpeak_Main_Code.X/Application.h</file>
-            <file>file:/D:/Projects/Graduation_Project/Codes/Main_Board_Code/src/config/default/peripheral/spi/spi_master/plib_spi1_master.h</file>
-            <file>file:/D:/Projects/Graduation_Project/Codes/Main_Board_Code/src/config/default/peripheral/spi/spi_master/plib_spi1_master.c</file>
-            <file>file:/D:/Projects/Graduation_Project/Codes/Main_Board_Code/src/config/default/peripheral/clk/plib_clk.c</file>
+            <file>file:/D:/Projects/Graduation_Project/Codes/Main_Board_Code/MindSpeak_Main_Code.X/HAL_LAYER/ADS1299/HAL_ADS1299.c</file>
+            <file>file:/D:/Projects/Graduation_Project/Codes/Main_Board_Code/MindSpeak_Main_Code.X/HAL_LAYER/ADS1299/HAL_ADS1299.h</file>
+            <file>file:/D:/Projects/Graduation_Project/Codes/Main_Board_Code/MindSpeak_Main_Code.X/HAL_LAYER/ADS1299/HAL_ADS1299_CFG.h</file>
             <file>file:/D:/Projects/Graduation_Project/Codes/Main_Board_Code/src/config/default/initialization.c</file>
         </group>
     </open-files>

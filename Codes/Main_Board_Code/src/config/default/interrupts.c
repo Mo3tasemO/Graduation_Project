@@ -66,6 +66,7 @@
 // Section: System Interrupt Vector declarations
 // *****************************************************************************
 // *****************************************************************************
+void EXTERNAL_4_Handler (void);
 void SPI_1_Handler (void);
 void UART_1_Handler (void);
 
@@ -75,7 +76,12 @@ void UART_1_Handler (void);
 // Section: System Interrupt Vector definitions
 // *****************************************************************************
 // *****************************************************************************
-void __attribute__((used)) __ISR(_SPI_1_VECTOR, ipl1SOFT) SPI_1_Handler (void)
+void __attribute__((used)) __ISR(_EXTERNAL_4_VECTOR, ipl3SOFT) EXTERNAL_4_Handler (void)
+{
+    EXTERNAL_4_InterruptHandler();
+}
+
+void __attribute__((used)) __ISR(_SPI_1_VECTOR, ipl2SOFT) SPI_1_Handler (void)
 {
     SPI_1_InterruptHandler();
 }

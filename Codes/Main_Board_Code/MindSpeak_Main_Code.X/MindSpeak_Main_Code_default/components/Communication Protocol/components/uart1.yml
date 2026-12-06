@@ -1,6 +1,6 @@
 configVersion: 1.0.0
 componentName: uart1
-coreVersion: 5.9.0
+coreVersion: 5.9.2
 device: PIC32MX250F128B
 library: []
 dependency:
@@ -21,6 +21,12 @@ data:
       attributes:
         id: BAUD_RATE
         label: Baud Rate
+      children:
+      - children:
+        - attributes:
+            value: '460800'
+          type: User
+        type: Values
       type: Integer
     BRG_VALUE:
       attributes:
@@ -53,6 +59,21 @@ data:
       attributes:
         id: UART_AUTOMATIC_ADDR_DETECTION_ENABLE
         label: Enable Automatic Address Detection?
+      children:
+      - children:
+        - attributes:
+            id: readOnly
+          children:
+          - type: Value
+            value: 'false'
+          type: Boolean
+        type: Attributes
+      - children:
+        - attributes:
+            id: uart1
+            value: 'false'
+          type: Dynamic
+        type: Values
       type: Boolean
     UART_BRGH:
       attributes:
@@ -64,6 +85,9 @@ data:
             id: uart1
             value: '1'
           type: Dynamic
+        - attributes:
+            value: '0'
+          type: User
         type: Values
       type: KeyValueSet
     UART_CLOCK_FREQ:
@@ -117,6 +141,12 @@ data:
       attributes:
         id: UART_PDBIT_SELECT
         label: Parity and Data Selection bits
+      children:
+      - children:
+        - attributes:
+            value: '3'
+          type: User
+        type: Values
       type: KeyValueSet
     UART_RING_BUFFER_ENABLE:
       attributes:
@@ -182,6 +212,13 @@ data:
       attributes:
         id: USART_DATA_BITS
         label: USART_DATA_BITS
+      children:
+      - children:
+        - attributes:
+            id: uart1
+            value: DRV_USART_DATA_8_BIT
+          type: Dynamic
+        type: Values
       type: String
     USART_FRAMING_ERROR_VALUE:
       attributes:
@@ -233,4 +270,16 @@ data:
         id: USART_STOP_2_BIT_MASK
         label: USART_STOP_2_BIT_MASK
       type: String
+    UMODE_VALUE:
+      attributes:
+        id: UMODE_VALUE
+        label: UMODE_VALUE
+      children:
+      - children:
+        - attributes:
+            id: uart1
+            value: '8'
+          type: Dynamic
+        type: Values
+      type: Hex
   userData: {}

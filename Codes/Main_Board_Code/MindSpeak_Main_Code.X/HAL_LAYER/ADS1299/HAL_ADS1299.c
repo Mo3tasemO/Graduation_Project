@@ -1,0 +1,449 @@
+/* 
+ * File:   HAL_ADS1299.c
+ * Author: Moata
+ *
+ * Created on November 29, 2026, 12:08 AM
+ */
+
+
+#include "HAL_ADS1299.h"
+
+static void ADS1299_CONFIG1_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
+static void ADS1299_CONFIG2_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
+static void ADS1299_CONFIG3_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
+static void ADS1299_LOFF_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
+static void ADS1299_CHnSET_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
+
+
+ADS1299_STATUS_T ADS1299_INIT(ADS1299_Config_t *ADS1299_CFG){
+    ADS1299_STATUS_T ret = ADS1299_NOK;
+    if(NULL == ADS1299_CFG){
+        ret = ADS1299_NOK;
+    }
+    else{
+        // Power Up Sequence
+        delay_ms(150);
+        GPIO_RB10_ADC_RESET_Clear();
+        delay_us(10);
+        GPIO_RB10_ADC_RESET_Set();
+        delay_us(50); // Issue Reset Pulse, Wait for 18 tCLKs
+        ADS1299_CONFIG1_REG_CFG(ADS1299_CFG);
+        ADS1299_CONFIG2_REG_CFG(ADS1299_CFG);
+        ADS1299_CONFIG3_REG_CFG(ADS1299_CFG);
+        ADS1299_LOFF_REG_CFG(ADS1299_CFG);
+        ADS1299_CHnSET_REG_CFG(ADS1299_CFG);
+        ret = ADS1299_OK;
+    }
+    return ret;
+}
+ADS1299_STATUS_T ADS1299_DEINIT(ADS1299_Config_t *ADS1299_CFG){
+    ADS1299_STATUS_T ret = ADS1299_NOK;
+    if(NULL == ADS1299_CFG){
+        ret = ADS1299_NOK;
+    }
+    else{
+        
+        ret = ADS1299_OK;
+    }
+    return ret;
+}
+ADS1299_STATUS_T ADS1299_START_CONV(ADS1299_Config_t *ADS1299_CFG){
+    ADS1299_STATUS_T ret = ADS1299_NOK;
+    if(NULL == ADS1299_CFG){
+        ret = ADS1299_NOK;
+    }
+    else{
+        
+        ret = ADS1299_OK;
+    }
+    return ret;
+}
+ADS1299_STATUS_T ADS1299_SEND_COMMAND(const uint8_t *cmd, uint32_t len){
+    ADS1299_STATUS_T ret = ADS1299_NOK;
+    if(NULL == cmd){
+        ret = ADS1299_NOK;
+    }
+    else{
+        GPIO_RB15_CS1_Clear();
+        SPI1_Write((void *)cmd, len);
+        while (SPI1_IsBusy());
+        GPIO_RB15_CS1_Set();
+        delay_us(10);               /* >= 4 tCLK between commands */
+        ret = ADS1299_OK; 
+    }
+    return ret;
+}
+ADS1299_STATUS_T ADS1299_READ_COMMAND(ADS1299_Config_t *ADS1299_CFG, uint8_t reg_address, uint8_t *ret_command){
+    ADS1299_STATUS_T ret = ADS1299_NOK;
+    if((NULL == ADS1299_CFG) || (NULL == ret_command)){
+        ret = ADS1299_NOK;
+    }
+    else{
+        
+        
+        ret = ADS1299_OK;        
+    } 
+    return ret;
+}
+ADS1299_STATUS_T ADS1299_READ_DATA(ADS1299_Config_t *ADS1299_CFG, uint8_t *ret_data, size_t len){
+    ADS1299_STATUS_T ret = ADS1299_NOK;
+    if((NULL == ADS1299_CFG) || (NULL == ret_data)){
+        ret = ADS1299_NOK;
+    }
+    else{
+        
+        
+        ret = ADS1299_OK;        
+    } 
+    return ret;
+}
+ADS1299_STATUS_T ADS1299_STOP_CONV(ADS1299_Config_t *ADS1299_CFG){
+    ADS1299_STATUS_T ret = ADS1299_NOK;
+    if(NULL == ADS1299_CFG){
+        ret = ADS1299_NOK;
+    }
+    else{
+        
+        
+        ret = ADS1299_OK;        
+    }
+    return ret;
+}
+ADS1299_STATUS_T ADS1299_RESET_CHIP(ADS1299_Config_t *ADS1299_CFG){
+    ADS1299_STATUS_T ret = ADS1299_NOK;
+    if(NULL == ADS1299_CFG){
+        ret = ADS1299_NOK;
+    }
+    else{
+        
+        
+        ret = ADS1299_OK;        
+    } 
+    return ret;
+}
+bool ADS1299_CONV_STATUS(ADS1299_Config_t *ADS1299_CFG){
+    ADS1299_STATUS_T ret = ADS1299_NOK;
+    if(NULL == ADS1299_CFG){
+        ret = ADS1299_NOK;
+    }
+    else{
+        
+        
+        ret = ADS1299_OK;        
+    } 
+    return ret;
+}
+
+static void ADS1299_CONFIG1_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
+    uint8_t config1_cfg = 0;
+    uint8_t sdatac = ADS1299_SEND_COMMAND_SDATAC;
+    if(ADS1299_CFG->clock_output_enable == ADS1299_CONFIG1_CLK_OUTPUT_ENABLED){
+        config1_cfg = ADS1299_CONFIG1_CLK_OUTPUT_ENABLED;
+    }
+    else if(ADS1299_CFG->clock_output_enable == ADS1299_CONFIG1_CLK_OUTPUT_DISABLED){
+        config1_cfg = ADS1299_CONFIG1_CLK_OUTPUT_DISABLED;
+    }
+    else{
+        /* Nothing */
+    }
+    if(ADS1299_CFG->daisy_cfg == ADS1299_CONFIG1_DAISY_CHAIN_MODE){
+        config1_cfg |= ADS1299_CONFIG1_DAISY_CHAIN_MODE;
+    }
+    else if(ADS1299_CFG->daisy_cfg == ADS1299_CONFIG1_MULTIPLE_READBACK_MODE){
+        config1_cfg |= ADS1299_CONFIG1_MULTIPLE_READBACK_MODE;
+    }
+    else{
+        /* Nothing */
+    }
+    switch(ADS1299_CFG->data_rate){
+        case OUT_DATA_RATE_16KSPS:
+            config1_cfg |= ADS1299_CONFIG1_DR_16000_SPS;
+            break;
+        case OUT_DATA_RATE_8KSPS:
+            config1_cfg |= ADS1299_CONFIG1_DR_8000_SPS;
+            break;    
+        case OUT_DATA_RATE_4KSPS:
+            config1_cfg |= ADS1299_CONFIG1_DR_4000_SPS;
+            break;
+        case OUT_DATA_RATE_2KSPS:
+            config1_cfg |= ADS1299_CONFIG1_DR_2000_SPS;
+            break;
+        case OUT_DATA_RATE_1KSPS:
+            config1_cfg |= ADS1299_CONFIG1_DR_1000_SPS;
+            break;
+        case OUT_DATA_RATE_500SPS:
+            config1_cfg |= ADS1299_CONFIG1_DR_500_SPS;
+            break;
+        case OUT_DATA_RATE_250SPS:
+            config1_cfg |= ADS1299_CONFIG1_DR_250_SPS;
+            break;
+        default:
+            config1_cfg |= ADS1299_CONFIG1_DR_250_SPS;
+    }
+    config1_cfg |= ADS1299_CONFIG1_RESERVED_BITS;
+    ADS1299_SEND_COMMAND(&sdatac, 1);
+    uint8_t config1_cmd[3] = {
+                      ADS1299_WREG(ADS1299_CONFIG1_REGISTER), 
+                      0x00,
+                      config1_cfg};
+    ADS1299_SEND_COMMAND(config1_cmd, 3);
+}
+static void ADS1299_CONFIG2_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
+    uint8_t config2_cfg = 0;
+    uint8_t sdatac = ADS1299_SEND_COMMAND_SDATAC;
+    if(ADS1299_CFG -> test_signal_source == ADS1299_CONFIG2_CAL_EXT){
+        config2_cfg = ADS1299_CONFIG2_CAL_EXT;
+    }
+    else if(ADS1299_CFG -> test_signal_source == ADS1299_CONFIG2_CAL_INT){
+        config2_cfg = ADS1299_CONFIG2_CAL_INT;
+    }
+    else{
+        /* Nothing */
+    }
+    if(ADS1299_CFG -> test_signal_amplitude == ADS1299_CONFIG2_CAL_AMP_1X){
+        config2_cfg |= ADS1299_CONFIG2_CAL_AMP_1X;
+    }
+    else if(ADS1299_CFG -> test_signal_amplitude == ADS1299_CONFIG2_CAL_AMP_2X){
+        config2_cfg |= ADS1299_CONFIG2_CAL_AMP_2X;
+    }
+    else{
+        /* Nothing */
+    }
+    switch(ADS1299_CFG -> test_signal_frequency){
+        case ADS1299_CONFIG2_CAL_FREQ_FCLK_DIV_2_21:
+            config2_cfg |= ADS1299_CONFIG2_CAL_FREQ_FCLK_DIV_2_21;
+            break;
+        case ADS1299_CONFIG2_CAL_FREQ_FCLK_DIV_2_20:
+            config2_cfg |= ADS1299_CONFIG2_CAL_FREQ_FCLK_DIV_2_20;
+            break;
+        case ADS1299_CONFIG2_CAL_FREQ_DC:
+            config2_cfg |= ADS1299_CONFIG2_CAL_FREQ_DC;
+            break;
+        default :
+            config2_cfg |= ADS1299_CONFIG2_CAL_FREQ_FCLK_DIV_2_21;       
+    }
+    config2_cfg |= ADS1299_CONFIG2_RESERVED_BITS;
+    ADS1299_SEND_COMMAND(&sdatac, 1);
+    uint8_t config2_cmd[3] = {
+                      ADS1299_WREG(ADS1299_CONFIG2_REGISTER), 
+                      0x00,
+                      config2_cfg};
+    ADS1299_SEND_COMMAND(config2_cmd, 3);
+}
+static void ADS1299_CONFIG3_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
+    uint8_t config3_cfg = 0;
+    uint8_t sdatac = ADS1299_SEND_COMMAND_SDATAC;
+    if(ADS1299_CFG -> reference_buffer_enable == ADS1299_CONFIG3_REFBUF_DISABLED){
+        config3_cfg = ADS1299_CONFIG3_REFBUF_DISABLED;
+    }
+    else if(ADS1299_CFG -> reference_buffer_enable == ADS1299_CONFIG3_REFBUF_ENABLED){
+        config3_cfg = ADS1299_CONFIG3_REFBUF_ENABLED;
+    }
+    else{
+        /* Nothing */
+    }
+    if(ADS1299_CFG -> bias_measure_enable == ADS1299_CONFIG3_BIAS_MEAS_DISABLED){
+        config3_cfg |= ADS1299_CONFIG3_BIAS_MEAS_DISABLED;
+    }
+    else if(ADS1299_CFG -> bias_measure_enable == ADS1299_CONFIG3_BIAS_MEAS_ENABLED){
+        config3_cfg |= ADS1299_CONFIG3_BIAS_MEAS_ENABLED;
+    }
+    else{
+        /* Nothing */
+    }
+    if(ADS1299_CFG -> bias_reference_internal == ADS1299_CONFIG3_BIASREF_EXTERNAL){
+        config3_cfg |= ADS1299_CONFIG3_BIASREF_EXTERNAL;
+    }
+    else if(ADS1299_CFG -> bias_reference_internal == ADS1299_CONFIG3_BIASREF_INTERNAL){
+        config3_cfg |= ADS1299_CONFIG3_BIASREF_INTERNAL;
+    }
+    else{
+        /* Nothing */
+    }
+    if(ADS1299_CFG -> bias_buffer_enable == ADS1299_CONFIG3_BIAS_BUFFER_DISABLED){
+        config3_cfg |= ADS1299_CONFIG3_BIAS_BUFFER_DISABLED;
+    }
+    else if(ADS1299_CFG -> bias_buffer_enable == ADS1299_CONFIG3_BIAS_BUFFER_ENABLED){
+        config3_cfg |= ADS1299_CONFIG3_BIAS_BUFFER_ENABLED;
+    }
+    else{
+        /* Nothing */
+    }
+    if(ADS1299_CFG -> bias_sense_enable == ADS1299_CONFIG3_BIAS_SENSE_DISABLED){
+        config3_cfg |= ADS1299_CONFIG3_BIAS_SENSE_DISABLED;
+    }
+    else if(ADS1299_CFG -> bias_sense_enable == ADS1299_CONFIG3_BIAS_SENSE_ENABLED){
+        config3_cfg |= ADS1299_CONFIG3_BIAS_SENSE_ENABLED;
+    }
+    else{
+        /* Nothing */
+    }
+    config3_cfg |= ADS1299_CONFIG3_RESERVED_BITS;
+    ADS1299_SEND_COMMAND(&sdatac, 1);
+    uint8_t config3_cmd[3] = {
+                      ADS1299_WREG(ADS1299_CONFIG3_REGISTER), 
+                      0x00,
+                      config3_cfg};
+    ADS1299_SEND_COMMAND(config3_cmd, 3);
+}
+static void ADS1299_LOFF_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
+    uint8_t loff_cfg = 0;
+    uint8_t sdatac = ADS1299_SEND_COMMAND_SDATAC;
+    switch(ADS1299_CFG -> lead_off_threshold){
+        case ADS1299_LOFF_COMP_TH_95_5:
+            loff_cfg = ADS1299_LOFF_COMP_TH_95_5;
+            break;
+        case ADS1299_LOFF_COMP_TH_92_5_7_5:
+            loff_cfg = ADS1299_LOFF_COMP_TH_92_5_7_5;
+            break;
+        case ADS1299_LOFF_COMP_TH_90_10:
+            loff_cfg = ADS1299_LOFF_COMP_TH_90_10;
+            break;
+        case ADS1299_LOFF_COMP_TH_87_5_12_5:
+            loff_cfg = ADS1299_LOFF_COMP_TH_87_5_12_5;
+            break;
+        case ADS1299_LOFF_COMP_TH_85_15:
+            loff_cfg = ADS1299_LOFF_COMP_TH_85_15;
+            break;
+        case ADS1299_LOFF_COMP_TH_80_20:
+            loff_cfg = ADS1299_LOFF_COMP_TH_80_20;
+            break;
+        case ADS1299_LOFF_COMP_TH_75_25:
+            loff_cfg = ADS1299_LOFF_COMP_TH_75_25;
+            break;
+        case ADS1299_LOFF_COMP_TH_70_30:
+            loff_cfg = ADS1299_LOFF_COMP_TH_70_30;
+            break; 
+        default:
+            loff_cfg = ADS1299_LOFF_COMP_TH_95_5;
+    }
+    switch(ADS1299_CFG -> lead_off_current){
+        case ADS1299_LOFF_CURRENT_6_NA:
+            loff_cfg |= ADS1299_LOFF_CURRENT_6_NA;
+            break;
+        case ADS1299_LOFF_CURRENT_24_NA:
+            loff_cfg |= ADS1299_LOFF_CURRENT_24_NA;
+            break;
+        case ADS1299_LOFF_CURRENT_6_UA:
+            loff_cfg |= ADS1299_LOFF_CURRENT_6_UA;
+            break;
+        case ADS1299_LOFF_CURRENT_24_UA:
+            loff_cfg |= ADS1299_LOFF_CURRENT_24_UA;
+            break;
+        default:
+            loff_cfg |= ADS1299_LOFF_CURRENT_6_NA;
+    }
+    switch(ADS1299_CFG -> lead_off_frequency){
+        case ADS1299_LOFF_FREQ_DC:
+            loff_cfg |= ADS1299_LOFF_FREQ_DC;
+            break;
+        case ADS1299_LOFF_FREQ_7_8_HZ:
+            loff_cfg |= ADS1299_LOFF_FREQ_7_8_HZ;
+            break;
+        case ADS1299_LOFF_FREQ_31_2_HZ:
+            loff_cfg |= ADS1299_LOFF_FREQ_31_2_HZ;
+            break;
+        case ADS1299_LOFF_FREQ_FDR_DIV_4:
+            loff_cfg |= ADS1299_LOFF_FREQ_FDR_DIV_4;
+            break;
+        default:
+            loff_cfg |= ADS1299_LOFF_FREQ_DC;
+    }
+    ADS1299_SEND_COMMAND(&sdatac, 1);
+    uint8_t loff_cmd[3] = {
+                      ADS1299_WREG(ADS1299_LOFF_REGISTER), 
+                      0x00,
+                      loff_cfg};
+    ADS1299_SEND_COMMAND(loff_cmd, 3);
+}
+static void ADS1299_CHnSET_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
+    uint8_t chnset_cfg[8];
+    uint8_t sdatac = ADS1299_SEND_COMMAND_SDATAC;
+    for(int i = 0; i < 8; i++){
+        switch(ADS1299_CFG -> channel[i].power_down){
+            case ADS1299_CHnSET_POWER_NORMAL:
+                chnset_cfg[i] = ADS1299_CHnSET_POWER_NORMAL;
+                break;
+            case ADS1299_CHnSET_POWER_DOWN:
+                chnset_cfg[i] = ADS1299_CHnSET_POWER_DOWN;
+                break;
+            default:
+                chnset_cfg[i] = ADS1299_CHnSET_POWER_NORMAL;                
+        }
+        switch(ADS1299_CFG -> channel[i].gain){
+            case ADS1299_CHnSET_GAIN_1:
+                chnset_cfg[i] |= ADS1299_CHnSET_GAIN_1;
+                break;
+            case ADS1299_CHnSET_GAIN_2:
+                chnset_cfg[i] |= ADS1299_CHnSET_GAIN_2;
+                break;
+            case ADS1299_CHnSET_GAIN_4:
+                chnset_cfg[i] |= ADS1299_CHnSET_GAIN_4;
+                break;
+            case ADS1299_CHnSET_GAIN_6:
+                chnset_cfg[i] |= ADS1299_CHnSET_GAIN_6;
+                break;
+            case ADS1299_CHnSET_GAIN_8:
+                chnset_cfg[i] |= ADS1299_CHnSET_GAIN_8;
+                break;
+            case ADS1299_CHnSET_GAIN_12:
+                chnset_cfg[i] |= ADS1299_CHnSET_GAIN_12;
+                break;
+            case ADS1299_CHnSET_GAIN_24:
+                chnset_cfg[i] |= ADS1299_CHnSET_GAIN_24;
+                break;      
+            default:
+                chnset_cfg[i] |= ADS1299_CHnSET_GAIN_1;                
+        }
+        switch(ADS1299_CFG -> channel[i].input_mux){
+            case ADS1299_CHnSET_MUX_NORMAL:
+                chnset_cfg[i] |= ADS1299_CHnSET_MUX_NORMAL;
+                break;
+            case ADS1299_CHnSET_MUX_SHORTED:
+                chnset_cfg[i] |= ADS1299_CHnSET_MUX_SHORTED;
+                break;
+            case ADS1299_CHnSET_MUX_BIAS_MEASUREMENT:
+                chnset_cfg[i] |= ADS1299_CHnSET_MUX_BIAS_MEASUREMENT;
+                break;
+            case ADS1299_CHnSET_MUX_MVDD:
+                chnset_cfg[i] |= ADS1299_CHnSET_MUX_MVDD;
+                break;
+            case ADS1299_CHnSET_MUX_TEMPERATURE:
+                chnset_cfg[i] |= ADS1299_CHnSET_MUX_TEMPERATURE;
+                break;
+            case ADS1299_CHnSET_MUX_TEST_SIGNAL:
+                chnset_cfg[i] |= ADS1299_CHnSET_MUX_TEST_SIGNAL;
+                break;
+            case ADS1299_CHnSET_MUX_BIAS_DRP:
+                chnset_cfg[i] |= ADS1299_CHnSET_MUX_BIAS_DRP;
+                break;
+            case ADS1299_CHnSET_MUX_BIAS_DRN:
+                chnset_cfg[i] |= ADS1299_CHnSET_MUX_BIAS_DRN;
+                break;      
+            default:
+                chnset_cfg[i] |= ADS1299_CHnSET_MUX_NORMAL;                
+        }
+        if(ADS1299_CFG -> channel[i].srb2_enable == ADS1299_CHnSET_SRB2_DISCONNECTED){
+            chnset_cfg[i] |= ADS1299_CHnSET_SRB2_DISCONNECTED;                    
+        }
+        else if(ADS1299_CFG -> channel[i].srb2_enable == ADS1299_CHnSET_SRB2_CONNECTED){
+            chnset_cfg[i] |= ADS1299_CHnSET_SRB2_CONNECTED;        
+        }
+        else{
+            /* Nothing */
+        }
+    }
+    ADS1299_SEND_COMMAND(&sdatac, 1);
+    uint8_t chnset_cmd[10] = {
+                      ADS1299_WREG(ADS1299_CH1SET_REGISTER), 
+                      0x07,
+                      chnset_cfg[0],
+                      chnset_cfg[1],
+                      chnset_cfg[2],
+                      chnset_cfg[3],
+                      chnset_cfg[4],
+                      chnset_cfg[5],
+                      chnset_cfg[6],
+                      chnset_cfg[7]};
+    ADS1299_SEND_COMMAND(chnset_cmd, 10);
+}
