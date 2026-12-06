@@ -90,7 +90,7 @@ void UART1_Initialize( void )
     /* PDSEL = 0 */
     /* UEN = 0 */
 
-    U1MODE = 0x0;
+    U1MODE = 0x8;
 
     /* Enable UART1 Receiver and Transmitter */
     U1STASET = (_U1STA_UTXEN_MASK | _U1STA_URXEN_MASK | _U1STA_UTXISEL1_MASK );
@@ -155,7 +155,7 @@ bool UART1_SerialSetup( UART_SERIAL_SETUP *setup, uint32_t srcClkFreq )
         }
 
         /* Calculate BRG value */
-        uxbrg = (((srcClkFreq >> 4) + (baud >> 1)) / baud);
+        uxbrg = (((srcClkFreq >> 2) + (baud >> 1)) / baud);
         /* Check if the baud value can be set with low baud settings */
         if (uxbrg < 1U)
         {

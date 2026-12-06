@@ -76,7 +76,7 @@ data:
       children:
       - children:
         - attributes:
-            value: '110000'
+            value: '1000000'
           type: User
         type: Values
       type: Integer
@@ -88,7 +88,7 @@ data:
       - children:
         - attributes:
             id: spi1
-            value: '217'
+            value: '23'
           type: Dynamic
         type: Values
       type: Integer
@@ -142,13 +142,13 @@ data:
             id: max
           children:
           - type: Value
-            value: '4294967295'
+            value: '255'
           type: Long
         type: Attributes
       - children:
         - attributes:
             id: spi1
-            value: '4294967295'
+            value: '255'
           type: Dynamic
         - attributes:
             value: '4294967295'
@@ -244,6 +244,12 @@ data:
       attributes:
         id: SPI_SPICON_CLK_PH
         label: SPI Clock Edge Select bit
+      children:
+      - children:
+        - attributes:
+            value: '1'
+          type: User
+        type: Values
       type: KeyValueSet
     SPI_SPICON_CLK_POL:
       attributes:
@@ -257,7 +263,7 @@ data:
       children:
       - children:
         - attributes:
-            value: '1'
+            value: '3'
           type: User
         type: Values
       type: KeyValueSet
@@ -265,6 +271,12 @@ data:
       attributes:
         id: SPI_SPICON_MSSEN
         label: Master Mode Slave Select Enable bit
+      children:
+      - children:
+        - attributes:
+            value: '1'
+          type: User
+        type: Values
       type: KeyValueSet
     SPI_SPICON_SMP:
       attributes:
