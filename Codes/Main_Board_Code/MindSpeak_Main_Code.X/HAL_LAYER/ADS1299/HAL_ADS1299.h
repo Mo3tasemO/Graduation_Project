@@ -386,6 +386,36 @@ typedef enum {
     OUT_DATA_RATE_250SPS,
 }CONFIG1_REG_DR_CFG_T;
 
+typedef enum {
+    ADS1299_GAIN_1 = 0,
+    ADS1299_GAIN_2,
+    ADS1299_GAIN_4,
+    ADS1299_GAIN_6,
+    ADS1299_GAIN_8,
+    ADS1299_GAIN_12,
+    ADS1299_GAIN_24,
+}CHnSET_REG_GAIN_CFG_T;
+
+typedef enum {
+    ADS1299_MUX_NORMAL = 0,
+    ADS1299_MUX_SHORTED,
+    ADS1299_MUX_BIAS_MEASUREMENT,
+    ADS1299_MUX_MVDD,
+    ADS1299_MUX_TEMPERATURE,
+    ADS1299_MUX_TEST_SIGNAL,
+    ADS1299_MUX_BIAS_DRP,
+    ADS1299_MUX_BIAS_DRN
+}CHnSET_REG_MUX_CFG_T;
+
+typedef enum {
+    ADS1299_POWER_NORMAL = 0,
+    ADS1299_POWER_DOWN,
+}CHnSET_REG_PD_CFG_T;
+
+typedef enum {
+    ADS1299_SRB2_DISCONNECTED = 0,
+    ADS1299_SRB2_CONNECTED,
+}CHnSET_REG_SRB2_CFG_T;
 
 typedef struct
 {
@@ -437,13 +467,12 @@ typedef struct
 
 /* Section: Function Declarations */
 ADS1299_STATUS_T ADS1299_INIT(ADS1299_Config_t *ADS1299_CFG);    // INIT ADC CHIP
-ADS1299_STATUS_T ADS1299_DEINIT(ADS1299_Config_t *ADS1299_CFG);  // When PWDN is pulled low, all on-chip circuitry is powered down
 ADS1299_STATUS_T ADS1299_START_CONV(ADS1299_Config_t *ADS1299_CFG);
 ADS1299_STATUS_T ADS1299_SEND_COMMAND(const uint8_t *buf, uint32_t len); // System/Data Read Commands
-ADS1299_STATUS_T ADS1299_READ_COMMAND(ADS1299_Config_t *ADS1299_CFG, uint8_t reg_address, uint8_t *ret_command); // RREG
-ADS1299_STATUS_T ADS1299_READ_DATA(ADS1299_Config_t *ADS1299_CFG, uint8_t *ret_data, size_t len);  // ADC returns 27 Bytes Of data
+ADS1299_STATUS_T ADS1299_READ_REG_DATA(uint8_t reg_address, uint8_t *ret_data); // RREG
+ADS1299_STATUS_T ADS1299_READ_DATA(uint8_t reg_address, uint8_t *ret_data, size_t len);  // ADC returns 27 Bytes Of data
 ADS1299_STATUS_T ADS1299_STOP_CONV(ADS1299_Config_t *ADS1299_CFG);
-ADS1299_STATUS_T ADS1299_RESET_CHIP(ADS1299_Config_t *ADS1299_CFG);
+void ADS1299_RESET_CHIP(void);
 bool ADS1299_CONV_STATUS(ADS1299_Config_t *ADS1299_CFG); // DRDY is an output signal which transitions from high to low indicating new conversion data are ready
 #endif	/* HAL_ADS1299_H */
 
