@@ -176,11 +176,11 @@ void SYS_Initialize ( void* data )
 
 
     EVIC_Initialize();
-
+    
 	/* Enable global interrupts */
     (void)__builtin_enable_interrupts();
 
-
+    
 
     /* MISRAC 2023 deviation block end */
 }

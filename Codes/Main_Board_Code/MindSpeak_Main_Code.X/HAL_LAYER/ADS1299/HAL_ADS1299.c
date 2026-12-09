@@ -11,8 +11,15 @@
 static void ADS1299_CONFIG1_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
 static void ADS1299_CONFIG2_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
 static void ADS1299_CONFIG3_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
+static void ADS1299_CONFIG4_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
 static void ADS1299_LOFF_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
 static void ADS1299_CHnSET_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
+static void ADS1299_BIAS_SENP_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
+static void ADS1299_BIAS_SENN_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
+static void ADS1299_LOFF_SENSP_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
+static void ADS1299_LOFF_SENSN_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
+static void ADS1299_LOFF_FLIP_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
+static void ADS1299_MISC1_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
 
 
 ADS1299_STATUS_T ADS1299_INIT(ADS1299_Config_t *ADS1299_CFG){
@@ -35,6 +42,13 @@ ADS1299_STATUS_T ADS1299_INIT(ADS1299_Config_t *ADS1299_CFG){
         ADS1299_CONFIG3_REG_CFG(ADS1299_CFG);
         ADS1299_LOFF_REG_CFG(ADS1299_CFG);
         ADS1299_CHnSET_REG_CFG(ADS1299_CFG);
+        ADS1299_BIAS_SENP_REG_CFG(ADS1299_CFG);
+        ADS1299_BIAS_SENN_REG_CFG(ADS1299_CFG);
+        ADS1299_LOFF_SENSP_REG_CFG(ADS1299_CFG);
+        ADS1299_LOFF_SENSN_REG_CFG(ADS1299_CFG);
+        ADS1299_LOFF_FLIP_REG_CFG(ADS1299_CFG);
+        ADS1299_MISC1_REG_CFG(ADS1299_CFG);
+        ADS1299_CONFIG4_REG_CFG(ADS1299_CFG);
         ret = ADS1299_OK;
     }
     return ret;
@@ -42,11 +56,14 @@ ADS1299_STATUS_T ADS1299_INIT(ADS1299_Config_t *ADS1299_CFG){
 
 ADS1299_STATUS_T ADS1299_START_CONV(ADS1299_Config_t *ADS1299_CFG){
     ADS1299_STATUS_T ret = ADS1299_NOK;
+    uint8_t cmd_start = ADS1299_SEND_COMMAND_START;
+    uint8_t cmd_rdatac = ADS1299_SEND_COMMAND_RDATAC;
     if(NULL == ADS1299_CFG){
         ret = ADS1299_NOK;
     }
     else{
-        
+        ADS1299_SEND_COMMAND(&cmd_rdatac, 1);        
+        ADS1299_SEND_COMMAND(&cmd_start, 1);
         ret = ADS1299_OK;
     }
     return ret;
@@ -91,7 +108,7 @@ ADS1299_STATUS_T ADS1299_READ_REG_DATA(uint8_t reg_address, uint8_t *ret_data){
     return ret;
 }
 
-ADS1299_STATUS_T ADS1299_READ_DATA(uint8_t reg_address, uint8_t *ret_data, size_t len){
+ADS1299_STATUS_T ADS1299_READ_DATA(uint8_t *ret_data, size_t len){
     if(NULL == ret_data){
         return ADS1299_NOK;
     }
@@ -104,15 +121,42 @@ ADS1299_STATUS_T ADS1299_READ_DATA(uint8_t reg_address, uint8_t *ret_data, size_
 
 ADS1299_STATUS_T ADS1299_STOP_CONV(ADS1299_Config_t *ADS1299_CFG){
     ADS1299_STATUS_T ret = ADS1299_NOK;
+    uint8_t cmd_stop = ADS1299_SEND_COMMAND_STOP;
+    uint8_t cmd_sdatac = ADS1299_SEND_COMMAND_SDATAC;
     if(NULL == ADS1299_CFG){
         ret = ADS1299_NOK;
     }
     else{
-        
-        
+        ADS1299_SEND_COMMAND(&cmd_stop, 1);
+        ADS1299_SEND_COMMAND(&cmd_sdatac, 1);
         ret = ADS1299_OK;        
     }
     return ret;
+}
+ADS1299_STATUS_T ADS1299_GPIO_WRITE_DATA(ADS1299_Config_t *ADS1299_CFG, uint8_t gpio_data){
+    if(NULL == ADS1299_CFG){
+        return ADS1299_NOK;
+    }
+    else{
+        uint8_t data = ((gpio_data & 0x0F) << 4) | (ADS1299_CFG -> gpio_direction & 0x0F);
+        uint8_t gpio_cmd[3] = {
+                    ADS1299_WREG(ADS1299_GPIO_REGISTER),
+                    0x00,
+                    data,
+        };
+        ADS1299_SEND_COMMAND(gpio_cmd, 3);
+        return ADS1299_OK;
+    }    
+}
+
+ADS1299_STATUS_T ADS1299_GPIO_READ_DATA(ADS1299_Config_t *ADS1299_CFG, uint8_t *ret_data){
+    if((NULL == ADS1299_CFG) || (NULL == ret_data)){
+        return ADS1299_NOK;
+    }
+    else{
+        ADS1299_READ_REG_DATA(ADS1299_GPIO_REGISTER, ret_data);
+        return ADS1299_OK;
+    }
 }
 
 void ADS1299_RESET_CHIP(void){
@@ -123,17 +167,13 @@ void ADS1299_RESET_CHIP(void){
     delay_us(50); // Issue Reset Pulse, Wait for 18 tCLKs
 }
 
-bool ADS1299_CONV_STATUS(ADS1299_Config_t *ADS1299_CFG){
-    ADS1299_STATUS_T ret = ADS1299_NOK;
-    if(NULL == ADS1299_CFG){
-        ret = ADS1299_NOK;
+ADS1299_CONV_STATUS_T ADS1299_CONV_STATUS(void){
+    if(GPIO_RA0_DRDY_Get() == ADS1299_CONV_DONE){
+        return ADS1299_CONV_DONE;
     }
     else{
-        
-        
-        ret = ADS1299_OK;        
-    } 
-    return ret;
+        return ADS1299_CONV_IN_PROGRESS;
+    }
 }
 
 static void ADS1299_CONFIG1_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
@@ -145,7 +185,7 @@ static void ADS1299_CONFIG1_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
         config1_cfg = ADS1299_CONFIG1_CLK_OUTPUT_DISABLED;
     }
     else{
-        /* Nothing */
+        config1_cfg = ADS1299_CONFIG1_CLK_OUTPUT_DISABLED;
     }
     if(ADS1299_CFG->daisy_cfg == ADS1299_CONFIG1_DAISY_CHAIN_MODE){
         config1_cfg |= ADS1299_CONFIG1_DAISY_CHAIN_MODE;
@@ -154,7 +194,7 @@ static void ADS1299_CONFIG1_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
         config1_cfg |= ADS1299_CONFIG1_MULTIPLE_READBACK_MODE;
     }
     else{
-        /* Nothing */
+        config1_cfg |= ADS1299_CONFIG1_DAISY_CHAIN_MODE;
     }
     switch(ADS1299_CFG->data_rate){
         case OUT_DATA_RATE_16KSPS:
@@ -198,7 +238,7 @@ static void ADS1299_CONFIG2_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
         config2_cfg = ADS1299_CONFIG2_CAL_INT;
     }
     else{
-        /* Nothing */
+        config2_cfg = ADS1299_CONFIG2_CAL_EXT;
     }
     if(ADS1299_CFG -> test_signal_amplitude == ADS1299_CONFIG2_CAL_AMP_1X){
         config2_cfg |= ADS1299_CONFIG2_CAL_AMP_1X;
@@ -207,7 +247,7 @@ static void ADS1299_CONFIG2_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
         config2_cfg |= ADS1299_CONFIG2_CAL_AMP_2X;
     }
     else{
-        /* Nothing */
+        config2_cfg |= ADS1299_CONFIG2_CAL_AMP_1X;
     }
     switch(ADS1299_CFG -> test_signal_frequency){
         case ADS1299_CONFIG2_CAL_FREQ_FCLK_DIV_2_21:
@@ -239,7 +279,7 @@ static void ADS1299_CONFIG3_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
         config3_cfg = ADS1299_CONFIG3_REFBUF_ENABLED;
     }
     else{
-        /* Nothing */
+        config3_cfg = ADS1299_CONFIG3_REFBUF_DISABLED;
     }
     if(ADS1299_CFG -> bias_measure_enable == ADS1299_CONFIG3_BIAS_MEAS_DISABLED){
         config3_cfg |= ADS1299_CONFIG3_BIAS_MEAS_DISABLED;
@@ -248,7 +288,7 @@ static void ADS1299_CONFIG3_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
         config3_cfg |= ADS1299_CONFIG3_BIAS_MEAS_ENABLED;
     }
     else{
-        /* Nothing */
+        config3_cfg |= ADS1299_CONFIG3_BIAS_MEAS_DISABLED;
     }
     if(ADS1299_CFG -> bias_reference_internal == ADS1299_CONFIG3_BIASREF_EXTERNAL){
         config3_cfg |= ADS1299_CONFIG3_BIASREF_EXTERNAL;
@@ -257,7 +297,7 @@ static void ADS1299_CONFIG3_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
         config3_cfg |= ADS1299_CONFIG3_BIASREF_INTERNAL;
     }
     else{
-        /* Nothing */
+        config3_cfg |= ADS1299_CONFIG3_BIASREF_INTERNAL;
     }
     if(ADS1299_CFG -> bias_buffer_enable == ADS1299_CONFIG3_BIAS_BUFFER_DISABLED){
         config3_cfg |= ADS1299_CONFIG3_BIAS_BUFFER_DISABLED;
@@ -266,7 +306,7 @@ static void ADS1299_CONFIG3_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
         config3_cfg |= ADS1299_CONFIG3_BIAS_BUFFER_ENABLED;
     }
     else{
-        /* Nothing */
+        config3_cfg |= ADS1299_CONFIG3_BIAS_BUFFER_DISABLED;
     }
     if(ADS1299_CFG -> bias_sense_enable == ADS1299_CONFIG3_BIAS_SENSE_DISABLED){
         config3_cfg |= ADS1299_CONFIG3_BIAS_SENSE_DISABLED;
@@ -275,7 +315,7 @@ static void ADS1299_CONFIG3_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
         config3_cfg |= ADS1299_CONFIG3_BIAS_SENSE_ENABLED;
     }
     else{
-        /* Nothing */
+        config3_cfg |= ADS1299_CONFIG3_BIAS_SENSE_DISABLED;
     }
     config3_cfg |= ADS1299_CONFIG3_RESERVED_BITS;
     uint8_t config3_cmd[3] = {
@@ -427,7 +467,7 @@ static void ADS1299_CHnSET_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
             chnset_cfg[i] |= ADS1299_CHnSET_SRB2_CONNECTED;        
         }
         else{
-            /* Nothing */
+            chnset_cfg[i] |= ADS1299_CHnSET_SRB2_DISCONNECTED;
         }
     }
     uint8_t chnset_cmd[10] = {
@@ -442,4 +482,96 @@ static void ADS1299_CHnSET_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
                       chnset_cfg[6],
                       chnset_cfg[7]};
     ADS1299_SEND_COMMAND(chnset_cmd, 10);
+}
+
+static void ADS1299_BIAS_SENP_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
+    uint8_t bias_senp_cmd[3] = {
+                    ADS1299_WREG(ADS1299_BIAS_SENSP_REGISTER),
+                    0x00,
+                    ADS1299_CFG -> bias_sensp_mask
+    };
+    ADS1299_SEND_COMMAND(bias_senp_cmd, 3);
+}
+
+static void ADS1299_BIAS_SENN_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
+    uint8_t bias_senn_cmd[3] = {
+                    ADS1299_WREG(ADS1299_BIAS_SENSN_REGISTER),
+                    0x00,
+                    ADS1299_CFG -> bias_sensn_mask
+    };
+    ADS1299_SEND_COMMAND(bias_senn_cmd, 3);
+}
+
+static void ADS1299_LOFF_SENSP_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
+    uint8_t loff_senp_cmd[3] = {
+                    ADS1299_WREG(ADS1299_LOFF_SENSP_REGISTER),
+                    0x00,
+                    ADS1299_CFG -> lead_off_sensp_mask
+    };
+    ADS1299_SEND_COMMAND(loff_senp_cmd, 3);
+}
+
+static void ADS1299_LOFF_SENSN_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
+    uint8_t loff_senn_cmd[3] = {
+                    ADS1299_WREG(ADS1299_LOFF_SENSN_REGISTER),
+                    0x00,
+                    ADS1299_CFG -> lead_off_sensn_mask
+    };
+    ADS1299_SEND_COMMAND(loff_senn_cmd, 3);
+}
+
+static void ADS1299_LOFF_FLIP_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
+    uint8_t loff_flip_cmd[3] = {
+                    ADS1299_WREG(ADS1299_LOFF_FLIP_REGISTER),
+                    0x00,
+                    ADS1299_CFG -> lead_off_flip_mask
+    };
+    ADS1299_SEND_COMMAND(loff_flip_cmd, 3);
+}
+
+static void ADS1299_MISC1_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
+    uint8_t misc1_cfg = 0;
+    if(ADS1299_CFG -> srb1_enable == ADS1299_SRB1_DISCONNECTED){
+        misc1_cfg = ADS1299_MISC1_SRB1_DISCONNECTED;
+    }
+    else if(ADS1299_CFG -> srb1_enable == ADS1299_SRB1_CONNECTED){
+        misc1_cfg = ADS1299_MISC1_SRB1_CONNECTED;
+    }
+    else{
+        misc1_cfg = ADS1299_MISC1_SRB1_DISCONNECTED;
+    }
+    uint8_t misc1_cmd[3] = {
+                    ADS1299_WREG(ADS1299_MISC1_REGISTER),
+                    0x00,
+                    misc1_cfg
+    };
+    ADS1299_SEND_COMMAND(misc1_cmd, 3);
+}
+
+static void ADS1299_CONFIG4_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
+    uint8_t config4_cfg = 0;
+    if(ADS1299_CFG -> single_shot_mode == ADS1299_CONTINUOUS_CONV_MODE){
+        config4_cfg = ADS1299_CONFIG4_CONTINUOUS_MODE;
+    }
+    else if(ADS1299_CFG -> single_shot_mode == ADS1299_SINGLE_SHOT_MODE){
+        config4_cfg = ADS1299_CONFIG4_SINGLE_SHOT_MODE;
+    }
+    else{
+        config4_cfg = ADS1299_CONFIG4_CONTINUOUS_MODE;
+    }
+    if(ADS1299_CFG -> lead_off_comparator_enable == ADS1299_LOFF_COMP_DISABLED){
+        config4_cfg |= ADS1299_CONFIG4_LOFF_COMP_DISABLED;
+    }
+    else if(ADS1299_CFG -> lead_off_comparator_enable == ADS1299_LOFF_COMP_ENABLED){
+        config4_cfg |= ADS1299_CONFIG4_LOFF_COMP_ENABLED;
+    }
+    else{
+        config4_cfg |= ADS1299_CONFIG4_LOFF_COMP_DISABLED;
+    }
+    uint8_t config4_cmd[3] = {
+                    ADS1299_WREG(ADS1299_CONFIG4_REGISTER),
+                    0x00,
+                    config4_cfg
+    };
+    ADS1299_SEND_COMMAND(config4_cmd, 3);
 }
