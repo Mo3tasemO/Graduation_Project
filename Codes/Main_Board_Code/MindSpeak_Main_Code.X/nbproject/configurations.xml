@@ -125,7 +125,7 @@
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>
-    <Elem>HAL_LAYER</Elem>
+    <Elem>.</Elem>
   </sourceRootList>
   <projectmakefile>Makefile</projectmakefile>
   <confs>

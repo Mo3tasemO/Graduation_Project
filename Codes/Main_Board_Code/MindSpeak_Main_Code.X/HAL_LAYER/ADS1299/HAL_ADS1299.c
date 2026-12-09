@@ -20,6 +20,21 @@ static void ADS1299_LOFF_SENSP_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
 static void ADS1299_LOFF_SENSN_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
 static void ADS1299_LOFF_FLIP_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
 static void ADS1299_MISC1_REG_CFG(ADS1299_Config_t *ADS1299_CFG);
+static void ADS1299_SPI_Callback(uintptr_t ctx);
+static void ADS1299_DRDY_Callback(EXTERNAL_INT_PIN pin, uintptr_t ctx);
+static void ADS1299_SPI_Callback(uintptr_t ctx);
+
+static volatile bool     ads_streaming;     /* true only between START_CONV and STOP_CONV */
+static volatile bool     ads_frame_busy;
+static volatile uint32_t ads_missed, ads_sync_err;
+static uint8_t           ads_rx[ADS1299_DATA_FRAME_SIZE];
+static const uint8_t     ads_tx[ADS1299_DATA_FRAME_SIZE] = {0};
+
+static uint8_t           ring[ADS1299_RING_FRAMES][ADS1299_DATA_FRAME_SIZE];
+static volatile uint8_t  ring_head;         /* written by ISR only */
+static volatile uint8_t  ring_tail; 
+
+
 
 
 ADS1299_STATUS_T ADS1299_INIT(ADS1299_Config_t *ADS1299_CFG){
@@ -62,7 +77,13 @@ ADS1299_STATUS_T ADS1299_START_CONV(ADS1299_Config_t *ADS1299_CFG){
         ret = ADS1299_NOK;
     }
     else{
-        ADS1299_SEND_COMMAND(&cmd_rdatac, 1);        
+        ring_head = ring_tail = 0;
+        ads_frame_busy = false;
+        SPI1_CallbackRegister(ADS1299_SPI_Callback, 0);
+        EVIC_ExternalInterruptCallbackRegister(EXTERNAL_INT_4, ADS1299_DRDY_Callback, 0);
+        ADS1299_SEND_COMMAND(&cmd_rdatac, 1);
+        ads_streaming = true;
+        EVIC_ExternalInterruptEnable(EXTERNAL_INT_4);   /* enable before START */
         ADS1299_SEND_COMMAND(&cmd_start, 1);
         ret = ADS1299_OK;
     }
@@ -80,7 +101,7 @@ ADS1299_STATUS_T ADS1299_SEND_COMMAND(const uint8_t *cmd, uint32_t len){
         while (SPI1_IsBusy());
         GPIO_RB15_CS1_Set();
         delay_us(10);               /* >= 4 tCLK between commands */
-        ret = ADS1299_OK; 
+        ret = ADS1299_OK;
     }
     return ret;
 }
@@ -108,13 +129,16 @@ ADS1299_STATUS_T ADS1299_READ_REG_DATA(uint8_t reg_address, uint8_t *ret_data){
     return ret;
 }
 
-ADS1299_STATUS_T ADS1299_READ_DATA(uint8_t *ret_data, size_t len){
+ADS1299_STATUS_T ADS1299_READ_DATA(uint8_t *ret_data){
+    uint8_t tx_dummy[ADS1299_DATA_FRAME_SIZE] = {0};
     if(NULL == ret_data){
         return ADS1299_NOK;
     }
     else{
-        
-        
+        GPIO_RB15_CS1_Clear();
+        SPI1_WriteRead(&tx_dummy, ADS1299_DATA_FRAME_SIZE, ret_data, ADS1299_DATA_FRAME_SIZE);
+        while(SPI1_IsBusy());
+        GPIO_RB15_CS1_Set();
         return ADS1299_OK;
     }
 }
@@ -127,6 +151,9 @@ ADS1299_STATUS_T ADS1299_STOP_CONV(ADS1299_Config_t *ADS1299_CFG){
         ret = ADS1299_NOK;
     }
     else{
+        EVIC_ExternalInterruptDisable(EXTERNAL_INT_4);
+        while (ads_frame_busy);                 /* let a running frame finish */
+        ads_streaming = false;
         ADS1299_SEND_COMMAND(&cmd_stop, 1);
         ADS1299_SEND_COMMAND(&cmd_sdatac, 1);
         ret = ADS1299_OK;        
@@ -574,4 +601,52 @@ static void ADS1299_CONFIG4_REG_CFG(ADS1299_Config_t *ADS1299_CFG){
                     config4_cfg
     };
     ADS1299_SEND_COMMAND(config4_cmd, 3);
+}
+
+static void ADS1299_DRDY_Callback(EXTERNAL_INT_PIN pin, uintptr_t ctx)
+{
+    if (ads_frame_busy) { 
+        ads_missed++; 
+        return; 
+    }
+    ads_frame_busy = true;
+    GPIO_RB15_CS1_Clear();
+    if (!SPI1_WriteRead((void *)ads_tx, ADS1299_DATA_FRAME_SIZE, ads_rx, ADS1299_DATA_FRAME_SIZE)) {
+        GPIO_RB15_CS1_Set();
+        ads_frame_busy = false;
+        ads_missed++;
+    }
+}
+
+static void ADS1299_SPI_Callback(uintptr_t ctx)
+{
+    if (!ads_streaming){ 
+        return;             /* ignore command transfers */
+    }
+    GPIO_RB15_CS1_Set();
+
+    if ((ads_rx[0] & 0xF0) == 0xC0) {       /* header 1100xxxx */
+        uint8_t next = (ring_head + 1) & (ADS1299_RING_FRAMES - 1);
+        if (next != ring_tail) {            /* drop frame if full */
+            memcpy(ring[ring_head], ads_rx, ADS1299_DATA_FRAME_SIZE);
+            ring_head = next;
+        } 
+        else {
+            ads_missed++;
+        }
+    }
+    else {
+        ads_sync_err++;
+    }
+    ads_frame_busy = false;
+}
+
+bool ADS1299_GetFrame(uint8_t *out)
+{
+    if (ring_tail == ring_head){
+        return false;
+    }
+    memcpy(out, ring[ring_tail], ADS1299_DATA_FRAME_SIZE);
+    ring_tail = (ring_tail + 1) & (ADS1299_RING_FRAMES - 1);
+    return true;
 }
