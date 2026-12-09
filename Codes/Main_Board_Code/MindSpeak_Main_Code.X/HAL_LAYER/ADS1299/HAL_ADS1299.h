@@ -341,22 +341,7 @@
 
 /* Section: Macro Functions Declarations */
 
-#define ADS1299_CONFIG1_VALUE(DAISY_CFG, CLK_CFG, DR_CFG) \
-    ((DAISY_CFG) | (CLK_CFG) | (DR_CFG) | \
-     ADS1299_CONFIG1_RESERVED_BITS)
 
-#define ADS1299_CONFIG2_VALUE(INT_CAL_CFG, CAL_AMP_CFG, CAL_FREQ_CFG) \
-    ((INT_CAL_CFG) | (CAL_AMP_CFG) | (CAL_FREQ_CFG) | \
-     ADS1299_CONFIG2_RESERVED_BITS)
-
-#define ADS1299_CONFIG3_VALUE(REFBUF_CFG, BIAS_MEAS_CFG, BIASREF_INIT_CFG,  \
-                                BIAS_BUF_CFG, BIAS_SEN_CFG)                 \
-    ((REFBUF_CFG)       |                                                   \
-     (BIAS_MEAS_CFG)    |                                                   \
-     (BIASREF_INIT_CFG) |                                                   \
-     (BIAS_BUF_CFG)     |                                                   \
-     (BIAS_SEN_CFG)     |                                                   \
-     ADS1299_CONFIG3_RESERVED_BITS)
 
 /* Section: Data Type Declarations */
 
@@ -372,8 +357,13 @@ typedef enum { ADS1299_OK = 0,
                ADS1299_ERR_SPI, 
                ADS1299_ERR_ID,
                ADS1299_ERR_CFG, 
-               ADS1299_ERR_TIMEOUT 
+               ADS1299_ERR_TIMEOUT
 }ADS1299_STATUS_T;
+
+typedef enum { 
+    ADS1299_CONV_DONE = 0,
+    ADS1299_CONV_IN_PROGRESS
+}ADS1299_CONV_STATUS_T;
 
 // Output data rate These bits determine the output data rate of the device. fMOD = fCLK / 2
 typedef enum {
@@ -417,6 +407,22 @@ typedef enum {
     ADS1299_SRB2_CONNECTED,
 }CHnSET_REG_SRB2_CFG_T;
 
+typedef enum {
+    ADS1299_SRB1_DISCONNECTED = 0,
+    ADS1299_SRB1_CONNECTED,
+}MISC1_REG_SRB1_CFG_T;
+
+typedef enum {
+    ADS1299_CONTINUOUS_CONV_MODE = 0,
+    ADS1299_SINGLE_SHOT_MODE,
+}CONFIG4_REG_SINGLE_SHOT_CFG_T;
+
+typedef enum {
+    ADS1299_LOFF_COMP_DISABLED = 0,
+    ADS1299_LOFF_COMP_ENABLED,
+}CONFIG4_REG_PD_LOFF_COMP_CFG_T;
+
+
 typedef struct
 {
     /* CONFIG1 */
@@ -453,13 +459,13 @@ typedef struct
     uint8_t lead_off_sensn_mask;
     uint8_t lead_off_flip_mask;
     /* GPIO */
-    uint8_t gpio_direction;
+    uint8_t gpio_direction; // GPIO -> Out/In
     uint8_t gpio_output_data;
     /* MISC1 */
-    uint8_t srb1_enable;
+    uint8_t srb1_enable : 1;
     /* CONFIG4 */
-    uint8_t single_shot_mode;
-    uint8_t lead_off_comparator_enable;
+    uint8_t single_shot_mode : 1;
+    uint8_t lead_off_comparator_enable : 1;
 } ADS1299_Config_t;
 
 
@@ -468,11 +474,13 @@ typedef struct
 /* Section: Function Declarations */
 ADS1299_STATUS_T ADS1299_INIT(ADS1299_Config_t *ADS1299_CFG);    // INIT ADC CHIP
 ADS1299_STATUS_T ADS1299_START_CONV(ADS1299_Config_t *ADS1299_CFG);
-ADS1299_STATUS_T ADS1299_SEND_COMMAND(const uint8_t *buf, uint32_t len); // System/Data Read Commands
+ADS1299_STATUS_T ADS1299_SEND_COMMAND(const uint8_t *cmd, uint32_t len); // System/Data Read Commands
 ADS1299_STATUS_T ADS1299_READ_REG_DATA(uint8_t reg_address, uint8_t *ret_data); // RREG
-ADS1299_STATUS_T ADS1299_READ_DATA(uint8_t reg_address, uint8_t *ret_data, size_t len);  // ADC returns 27 Bytes Of data
+ADS1299_STATUS_T ADS1299_READ_DATA(uint8_t *ret_data, size_t len);  // ADC returns 27 Bytes Of data
 ADS1299_STATUS_T ADS1299_STOP_CONV(ADS1299_Config_t *ADS1299_CFG);
+ADS1299_STATUS_T ADS1299_GPIO_WRITE_DATA(ADS1299_Config_t *ADS1299_CFG, uint8_t gpio_data);
+ADS1299_STATUS_T ADS1299_GPIO_READ_DATA(ADS1299_Config_t *ADS1299_CFG, uint8_t *ret_data);
 void ADS1299_RESET_CHIP(void);
-bool ADS1299_CONV_STATUS(ADS1299_Config_t *ADS1299_CFG); // DRDY is an output signal which transitions from high to low indicating new conversion data are ready
+ADS1299_CONV_STATUS_T ADS1299_CONV_STATUS(void); // DRDY is an output signal which transitions from high to low indicating new conversion data are ready
 #endif	/* HAL_ADS1299_H */
 
