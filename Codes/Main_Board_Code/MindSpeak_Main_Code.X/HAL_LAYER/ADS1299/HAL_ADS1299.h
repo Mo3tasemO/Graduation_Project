@@ -14,6 +14,7 @@
 #include "HAL_ADS1299_CFG.h"
 #include "config/default/peripheral/gpio/plib_gpio.h"
 #include "config/default/peripheral/spi/spi_master/plib_spi1_master.h"
+#include "config/default/peripheral/evic/plib_evic.h"
 /* Section: Macro Declarations */
 
 // ADS1299 REGISTERS
@@ -476,7 +477,7 @@ ADS1299_STATUS_T ADS1299_INIT(ADS1299_Config_t *ADS1299_CFG);    // INIT ADC CHI
 ADS1299_STATUS_T ADS1299_START_CONV(ADS1299_Config_t *ADS1299_CFG);
 ADS1299_STATUS_T ADS1299_SEND_COMMAND(const uint8_t *cmd, uint32_t len); // System/Data Read Commands
 ADS1299_STATUS_T ADS1299_READ_REG_DATA(uint8_t reg_address, uint8_t *ret_data); // RREG
-ADS1299_STATUS_T ADS1299_READ_DATA(uint8_t *ret_data, size_t len);  // ADC returns 27 Bytes Of data
+ADS1299_STATUS_T ADS1299_READ_DATA(uint8_t *ret_data);  // ADC returns 27 Bytes Of data
 ADS1299_STATUS_T ADS1299_STOP_CONV(ADS1299_Config_t *ADS1299_CFG);
 ADS1299_STATUS_T ADS1299_GPIO_WRITE_DATA(ADS1299_Config_t *ADS1299_CFG, uint8_t gpio_data);
 ADS1299_STATUS_T ADS1299_GPIO_READ_DATA(ADS1299_Config_t *ADS1299_CFG, uint8_t *ret_data);

@@ -37,6 +37,7 @@
 
 int main ( void )
 {
+    uint8_t frame[27];
     /* Initialize all modules */
     SYS_Initialize ( NULL );
     ADS1299_INIT(&ADS1299);
@@ -46,7 +47,9 @@ int main ( void )
     {
         /* Maintain state machines of all polled MPLAB Harmony modules. */
         SYS_Tasks ( );
-        
+        if (ADS1299_GetFrame(frame)) {
+            
+        }
     }
 
     /* Execution should not come here during normal operation */
