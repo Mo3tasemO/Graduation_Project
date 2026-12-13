@@ -483,5 +483,6 @@ ADS1299_STATUS_T ADS1299_GPIO_WRITE_DATA(ADS1299_Config_t *ADS1299_CFG, uint8_t 
 ADS1299_STATUS_T ADS1299_GPIO_READ_DATA(ADS1299_Config_t *ADS1299_CFG, uint8_t *ret_data);
 void ADS1299_RESET_CHIP(void);
 ADS1299_CONV_STATUS_T ADS1299_CONV_STATUS(void); // DRDY is an output signal which transitions from high to low indicating new conversion data are ready
+bool ADS1299_GetFrame(uint8_t *out); // Pops one 27-byte frame from the DRDY ring buffer; false if empty
 #endif	/* HAL_ADS1299_H */
 

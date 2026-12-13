@@ -38,17 +38,30 @@
 int main ( void )
 {
     uint8_t frame[27];
+    uint8_t pkt[27];
+    static uint8_t cnt;
     /* Initialize all modules */
     SYS_Initialize ( NULL );
-    ADS1299_INIT(&ADS1299);
-    
-    
+
+    /* Retry until the ADS1299 answers with the right ID (e.g. supplies still settling) */
+    while (ADS1299_INIT(&ADS1299) != ADS1299_OK) {
+        delay_ms(100);
+    }
+    ADS1299_START_CONV(&ADS1299);          /* RDATAC + START, enables the DRDY interrupt */
+
     while ( true )
     {
         /* Maintain state machines of all polled MPLAB Harmony modules. */
         SYS_Tasks ( );
         if (ADS1299_GetFrame(frame)) {
-            
+            uint8_t seq = cnt++;               /* count every sample, sent or not, so gaps are visible */
+            if(!UART1_WriteIsBusy()){
+                pkt[0] = 0xA0;                    /* header */
+                pkt[1] = seq;                     /* sample counter, detects lost samples */
+                memcpy(&pkt[2], &frame[3], 24);   /* 8 channels x 3 bytes */
+                pkt[26] = 0xC0;                   /* footer */
+                UART1_Write(pkt, 27);
+            }
         }
     }
 
