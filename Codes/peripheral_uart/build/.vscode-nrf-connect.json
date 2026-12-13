@@ -1,0 +1,21 @@
+{
+  "toolchainPath": "c:\\ncs\\toolchains\\5f5ef0cea0",
+  "sdkPath": "c:\\ncs\\v3.4.3",
+  "board": "nrf52840dk/nrf52840",
+  "boardDir": "c:\\ncs\\v3.4.3\\zephyr\\boards\\nordic\\nrf52840dk",
+  "boardDirs": [
+    "c:\\ncs\\v3.4.3\\zephyr\\boards\\nordic\\nrf52840dk"
+  ],
+  "optimizations": "default",
+  "cmakeArgs": [],
+  "confFiles": [
+    "prj.conf"
+  ],
+  "buildDirectory": "build",
+  "kconfigFragments": [],
+  "snippets": [],
+  "dtcOverlays": [
+    "boards/nrf52840dk_nrf52840.overlay"
+  ],
+  "extraDtcOverlays": []
+}

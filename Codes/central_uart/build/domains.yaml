@@ -1,0 +1,7 @@
+default: central_uart
+build_dir: D:/Projects/Graduation_Project/Codes/central_uart/build
+domains:
+  - name: central_uart
+    build_dir: D:/Projects/Graduation_Project/Codes/central_uart/build/central_uart
+flash_order:
+  - central_uart
