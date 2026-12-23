@@ -69,6 +69,9 @@ class FlutterBlueHeadsetGateway implements HeadsetBluetoothGateway {
 
   final _changes = StreamController<HeadsetSnapshot>.broadcast();
   final Map<String, BluetoothDevice> _knownDevices = {};
+  // Every device seen during the current scan, kept so that each new
+  // scan result adds to the list instead of replacing it.
+  final Map<String, HeadsetDevice> _foundDevices = {};
 
   HeadsetSnapshot _snapshot = const HeadsetSnapshot(isInitializing: true);
   StreamSubscription<List<ScanResult>>? _scanResultsSubscription;
@@ -172,6 +175,7 @@ class FlutterBlueHeadsetGateway implements HeadsetBluetoothGateway {
     // On Web this call remains directly in the button's click path. Chrome
     // requires requestDevice() to be initiated by a user gesture.
     _knownDevices.clear();
+    _foundDevices.clear();
     _update(
       status: HeadsetConnectionStatus.scanning,
       devices: const [],
@@ -239,7 +243,8 @@ class FlutterBlueHeadsetGateway implements HeadsetBluetoothGateway {
   }
 
   void _onScanResults(List<ScanResult> results) {
-    final devices = <HeadsetDevice>[];
+    // With oneByOne scanning each event carries only the newest result, so
+    // results are merged into the list collected so far.
     for (final result in results) {
       final device = result.device;
       final id = device.remoteId.str;
@@ -250,13 +255,17 @@ class FlutterBlueHeadsetGateway implements HeadsetBluetoothGateway {
           ? advertisedName
           : platformName.isNotEmpty
           ? platformName
-          : 'Unnamed BLE device';
-      devices.add(HeadsetDevice(id: id, name: name));
+          : (_foundDevices[id]?.name ?? 'Unnamed BLE device ($id)');
+      _foundDevices[id] = HeadsetDevice(id: id, name: name);
     }
-    final deduplicated = {for (final device in devices) device.id: device}
-        .values
-        .toList();
-    _update(devices: deduplicated);
+    final devices = _foundDevices.values.toList()
+      ..sort((a, b) {
+        final aUnnamed = a.name.startsWith('Unnamed');
+        final bUnnamed = b.name.startsWith('Unnamed');
+        if (aUnnamed != bUnnamed) return aUnnamed ? 1 : -1;
+        return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+      });
+    _update(devices: devices);
   }
 
   @override
