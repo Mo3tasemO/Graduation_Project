@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 import secrets
 
-from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, LargeBinary, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .database import Base
@@ -168,6 +168,86 @@ class RefreshToken(Base):
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False
     )
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class CalibrationSession(Base):
+    """One calibration run: the user imagines each word a set number of times.
+
+    `words` is stored as a JSON list. Status is "in_progress", "completed" or "cancelled".
+    Starting a new session cancels any session the user left in progress.
+    `signal_source` is "headset" for real EEG, or "simulated" for test data; only
+    completed headset sessions count as the user being calibrated.
+    """
+
+    __tablename__ = "calibration_sessions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="in_progress")
+    words_json: Mapped[str] = mapped_column(Text, nullable=False)
+    samples_per_word: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    sample_rate_hz: Mapped[int] = mapped_column(Integer, nullable=False, default=250)
+    channel_count: Mapped[int] = mapped_column(Integer, nullable=False, default=8)
+    device_name: Mapped[str | None] = mapped_column(String(80))
+    signal_source: Mapped[str] = mapped_column(String(16), nullable=False, default="headset")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False
+    )
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class CalibrationSample(Base):
+    """One recorded EEG sample for one word and repetition inside a calibration session.
+
+    `data` holds the raw ADS1299 counts as little-endian signed 32-bit integers,
+    channel after channel (channel_count x frame_count values).
+    """
+
+    __tablename__ = "calibration_samples"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[int] = mapped_column(
+        ForeignKey("calibration_sessions.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    word: Mapped[str] = mapped_column(String(40), nullable=False)
+    repetition: Mapped[int] = mapped_column(Integer, nullable=False)
+    channel_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    frame_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    # Frames the headset sent that never reached the phone (gaps in the frame counter).
+    dropped_frames: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    data: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False
+    )
+
+
+class EegSession(Base):
+    """One "speak with your mind" session: the recording, the predicted word and its confidence.
+
+    `client_id` is the id the app gave the session, unique per user, so saving the same
+    session twice updates it instead of creating a copy. `signal_json` is a short,
+    down-sampled copy of the recording (a JSON list of numbers) used to draw the graph.
+    """
+
+    __tablename__ = "eeg_sessions"
+    __table_args__ = (UniqueConstraint("user_id", "client_id", name="uq_eeg_sessions_user_client"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    client_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    duration_ms: Mapped[int] = mapped_column(Integer, nullable=False)
+    word: Mapped[str] = mapped_column(String(40), nullable=False)
+    confidence: Mapped[float | None] = mapped_column(Float)
+    signal_json: Mapped[str] = mapped_column(Text, nullable=False, default="[]")
+    is_demo: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False
+    )
 
 
 def new_unique_user_code(session) -> int:

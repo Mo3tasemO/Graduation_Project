@@ -56,18 +56,35 @@ abstract interface class HeadsetBluetoothGateway {
   void dispose();
 }
 
+/// Raw EEG bytes from the headset. The MindSpeak headset sends its readings
+/// over the Nordic UART Service (NUS) as a stream of 27-byte frames; a single
+/// notification can hold part of a frame or several frames.
+abstract interface class HeadsetEegStream {
+  /// True once the connected headset offers the NUS data characteristic.
+  bool get hasEegStream;
+
+  Stream<List<int>> get eegBytes;
+}
+
 final HeadsetBluetoothGateway mindSpeakHeadsetBluetooth =
     FlutterBlueHeadsetGateway();
 
 /// BLE implementation shared by Android and supported Web Bluetooth browsers.
 /// It deliberately has no NINA-specific filters because those specifications
 /// have not yet been supplied by the hardware vendor.
-class FlutterBlueHeadsetGateway implements HeadsetBluetoothGateway {
+class FlutterBlueHeadsetGateway
+    implements HeadsetBluetoothGateway, HeadsetEegStream {
   static const _settingsChannel = MethodChannel('mindspeak/bluetooth_settings');
   static final _batteryService = Guid('180F');
   static final _batteryLevelCharacteristic = Guid('2A19');
+  // Nordic UART Service: the headset notifies EEG frames on its TX characteristic.
+  static final _nusService = Guid('6E400001-B5A3-F393-E0A9-E50E24DCCA9E');
+  static final _nusTxCharacteristic = Guid('6E400003-B5A3-F393-E0A9-E50E24DCCA9E');
 
   final _changes = StreamController<HeadsetSnapshot>.broadcast();
+  final _eegBytes = StreamController<List<int>>.broadcast();
+  StreamSubscription<List<int>>? _eegSubscription;
+  bool _hasEegStream = false;
   final Map<String, BluetoothDevice> _knownDevices = {};
   // Every device seen during the current scan, kept so that each new
   // scan result adds to the list instead of replacing it.
@@ -90,6 +107,12 @@ class FlutterBlueHeadsetGateway implements HeadsetBluetoothGateway {
 
   @override
   Stream<HeadsetSnapshot> get changes => _changes.stream;
+
+  @override
+  bool get hasEegStream => _hasEegStream && _snapshot.isConnected;
+
+  @override
+  Stream<List<int>> get eegBytes => _eegBytes.stream;
 
   @override
   Future<void> initialize() async {
@@ -204,7 +227,7 @@ class FlutterBlueHeadsetGateway implements HeadsetBluetoothGateway {
         timeout: const Duration(seconds: 15),
         oneByOne: true,
         androidCheckLocationServices: true,
-        webOptionalServices: [_batteryService],
+        webOptionalServices: [_batteryService, _nusService],
       );
       if (FlutterBluePlus.isScanningNow) {
         await FlutterBluePlus.isScanning.where((scanning) => !scanning).first;
@@ -361,6 +384,7 @@ class FlutterBlueHeadsetGateway implements HeadsetBluetoothGateway {
 
     _hasBeenConnected = false;
     _stopBatteryUpdates();
+    unawaited(_stopEegStream());
     _update(
       status: HeadsetConnectionStatus.connectionLost,
       batteryLevel: null,
@@ -375,6 +399,7 @@ class FlutterBlueHeadsetGateway implements HeadsetBluetoothGateway {
         _update(batteryLevel: null);
         return;
       }
+      await _startEegStream(services);
       BluetoothCharacteristic? battery;
       for (final service in services) {
         if (service.uuid == _batteryService) {
@@ -415,6 +440,38 @@ class FlutterBlueHeadsetGateway implements HeadsetBluetoothGateway {
       _stopBatteryUpdates();
       _update(batteryLevel: null);
     }
+  }
+
+  Future<void> _startEegStream(List<BluetoothService> services) async {
+    await _stopEegStream();
+    try {
+      for (final service in services) {
+        if (service.uuid != _nusService) continue;
+        for (final characteristic in service.characteristics) {
+          if (characteristic.uuid != _nusTxCharacteristic) continue;
+          if (!characteristic.properties.notify &&
+              !characteristic.properties.indicate) {
+            continue;
+          }
+          _eegSubscription = characteristic.onValueReceived.listen((value) {
+            if (!_eegBytes.isClosed) _eegBytes.add(value);
+          });
+          await characteristic.setNotifyValue(true);
+          _hasEegStream = true;
+          return;
+        }
+      }
+    } catch (_) {
+      // Without the data characteristic the link stays up; calibration will
+      // report that no EEG data is arriving.
+      await _stopEegStream();
+    }
+  }
+
+  Future<void> _stopEegStream() async {
+    _hasEegStream = false;
+    await _eegSubscription?.cancel();
+    _eegSubscription = null;
   }
 
   Future<void> _pollBattery() async {
@@ -503,6 +560,8 @@ class FlutterBlueHeadsetGateway implements HeadsetBluetoothGateway {
     _adapterSubscription?.cancel();
     _connectionSubscription?.cancel();
     _stopBatteryUpdates();
+    unawaited(_stopEegStream());
     _changes.close();
+    _eegBytes.close();
   }
 }

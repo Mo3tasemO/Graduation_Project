@@ -7,6 +7,13 @@ import '../app_preferences.dart';
 import 'home_repository.dart';
 import 'speech_controller.dart';
 import 'profile_settings.dart';
+import '../eeg/eeg_api_repository.dart';
+import '../eeg/eeg_engine.dart';
+import '../eeg/eeg_history_screen.dart';
+import '../eeg/eeg_services.dart';
+import '../eeg/eeg_session_repository.dart';
+import '../eeg/eeg_session_screen.dart';
+import '../eeg/eeg_ui.dart';
 
 const _quickPhrases = ['I need help', 'I am thirsty', 'Yes', 'No'];
 
@@ -18,6 +25,8 @@ class HomeScreen extends StatefulWidget {
     this.onCalibration,
     this.repository = const ApiHomeRepository(),
     this.speechEngine,
+    this.eegEngine,
+    this.eegRepository,
     super.key,
   });
 
@@ -27,6 +36,12 @@ class HomeScreen extends StatefulWidget {
   final VoidCallback? onCalibration;
   final HomeRepository repository;
   final SpeechEngine? speechEngine;
+
+  /// EEG/AI connection. Defaults to the demo engine until the real one exists.
+  final EegEngine? eegEngine;
+
+  /// Where EEG sessions are saved. Defaults to this device.
+  final EegSessionRepository? eegRepository;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -39,6 +54,7 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _loadingPhrases = true;
   String? _phraseError;
   Map<String, dynamic>? _profile;
+  late final EegEngine _eegEngine = widget.eegEngine ?? DemoEegEngine();
 
   @override
   void initState() {
@@ -191,6 +207,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                   ],
+                  const SizedBox(height: 22),
+                  _SectionLabel(
+                    _t(context, 'BRAIN-SIGNAL SESSION', 'جلسة إشارات الدماغ'),
+                  ),
+                  const SizedBox(height: 9),
+                  EegHomeCard(
+                    onStart: _openEegSession,
+                    onHistory: _openEegHistory,
+                  ),
                 ],
               ),
             ),
@@ -467,6 +492,32 @@ class _HomeScreenState extends State<HomeScreen> {
         );
     }
   }
+
+  EegServices _eegServices() => EegServices(
+    gateway: widget.gateway,
+    engine: _eegEngine,
+    // Saved on the server (sessions saved on this phone earlier are uploaded).
+    repository:
+        widget.eegRepository ??
+        ApiEegSessionRepository(
+          deviceCopy: LocalEegSessionRepository(
+            userKey: '${_profile?['id'] ?? 'local'}',
+          ),
+        ),
+    speech: _speech,
+  );
+
+  void _openEegSession() => Navigator.of(context).push<void>(
+    MaterialPageRoute<void>(
+      builder: (_) => EegSessionScreen(services: _eegServices()),
+    ),
+  );
+
+  void _openEegHistory() => Navigator.of(context).push<void>(
+    MaterialPageRoute<void>(
+      builder: (_) => EegHistoryScreen(services: _eegServices()),
+    ),
+  );
 
   Future<void> _openHistory() async {
     await Navigator.of(context).push<void>(

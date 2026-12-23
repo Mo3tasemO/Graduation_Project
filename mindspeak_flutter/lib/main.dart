@@ -9,6 +9,7 @@ import 'auth_api.dart';
 import 'app_preferences.dart';
 import 'biometric_service.dart';
 import 'bluetooth/headset_bluetooth.dart';
+import 'calibration/calibration_service.dart';
 import 'design_tokens.dart';
 import 'home/home_screen.dart';
 import 'animated_waves.dart';
@@ -1650,11 +1651,15 @@ class ConnectHeadsetScreen extends StatefulWidget {
   const ConnectHeadsetScreen({
     required this.needsCalibration,
     this.bluetoothGateway,
+    this.returnWhenConnected = false,
     super.key,
   });
 
   final bool needsCalibration;
   final HeadsetBluetoothGateway? bluetoothGateway;
+
+  /// Opened from another screen (calibration) just to connect: Continue goes back.
+  final bool returnWhenConnected;
 
   @override
   State<ConnectHeadsetScreen> createState() => _ConnectHeadsetScreenState();
@@ -1837,6 +1842,10 @@ class _ConnectHeadsetScreenState extends State<ConnectHeadsetScreen> {
   void _continue() {
     if (!_gateway.snapshot.isConnected) {
       _showMessage('Connect the headset before continuing.');
+      return;
+    }
+    if (widget.returnWhenConnected) {
+      Navigator.of(context).pop();
       return;
     }
 
@@ -2087,25 +2096,312 @@ class CalibrationScreen extends StatefulWidget {
   const CalibrationScreen({
     required this.gateway,
     this.returnToExistingHome = false,
+    this.repository = const ApiCalibrationRepository(),
+    this.eegSource,
+    this.recordingDuration = const Duration(seconds: 3),
     super.key,
   });
 
   final HeadsetBluetoothGateway gateway;
   final bool returnToExistingHome;
+  final CalibrationRepository repository;
+
+  /// Where samples come from. By default, the connected headset.
+  final EegSource? eegSource;
+  final Duration recordingDuration;
 
   @override
   State<CalibrationScreen> createState() => _CalibrationScreenState();
 }
 
+enum _CalibrationPhase {
+  needsHeadset,
+  starting,
+  ready,
+  recording,
+  saving,
+  finishing,
+  done,
+  failed,
+}
+
 class _CalibrationScreenState extends State<CalibrationScreen> {
-  static const words = ['HELP', 'WATER', 'YES', 'NO', 'THANKS'];
-  var index = 0;
+  late final EegSource? _source = widget.eegSource ?? _headsetSource();
+  late _CalibrationPhase _phase = widget.gateway.snapshot.isConnected
+      ? _CalibrationPhase.starting
+      : _CalibrationPhase.needsHeadset;
+  late HeadsetSnapshot _headset = widget.gateway.snapshot;
+  StreamSubscription<HeadsetSnapshot>? _headsetSubscription;
+  CalibrationProgress? _progress;
+  String? _error;
+  var _secondsLeft = 0;
+  Timer? _countdown;
+
+  EegSource? _headsetSource() {
+    final gateway = widget.gateway;
+    if (gateway is! HeadsetEegStream) return null;
+    return HeadsetEegSource(
+      gateway as HeadsetEegStream,
+      connection: gateway.changes,
+    );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _headsetSubscription = widget.gateway.changes.listen(_onHeadset);
+    if (_phase == _CalibrationPhase.starting) unawaited(_start());
+  }
+
+  @override
+  void dispose() {
+    _countdown?.cancel();
+    _headsetSubscription?.cancel();
+    super.dispose();
+  }
+
+  void _onHeadset(HeadsetSnapshot snapshot) {
+    if (!mounted) return;
+    final wasConnected = _headset.isConnected;
+    setState(() => _headset = snapshot);
+    if (snapshot.isConnected && !wasConnected) {
+      if (_phase == _CalibrationPhase.needsHeadset) {
+        if (_progress == null) {
+          unawaited(_start());
+        } else {
+          setState(() {
+            _phase = _CalibrationPhase.ready;
+            _error = null;
+          });
+        }
+      }
+    } else if (!snapshot.isConnected && wasConnected) {
+      // A recording in progress stops through the headset source itself.
+      if (_phase == _CalibrationPhase.ready ||
+          _phase == _CalibrationPhase.starting ||
+          _phase == _CalibrationPhase.failed) {
+        setState(() => _phase = _CalibrationPhase.needsHeadset);
+      }
+    }
+  }
+
+  String? get _headsetName {
+    for (final device in _headset.devices) {
+      if (device.id == _headset.selectedDeviceId) return device.name;
+    }
+    return null;
+  }
+
+  void _fail(Object error) {
+    if (!mounted) return;
+    _countdown?.cancel();
+    if (error is EegRecordingException && error.reason == 'disconnected') {
+      setState(() {
+        _phase = _CalibrationPhase.needsHeadset;
+        _error = null;
+      });
+      return;
+    }
+    setState(() {
+      _phase = _CalibrationPhase.failed;
+      _error = switch (error) {
+        AuthApiException(:final message) => message,
+        EegRecordingException() => _tr(
+          context,
+          'The headset is connected but no brain signal is arriving. Check that it is switched on and worn, then try again.',
+          'السماعة متصلة لكن لا تصل إشارة من المخ. تأكد أنها تعمل وأنك ترتديها، ثم حاول مرة أخرى.',
+        ),
+        _ => _tr(
+          context,
+          'Could not reach the MindSpeak server. Check the connection and try again.',
+          'تعذّر الوصول إلى خادم MindSpeak. تأكد من الاتصال وحاول مرة أخرى.',
+        ),
+      };
+    });
+  }
+
+  Future<void> _start() async {
+    // initState calls this before the first build, when setState is not allowed;
+    // the phase already starts as "starting" then.
+    if (_phase != _CalibrationPhase.starting) {
+      setState(() {
+        _phase = _CalibrationPhase.starting;
+        _error = null;
+      });
+    }
+    try {
+      final source = _source;
+      final progress = await widget.repository.start(
+        deviceName: _headsetName,
+        signalSource: source != null && source.isSimulated
+            ? 'simulated'
+            : 'headset',
+      );
+      if (!mounted) return;
+      setState(() {
+        _progress = progress;
+        _phase = _headset.isConnected
+            ? _CalibrationPhase.ready
+            : _CalibrationPhase.needsHeadset;
+      });
+    } catch (error) {
+      _fail(error);
+    }
+  }
+
+  Future<void> _record() async {
+    final progress = _progress;
+    final prompt = progress?.nextPrompt;
+    final source = _source;
+    if (progress == null || prompt == null) return;
+    if (!_headset.isConnected) {
+      setState(() => _phase = _CalibrationPhase.needsHeadset);
+      return;
+    }
+    if (source == null) {
+      _fail(const EegRecordingException('no_data'));
+      return;
+    }
+    setState(() {
+      _phase = _CalibrationPhase.recording;
+      _error = null;
+      _secondsLeft = widget.recordingDuration.inSeconds;
+    });
+    _countdown?.cancel();
+    _countdown = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted || _secondsLeft <= 1) {
+        timer.cancel();
+        return;
+      }
+      setState(() => _secondsLeft--);
+    });
+    try {
+      final recording = await source.record(
+        widget.recordingDuration,
+        channelCount: progress.channelCount,
+        sampleRateHz: progress.sampleRateHz,
+      );
+      _countdown?.cancel();
+      if (!mounted) return;
+      setState(() => _phase = _CalibrationPhase.saving);
+      var updated = await widget.repository.recordSample(
+        progress.sessionId,
+        prompt.word,
+        recording.channels,
+        droppedFrames: recording.droppedFrames,
+      );
+      if (!mounted) return;
+      if (updated.allRecorded) {
+        setState(() {
+          _progress = updated;
+          _phase = _CalibrationPhase.finishing;
+        });
+        updated = await widget.repository.complete(updated.sessionId);
+        if (!mounted) return;
+      }
+      setState(() {
+        _progress = updated;
+        _phase = updated.isCompleted
+            ? _CalibrationPhase.done
+            : _CalibrationPhase.ready;
+      });
+    } catch (error) {
+      _fail(error);
+    }
+  }
+
+  Future<void> _retry() async {
+    final progress = _progress;
+    if (progress == null) return _start();
+    if (progress.allRecorded) {
+      setState(() {
+        _phase = _CalibrationPhase.finishing;
+        _error = null;
+      });
+      try {
+        final updated = await widget.repository.complete(progress.sessionId);
+        if (!mounted) return;
+        setState(() {
+          _progress = updated;
+          _phase = _CalibrationPhase.done;
+        });
+      } catch (error) {
+        _fail(error);
+      }
+      return;
+    }
+    return _record();
+  }
+
+  void _connectHeadset() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ConnectHeadsetScreen(
+          needsCalibration: false,
+          bluetoothGateway: widget.gateway,
+          returnWhenConnected: true,
+        ),
+      ),
+    );
+  }
+
+  String _hint(BuildContext context) => switch (_phase) {
+    _CalibrationPhase.needsHeadset => _tr(
+      context,
+      'Calibration records your brain signals, so connect the headset first.',
+      'المعايرة تسجّل إشارات المخ، لذلك صِل السماعة أولاً.',
+    ),
+    _CalibrationPhase.starting => _tr(
+      context,
+      'Preparing your calibration session…',
+      'جارٍ تجهيز جلسة المعايرة…',
+    ),
+    _CalibrationPhase.ready => _tr(
+      context,
+      'Press record, then hold the thought for a few seconds.',
+      'اضغط تسجيل، ثم ركّز على الكلمة لبضع ثوانٍ.',
+    ),
+    _CalibrationPhase.recording => _tr(
+      context,
+      'Recording… keep imagining the word ($_secondsLeft)',
+      'جارٍ التسجيل… استمر في تخيّل الكلمة ($_secondsLeft)',
+    ),
+    _CalibrationPhase.saving => _tr(
+      context,
+      'Saving the sample…',
+      'جارٍ حفظ العينة…',
+    ),
+    _CalibrationPhase.finishing => _tr(
+      context,
+      'Finishing calibration…',
+      'جارٍ إنهاء المعايرة…',
+    ),
+    _CalibrationPhase.done => _tr(
+      context,
+      'Your communication model is ready.',
+      'نموذج التواصل الخاص بك جاهز.',
+    ),
+    _CalibrationPhase.failed => _error ?? '',
+  };
 
   @override
   Widget build(BuildContext context) {
-    final complete = index == words.length;
-    final word = words[complete ? words.length - 1 : index];
     final palette = MindSpeakPalette.of(context);
+    final progress = _progress;
+    final done = _phase == _CalibrationPhase.done;
+    final needsHeadset = _phase == _CalibrationPhase.needsHeadset;
+    final total = progress?.totalSamples ?? 5;
+    final recorded = progress?.recordedSamples ?? 0;
+    final word = progress?.nextPrompt?.word;
+    final busy = switch (_phase) {
+      _CalibrationPhase.starting ||
+      _CalibrationPhase.recording ||
+      _CalibrationPhase.saving ||
+      _CalibrationPhase.finishing => true,
+      _ => false,
+    };
+    final step = done || word == null ? total : recorded + 1;
+    final name = _headsetName;
     return AppPage(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2115,33 +2411,72 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
               const _BrandHeader(),
               const Spacer(),
               Text(
-                complete ? '5 of 5' : (index + 1).toString() + ' of 5',
+                _tr(context, '$step of $total', '$step من $total'),
                 style: TextStyle(color: palette.secondaryText, fontSize: 12),
               ),
             ],
           ),
           const SizedBox(height: 18),
           LinearProgressIndicator(
-            value: index / words.length,
+            value: total == 0 ? 0 : recorded / total,
             minHeight: 7,
             borderRadius: BorderRadius.circular(99),
           ),
           const SizedBox(height: 14),
-          const Center(
+          Center(
             child: Text(
-              'Headset connected · Ready to record',
-              style: TextStyle(color: green, fontSize: 12),
+              _headset.isConnected
+                  ? _tr(
+                      context,
+                      'Headset connected${name == null ? '' : ' · $name'}',
+                      'السماعة متصلة${name == null ? '' : ' · $name'}',
+                    )
+                  : _tr(
+                      context,
+                      'Headset not connected',
+                      'السماعة غير متصلة',
+                    ),
+              key: const Key('calibration-source'),
+              style: TextStyle(
+                color: _headset.isConnected
+                    ? green
+                    : Theme.of(context).colorScheme.error,
+                fontSize: 12,
+              ),
             ),
           ),
           const Spacer(),
-          Icon(
-            complete ? Icons.check_circle_rounded : Icons.psychology_rounded,
-            size: 86,
-            color: palette.primaryText,
-          ),
+          if (_phase == _CalibrationPhase.recording)
+            const Center(
+              child: SizedBox(
+                width: 86,
+                height: 86,
+                child: CircularProgressIndicator(strokeWidth: 6),
+              ),
+            )
+          else
+            Icon(
+              done
+                  ? Icons.check_circle_rounded
+                  : needsHeadset
+                  ? Icons.bluetooth_disabled_rounded
+                  : _phase == _CalibrationPhase.failed
+                  ? Icons.error_outline_rounded
+                  : Icons.psychology_rounded,
+              size: 86,
+              color: palette.primaryText,
+            ),
           const SizedBox(height: 18),
           Text(
-            complete ? 'All set!' : 'Help us personalise\nyour model',
+            done
+                ? _tr(context, 'All set!', 'تم بنجاح!')
+                : needsHeadset
+                ? _tr(context, 'Connect your headset', 'صِل السماعة')
+                : _tr(
+                    context,
+                    'Help us personalise\nyour model',
+                    'ساعدنا في تخصيص\nنموذجك',
+                  ),
             textAlign: TextAlign.center,
             style: TextStyle(
               color: palette.primaryText,
@@ -2150,7 +2485,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
             ),
           ),
           const SizedBox(height: 22),
-          if (!complete)
+          if (!done && !needsHeadset && word != null)
             DecoratedBox(
               decoration: BoxDecoration(
                 color: palette.surface,
@@ -2168,6 +2503,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
                     const SizedBox(height: 7),
                     Text(
                       word,
+                      key: const Key('calibration-word'),
                       style: TextStyle(
                         color: palette.primaryText,
                         fontSize: 30,
@@ -2180,57 +2516,77 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
             ),
           const SizedBox(height: 14),
           Text(
-            complete
-                ? 'Your communication model is ready.'
-                : 'Hold the thought for a few seconds while we record.',
+            _hint(context),
+            key: const Key('calibration-hint'),
             textAlign: TextAlign.center,
-            style: TextStyle(color: palette.secondaryText),
+            style: TextStyle(
+              color: _phase == _CalibrationPhase.failed
+                  ? Theme.of(context).colorScheme.error
+                  : palette.secondaryText,
+            ),
           ),
           const Spacer(),
           FilledButton(
-            onPressed: _next,
-            child: Text(
-              complete
-                  ? _tr(
-                      context,
-                      'Continue to MindSpeak',
-                      'المتابعة إلى MindSpeak',
-                    )
-                  : _tr(context, 'Record sample', 'تسجيل عينة'),
-            ),
+            onPressed: busy
+                ? null
+                : switch (_phase) {
+                    _CalibrationPhase.needsHeadset => _connectHeadset,
+                    _CalibrationPhase.done => _continue,
+                    _CalibrationPhase.failed => _retry,
+                    _ => _record,
+                  },
+            child: Text(switch (_phase) {
+              _CalibrationPhase.needsHeadset => _tr(
+                context,
+                'Connect headset',
+                'توصيل السماعة',
+              ),
+              _CalibrationPhase.done => _tr(
+                context,
+                'Continue to MindSpeak',
+                'المتابعة إلى MindSpeak',
+              ),
+              _CalibrationPhase.failed => _tr(
+                context,
+                'Try again',
+                'حاول مرة أخرى',
+              ),
+              _CalibrationPhase.recording => _tr(
+                context,
+                'Recording…',
+                'جارٍ التسجيل…',
+              ),
+              _ => _tr(context, 'Record sample', 'تسجيل عينة'),
+            }),
           ),
         ],
       ),
     );
   }
 
-  void _next() {
-    if (index == words.length) {
-      if (widget.returnToExistingHome) {
-        Navigator.of(context).pop();
-        return;
-      }
-      final navigator = Navigator.of(context);
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute<void>(
-          builder: (_) => HomeScreen(
-            gateway: widget.gateway,
-            onLogout: () => _logoutToLogin(navigator),
-            onReconnect: () =>
-                _openHeadsetConnection(navigator, widget.gateway),
-            onCalibration: () => navigator.push(
-              MaterialPageRoute<void>(
-                builder: (_) => CalibrationScreen(
-                  gateway: widget.gateway,
-                  returnToExistingHome: true,
-                ),
+  void _continue() {
+    if (widget.returnToExistingHome) {
+      Navigator.of(context).pop();
+      return;
+    }
+    final navigator = Navigator.of(context);
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => HomeScreen(
+          gateway: widget.gateway,
+          onLogout: () => _logoutToLogin(navigator),
+          onReconnect: () =>
+              _openHeadsetConnection(navigator, widget.gateway),
+          onCalibration: () => navigator.push(
+            MaterialPageRoute<void>(
+              builder: (_) => CalibrationScreen(
+                gateway: widget.gateway,
+                returnToExistingHome: true,
               ),
             ),
           ),
         ),
-      );
-      return;
-    }
-    setState(() => index++);
+      ),
+    );
   }
 }

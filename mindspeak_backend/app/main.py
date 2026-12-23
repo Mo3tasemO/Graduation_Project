@@ -13,11 +13,14 @@ from .admin_routes import admin_router, auth_router as admin_auth_router
 from .admin_security import AdminLoginRateLimiter
 from .config import Settings, get_settings
 from .database import create_database_engine, create_session_factory, initialize_database
+from .calibration_routes import router as calibration_router
+from .eeg_routes import router as eeg_router
 from .home_routes import router as home_router
 from .routes import router
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, eeg_predictor=None) -> FastAPI:
+    """Build the API. `eeg_predictor` is the AI model (see app/eeg_ai.py); None until connected."""
     app_settings = settings or get_settings()
     engine = create_database_engine(app_settings.database_url)
     session_factory = create_session_factory(engine)
@@ -38,6 +41,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.session_factory = session_factory
     app.state.engine = engine
     app.state.admin_login_limiter = AdminLoginRateLimiter()
+    app.state.eeg_predictor = eeg_predictor
     # Local Flutter web development typically uses a random localhost port.
     # Keep cross-origin access restricted to local development hosts.
     app.add_middleware(
@@ -54,12 +58,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "no-referrer"
-        if request.url.path.startswith(("/admin", "/api/v1/admin", "/api/v1/home", "/api/v1/me")):
+        if request.url.path.startswith((
+            "/admin", "/api/v1/admin", "/api/v1/home", "/api/v1/me", "/api/v1/calibration",
+            "/api/v1/eeg",
+        )):
             response.headers["Cache-Control"] = "no-store"
         return response
 
     app.include_router(router)
     app.include_router(home_router)
+    app.include_router(calibration_router)
+    app.include_router(eeg_router)
     app.include_router(admin_auth_router)
     app.include_router(admin_router)
 
