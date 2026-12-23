@@ -1,3 +1,7 @@
 # Local helper scripts, logs, and phone builds made on this computer.
 # They are not part of the project and must not be pushed (the APK is 100+ MB).
 /_*
+
+# Made by _build_phone_app.bat for each phone build: lets the release app use plain
+# http:// to this computer's address only. Machine-specific, so not pushed.
+/mindspeak_flutter/android/app/src/release/
