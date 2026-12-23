@@ -63,11 +63,11 @@
 
 
 /*** DEVCFG1 ***/
-#pragma config FNOSC =      FRCPLL
+#pragma config FNOSC =      PRIPLL
 #pragma config FPBDIV =     DIV_1
 #pragma config FSOSCEN =    OFF
 #pragma config IESO =       OFF
-#pragma config POSCMOD =    OFF
+#pragma config POSCMOD =    HS
 #pragma config OSCIOFNC =   OFF
 #pragma config FCKSM =      CSDCMD
 #pragma config WDTPS =      PS1048576
@@ -169,17 +169,18 @@ void SYS_Initialize ( void* data )
 
 	GPIO_Initialize();
 
+    CORETIMER_Initialize();
 	UART1_Initialize();
 
 	SPI1_Initialize();
 
 
     EVIC_Initialize();
-
+    
 	/* Enable global interrupts */
     (void)__builtin_enable_interrupts();
 
-
+    
 
     /* MISRAC 2023 deviation block end */
 }

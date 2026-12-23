@@ -56,6 +56,7 @@
 // Section: Handler Routines
 // *****************************************************************************
 // *****************************************************************************
+void EXTERNAL_4_InterruptHandler( void );
 void SPI_1_InterruptHandler( void );
 void UART_1_InterruptHandler( void );
 

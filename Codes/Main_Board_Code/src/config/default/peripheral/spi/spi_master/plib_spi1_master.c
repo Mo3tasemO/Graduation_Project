@@ -53,11 +53,11 @@ static volatile SPI_OBJECT spi1Obj;
 
 #define SPI1_CON_MSTEN                      (1UL << _SPI1CON_MSTEN_POSITION)
 #define SPI1_CON_CKP                        (0UL << _SPI1CON_CKP_POSITION)
-#define SPI1_CON_CKE                        (1UL << _SPI1CON_CKE_POSITION)
-#define SPI1_CON_MODE_32_MODE_16            (2UL << _SPI1CON_MODE16_POSITION)
+#define SPI1_CON_CKE                        (0UL << _SPI1CON_CKE_POSITION)
+#define SPI1_CON_MODE_32_MODE_16            (0UL << _SPI1CON_MODE16_POSITION)
 #define SPI1_CON_ENHBUF                     (1UL << _SPI1CON_ENHBUF_POSITION)
 #define SPI1_CON_MCLKSEL                    (0UL << _SPI1CON_MCLKSEL_POSITION)
-#define SPI1_CON_MSSEN                      (1UL << _SPI1CON_MSSEN_POSITION)
+#define SPI1_CON_MSSEN                      (0UL << _SPI1CON_MSSEN_POSITION)
 #define SPI1_CON_SMP                        (0UL << _SPI1CON_SMP_POSITION)
 
 void SPI1_Initialize ( void )
@@ -90,10 +90,10 @@ void SPI1_Initialize ( void )
     /*
     MSTEN = 1
     CKP = 0
-    CKE = 1
-    MODE<32,16> = 2
+    CKE = 0
+    MODE<32,16> = 0
     ENHBUF = 1
-    MSSEN = 1
+    MSSEN = 0
     MCLKSEL = 0
     */
     SPI1CONSET = (SPI1_CON_MSSEN | SPI1_CON_MCLKSEL | SPI1_CON_ENHBUF | SPI1_CON_MODE_32_MODE_16 | SPI1_CON_CKE | SPI1_CON_CKP | SPI1_CON_MSTEN | SPI1_CON_SMP);
@@ -251,7 +251,7 @@ bool SPI1_WriteRead (void* pTransmitData, size_t txSize, void* pReceiveData, siz
             }
             else if (spi1Obj.dummySize > 0U)
             {
-                SPI1BUF = (uint32_t)(0xffffffffU);
+                SPI1BUF = (uint32_t)(0xffU);
                 spi1Obj.dummySize--;
             }
             else
@@ -273,7 +273,7 @@ bool SPI1_WriteRead (void* pTransmitData, size_t txSize, void* pReceiveData, siz
             }
             else if (spi1Obj.dummySize > 0U)
             {
-                SPI1BUF = (uint16_t)(0xffffffffU);
+                SPI1BUF = (uint16_t)(0xffU);
                 spi1Obj.dummySize--;
             }
             else
@@ -290,7 +290,7 @@ bool SPI1_WriteRead (void* pTransmitData, size_t txSize, void* pReceiveData, siz
             }
             else if (spi1Obj.dummySize > 0U)
             {
-                SPI1BUF = (uint8_t)(0xffffffffU);
+                SPI1BUF = (uint8_t)(0xffU);
                 spi1Obj.dummySize--;
             }
             else
@@ -402,7 +402,7 @@ static void __attribute__((used)) SPI1_RX_InterruptHandler (void)
                 }
                 else if (spi1Obj.dummySize > 0U)
                 {
-                    SPI1BUF = (uint32_t)(0xffffffffU);
+                    SPI1BUF = (uint32_t)(0xffU);
                     spi1Obj.dummySize--;
                 }
                 else
@@ -419,7 +419,7 @@ static void __attribute__((used)) SPI1_RX_InterruptHandler (void)
                 }
                 else if (spi1Obj.dummySize > 0U)
                 {
-                    SPI1BUF = (uint16_t)(0xffffffffU);
+                    SPI1BUF = (uint16_t)(0xffU);
                     spi1Obj.dummySize--;
                 }
                 else
@@ -436,7 +436,7 @@ static void __attribute__((used)) SPI1_RX_InterruptHandler (void)
                 }
                 else if (spi1Obj.dummySize > 0U)
                 {
-                    SPI1BUF = (uint8_t)(0xffffffffU);
+                    SPI1BUF = (uint8_t)(0xffU);
                     spi1Obj.dummySize--;
                 }
                 else

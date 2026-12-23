@@ -1,0 +1,13 @@
+# Target labels
+ peripheral_uart
+# Source files and their labels
+D:/Projects/Graduation_Project/Codes/peripheral_uart/build/_sysbuild/sysbuild/images/CMakeFiles/peripheral_uart
+D:/Projects/Graduation_Project/Codes/peripheral_uart/build/_sysbuild/sysbuild/images/CMakeFiles/peripheral_uart.rule
+D:/Projects/Graduation_Project/Codes/peripheral_uart/build/_sysbuild/sysbuild/images/CMakeFiles/peripheral_uart-complete.rule
+D:/Projects/Graduation_Project/Codes/peripheral_uart/build/_sysbuild/sysbuild/images/peripheral_uart-prefix/src/peripheral_uart-stamp/peripheral_uart-build.rule
+D:/Projects/Graduation_Project/Codes/peripheral_uart/build/_sysbuild/sysbuild/images/peripheral_uart-prefix/src/peripheral_uart-stamp/peripheral_uart-configure.rule
+D:/Projects/Graduation_Project/Codes/peripheral_uart/build/_sysbuild/sysbuild/images/peripheral_uart-prefix/src/peripheral_uart-stamp/peripheral_uart-download.rule
+D:/Projects/Graduation_Project/Codes/peripheral_uart/build/_sysbuild/sysbuild/images/peripheral_uart-prefix/src/peripheral_uart-stamp/peripheral_uart-install.rule
+D:/Projects/Graduation_Project/Codes/peripheral_uart/build/_sysbuild/sysbuild/images/peripheral_uart-prefix/src/peripheral_uart-stamp/peripheral_uart-mkdir.rule
+D:/Projects/Graduation_Project/Codes/peripheral_uart/build/_sysbuild/sysbuild/images/peripheral_uart-prefix/src/peripheral_uart-stamp/peripheral_uart-patch.rule
+D:/Projects/Graduation_Project/Codes/peripheral_uart/build/_sysbuild/sysbuild/images/peripheral_uart-prefix/src/peripheral_uart-stamp/peripheral_uart-update.rule

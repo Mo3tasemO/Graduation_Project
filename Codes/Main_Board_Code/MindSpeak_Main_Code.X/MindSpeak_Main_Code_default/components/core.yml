@@ -1,6 +1,6 @@
 configVersion: 1.0.0
 componentName: core
-coreVersion: 5.9.0
+coreVersion: 5.9.2
 device: PIC32MX250F128B
 library: []
 dependency:
@@ -81,12 +81,6 @@ data:
       attributes:
         id: BSP_PIN_17_FUNCTION_TYPE
         label: Type
-      children:
-      - children:
-        - attributes:
-            value: SCL1
-          type: User
-        type: Values
       type: String
     BSP_PIN_17_MODE:
       attributes:
@@ -128,7 +122,7 @@ data:
       children:
       - children:
         - attributes:
-            value: Out
+            value: ''
           type: User
         type: Values
       type: String
@@ -139,7 +133,7 @@ data:
       children:
       - children:
         - attributes:
-            value: GPIO_RA0(CHIP_SELECT)
+            value: GPIO_RA0_DRDY
           type: User
         type: Values
       type: String
@@ -150,7 +144,7 @@ data:
       children:
       - children:
         - attributes:
-            value: GPIO
+            value: INT4
           type: User
         type: Values
       type: String
@@ -161,7 +155,7 @@ data:
       children:
       - children:
         - attributes:
-            value: High
+            value: ''
           type: User
         type: Values
       type: String
@@ -183,7 +177,7 @@ data:
       children:
       - children:
         - attributes:
-            value: SDI1
+            value: SDO1
           type: User
         type: Values
       type: String
@@ -202,12 +196,6 @@ data:
       attributes:
         id: BSP_PIN_5_FUNCTION_TYPE
         label: Type
-      children:
-      - children:
-        - attributes:
-            value: SDO1
-          type: User
-        type: Values
       type: String
     BSP_PIN_5_MODE:
       attributes:
@@ -709,7 +697,7 @@ data:
       - children:
         - attributes:
             id: core
-            value: '1'
+            value: '0'
           type: Dynamic
         type: Values
       type: Hex
@@ -721,7 +709,7 @@ data:
       - children:
         - attributes:
             id: core
-            value: '1'
+            value: '0'
           type: Dynamic
         type: Values
       type: Hex
@@ -733,7 +721,7 @@ data:
       - children:
         - attributes:
             id: core
-            value: '2'
+            value: '57359'
           type: Dynamic
         type: Values
       type: Hex
@@ -771,7 +759,7 @@ data:
         type: Attributes
       - children:
         - attributes:
-            value: '1'
+            value: '9'
           type: User
         type: Values
       type: KeyValueSet
@@ -809,7 +797,7 @@ data:
         type: Attributes
       - children:
         - attributes:
-            value: RPB1
+            value: RPA1
           type: User
         type: Values
       type: Combo
@@ -991,4 +979,690 @@ data:
           type: User
         type: Values
       type: Boolean
-  userData: {}
+    BSP_PIN_5_FUNCTION_NAME:
+      attributes:
+        id: BSP_PIN_5_FUNCTION_NAME
+        label: Name
+      type: String
+    BSP_PIN_22_MODE:
+      attributes:
+        id: BSP_PIN_22_MODE
+        label: Mode
+      children:
+      - children:
+        - attributes:
+            value: DIGITAL
+          type: User
+        type: Values
+      type: String
+    BSP_PIN_22_FUNCTION_TYPE:
+      attributes:
+        id: BSP_PIN_22_FUNCTION_TYPE
+        label: Type
+      children:
+      - children:
+        - attributes:
+            value: SDI1
+          type: User
+        type: Values
+      type: String
+    BSP_PIN_22_FUNCTION_NAME:
+      attributes:
+        id: BSP_PIN_22_FUNCTION_NAME
+        label: Name
+      children:
+      - children:
+        - attributes:
+            value: SPI1_RB11_MISO
+          type: User
+        type: Values
+      type: String
+    BSP_PIN_25_MODE:
+      attributes:
+        id: BSP_PIN_25_MODE
+        label: Mode
+      children:
+      - children:
+        - attributes:
+            value: DIGITAL
+          type: User
+        type: Values
+      type: String
+    BSP_PIN_25_FUNCTION_TYPE:
+      attributes:
+        id: BSP_PIN_25_FUNCTION_TYPE
+        label: Type
+      children:
+      - children:
+        - attributes:
+            value: SCK1
+          type: User
+        type: Values
+      type: String
+    BSP_PIN_25_FUNCTION_NAME:
+      attributes:
+        id: BSP_PIN_25_FUNCTION_NAME
+        label: Name
+      children:
+      - children:
+        - attributes:
+            value: SPI1_RB14_SCLK
+          type: User
+        type: Values
+      type: String
+    USE_PPS_OUTPUT_1:
+      attributes:
+        id: USE_PPS_OUTPUT_1
+        label: USE PPS Output1
+      children:
+      - children:
+        - attributes:
+            value: 'true'
+          type: User
+        type: Values
+      type: Boolean
+    SYS_PORT_PPS_OUTPUT_PIN_1:
+      attributes:
+        id: SYS_PORT_PPS_OUTPUT_PIN_1
+        label: Pin
+      children:
+      - children:
+        - attributes:
+            id: visible
+          children:
+          - type: Value
+            value: 'true'
+          type: Boolean
+        type: Attributes
+      - children:
+        - attributes:
+            value: RPB3
+          type: User
+        type: Values
+      type: Combo
+    SYS_PORT_PPS_OUTPUT_FUNCTION_1:
+      attributes:
+        id: SYS_PORT_PPS_OUTPUT_FUNCTION_1
+        label: Function
+      children:
+      - children:
+        - attributes:
+            id: visible
+          children:
+          - type: Value
+            value: 'true'
+          type: Boolean
+        type: Attributes
+      - children:
+        - attributes:
+            value: '3'
+          type: User
+        type: Values
+      type: KeyValueSet
+    BSP_PIN_26_MODE:
+      attributes:
+        id: BSP_PIN_26_MODE
+        label: Mode
+      children:
+      - children:
+        - attributes:
+            value: DIGITAL
+          type: User
+        type: Values
+      type: String
+    BSP_PIN_26_FUNCTION_TYPE:
+      attributes:
+        id: BSP_PIN_26_FUNCTION_TYPE
+        label: Type
+      children:
+      - children:
+        - attributes:
+            value: GPIO
+          type: User
+        type: Values
+      type: String
+    BSP_PIN_26_FUNCTION_NAME:
+      attributes:
+        id: BSP_PIN_26_FUNCTION_NAME
+        label: Name
+      children:
+      - children:
+        - attributes:
+            value: GPIO_RB15_CS1
+          type: User
+        type: Values
+      type: String
+    BSP_PIN_21_MODE:
+      attributes:
+        id: BSP_PIN_21_MODE
+        label: Mode
+      children:
+      - children:
+        - attributes:
+            value: DIGITAL
+          type: User
+        type: Values
+      type: String
+    BSP_PIN_21_FUNCTION_TYPE:
+      attributes:
+        id: BSP_PIN_21_FUNCTION_TYPE
+        label: Type
+      children:
+      - children:
+        - attributes:
+            value: GPIO
+          type: User
+        type: Values
+      type: String
+    BSP_PIN_21_FUNCTION_NAME:
+      attributes:
+        id: BSP_PIN_21_FUNCTION_NAME
+        label: Name
+      children:
+      - children:
+        - attributes:
+            value: GPIO_RB10_ADC_RESET
+          type: User
+        type: Values
+      type: String
+    SYS_PORT_B_TRIS:
+      attributes:
+        id: SYS_PORT_B_TRIS
+        label: TRISBCLR Value
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: '33792'
+          type: Dynamic
+        type: Values
+      type: Hex
+    BSP_PIN_21_DIR:
+      attributes:
+        id: BSP_PIN_21_DIR
+        label: Direction
+      children:
+      - children:
+        - attributes:
+            value: Out
+          type: User
+        type: Values
+      type: String
+    SYS_PORT_B_LAT:
+      attributes:
+        id: SYS_PORT_B_LAT
+        label: LATB Value
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: '33792'
+          type: Dynamic
+        type: Values
+      type: Hex
+    BSP_PIN_21_LAT:
+      attributes:
+        id: BSP_PIN_21_LAT
+        label: Initial Latch Value
+      children:
+      - children:
+        - attributes:
+            value: High
+          type: User
+        type: Values
+      type: String
+    EVIC_32_PRIVALUE:
+      attributes:
+        id: EVIC_32_PRIVALUE
+        label: EVIC_32_PRIVALUE
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: '4'
+          type: Dynamic
+        type: Values
+      type: Hex
+    EVIC_32_PRIORITY:
+      attributes:
+        id: EVIC_32_PRIORITY
+        label: Priority
+      children:
+      - children:
+        - attributes:
+            value: '1'
+          type: User
+        type: Values
+      type: Combo
+    USE_PPS_INPUT_1:
+      attributes:
+        id: USE_PPS_INPUT_1
+        label: USE PPS Input1
+      children:
+      - children:
+        - attributes:
+            value: 'true'
+          type: User
+        type: Values
+      type: Boolean
+    SYS_PORT_PPS_INPUT_PIN_1:
+      attributes:
+        id: SYS_PORT_PPS_INPUT_PIN_1
+        label: Pin
+      children:
+      - children:
+        - attributes:
+            id: visible
+          children:
+          - type: Value
+            value: 'true'
+          type: Boolean
+        type: Attributes
+      - children:
+        - attributes:
+            value: '6'
+          type: User
+        type: Values
+      type: KeyValueSet
+    SYS_PORT_PPS_INPUT_FUNCTION_1:
+      attributes:
+        id: SYS_PORT_PPS_INPUT_FUNCTION_1
+        label: Function
+      children:
+      - children:
+        - attributes:
+            id: visible
+          children:
+          - type: Value
+            value: 'true'
+          type: Boolean
+        type: Attributes
+      - children:
+        - attributes:
+            value: INT4
+          type: User
+        type: Values
+      type: Combo
+    EVIC_31_PRIVALUE:
+      attributes:
+        id: EVIC_31_PRIVALUE
+        label: EVIC_31_PRIVALUE
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: '134217728'
+          type: Dynamic
+        type: Values
+      type: Hex
+    EVIC_31_PRIORITY:
+      attributes:
+        id: EVIC_31_PRIORITY
+        label: Priority
+      children:
+      - children:
+        - attributes:
+            value: '2'
+          type: User
+        type: Values
+      type: Combo
+    EXTERNAL_4_INTERRUPT_ENABLE_UPDATE:
+      attributes:
+        id: EXTERNAL_4_INTERRUPT_ENABLE_UPDATE
+        label: EXTERNAL_4_INTERRUPT_ENABLE_UPDATE
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: 'false'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    EXTERNAL_4_EXTERNAL_INTERRUPT_UPDATE:
+      attributes:
+        id: EXTERNAL_4_EXTERNAL_INTERRUPT_UPDATE
+        label: EXTERNAL_4_EXTERNAL_INTERRUPT_UPDATE
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: 'true'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    EVIC_19_HANDLER_LOCK:
+      attributes:
+        id: EVIC_19_HANDLER_LOCK
+        label: EVIC_19_HANDLER_LOCK
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: 'true'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    EVIC_19_INTERRUPT_HANDLER:
+      attributes:
+        id: EVIC_19_INTERRUPT_HANDLER
+        label: EVIC_19_INTERRUPT_HANDLER
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: EXTERNAL_4_InterruptHandler
+          type: Dynamic
+        type: Values
+      type: String
+    EVIC_19_ENABLE:
+      attributes:
+        id: EVIC_19_ENABLE
+        label: Enable Ext INT 4 Interrupt
+      children:
+      - children:
+        - attributes:
+            value: 'true'
+          type: User
+        type: Values
+      type: Boolean
+    CONFIG_POSCMOD:
+      attributes:
+        id: CONFIG_POSCMOD
+        label: Primary Oscillator Configuration bits (POSCMOD)
+      children:
+      - children:
+        - attributes:
+            value: HS
+          type: User
+        type: Values
+      type: Combo
+    CONFIG_FNOSC:
+      attributes:
+        id: CONFIG_FNOSC
+        label: Oscillator Selection bits (FNOSC)
+      children:
+      - children:
+        - attributes:
+            value: PRIPLL
+          type: User
+        type: Values
+      type: Combo
+    EVIC_19_PRIVALUE:
+      attributes:
+        id: EVIC_19_PRIVALUE
+        label: EVIC_19_PRIVALUE
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: '201326592'
+          type: Dynamic
+        type: Values
+      type: Hex
+    EVIC_19_PRIORITY:
+      attributes:
+        id: EVIC_19_PRIORITY
+        label: Priority
+      children:
+      - children:
+        - attributes:
+            value: '3'
+          type: User
+        type: Values
+      type: Combo
+    BSP_PIN_26_DIR:
+      attributes:
+        id: BSP_PIN_26_DIR
+        label: Direction
+      children:
+      - children:
+        - attributes:
+            value: Out
+          type: User
+        type: Values
+      type: String
+    BSP_PIN_26_LAT:
+      attributes:
+        id: BSP_PIN_26_LAT
+        label: Initial Latch Value
+      children:
+      - children:
+        - attributes:
+            value: High
+          type: User
+        type: Values
+      type: String
+    BSP_PIN_7_MODE:
+      attributes:
+        id: BSP_PIN_7_MODE
+        label: Mode
+      children:
+      - children:
+        - attributes:
+            value: DIGITAL
+          type: User
+        type: Values
+      type: String
+    BSP_PIN_7_FUNCTION_TYPE:
+      attributes:
+        id: BSP_PIN_7_FUNCTION_TYPE
+        label: Type
+      children:
+      - children:
+        - attributes:
+            value: U1TX
+          type: User
+        type: Values
+      type: String
+    BSP_PIN_7_FUNCTION_NAME:
+      attributes:
+        id: BSP_PIN_7_FUNCTION_NAME
+        label: Name
+      children:
+      - children:
+        - attributes:
+            value: UART1_RB3_TX
+          type: User
+        type: Values
+      type: String
+    USE_PPS_INPUT_2:
+      attributes:
+        id: USE_PPS_INPUT_2
+        label: USE PPS Input2
+      children:
+      - children:
+        - attributes:
+            value: 'true'
+          type: User
+        type: Values
+      type: Boolean
+    SYS_PORT_PPS_INPUT_PIN_2:
+      attributes:
+        id: SYS_PORT_PPS_INPUT_PIN_2
+        label: Pin
+      children:
+      - children:
+        - attributes:
+            id: visible
+          children:
+          - type: Value
+            value: 'true'
+          type: Boolean
+        type: Attributes
+      - children:
+        - attributes:
+            value: '10'
+          type: User
+        type: Values
+      type: KeyValueSet
+    SYS_PORT_PPS_INPUT_FUNCTION_2:
+      attributes:
+        id: SYS_PORT_PPS_INPUT_FUNCTION_2
+        label: Function
+      children:
+      - children:
+        - attributes:
+            id: visible
+          children:
+          - type: Value
+            value: 'true'
+          type: Boolean
+        type: Attributes
+      - children:
+        - attributes:
+            value: U1RX
+          type: User
+        type: Values
+      type: Combo
+    BSP_PIN_24_MODE:
+      attributes:
+        id: BSP_PIN_24_MODE
+        label: Mode
+      children:
+      - children:
+        - attributes:
+            value: DIGITAL
+          type: User
+        type: Values
+      type: String
+    BSP_PIN_24_FUNCTION_TYPE:
+      attributes:
+        id: BSP_PIN_24_FUNCTION_TYPE
+        label: Type
+      children:
+      - children:
+        - attributes:
+            value: U1RX
+          type: User
+        type: Values
+      type: String
+    BSP_PIN_24_FUNCTION_NAME:
+      attributes:
+        id: BSP_PIN_24_FUNCTION_NAME
+        label: Name
+      children:
+      - children:
+        - attributes:
+            value: UART1_RB13_RX
+          type: User
+        type: Values
+      type: String
+    BSP_PIN_4_MODE:
+      attributes:
+        id: BSP_PIN_4_MODE
+        label: Mode
+      children:
+      - children:
+        - attributes:
+            value: DIGITAL
+          type: User
+        type: Values
+      type: String
+    BSP_PIN_6_MODE:
+      attributes:
+        id: BSP_PIN_6_MODE
+        label: Mode
+      children:
+      - children:
+        - attributes:
+            value: DIGITAL
+          type: User
+        type: Values
+      type: String
+    CORE_TIMER_INTERRUPT_ENABLE_UPDATE:
+      attributes:
+        id: CORE_TIMER_INTERRUPT_ENABLE_UPDATE
+        label: CORE_TIMER_INTERRUPT_ENABLE_UPDATE
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: 'true'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    EVIC_0_ENABLE:
+      attributes:
+        id: EVIC_0_ENABLE
+        label: Enable Core Timer Interrupt
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: 'false'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    CORE_TIMER_INTERRUPT_ENABLE:
+      attributes:
+        id: CORE_TIMER_INTERRUPT_ENABLE
+        label: Vector Peripheral Enable
+      children:
+      - children:
+        - attributes:
+            id: core_timer
+            value: 'false'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    EVIC_0_HANDLER_LOCK:
+      attributes:
+        id: EVIC_0_HANDLER_LOCK
+        label: EVIC_0_HANDLER_LOCK
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: 'false'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    CORE_TIMER_INTERRUPT_HANDLER_LOCK:
+      attributes:
+        id: CORE_TIMER_INTERRUPT_HANDLER_LOCK
+        label: Vector Peripheral Handler Lock
+      children:
+      - children:
+        - attributes:
+            id: core_timer
+            value: 'false'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    EVIC_0_INTERRUPT_HANDLER:
+      attributes:
+        id: EVIC_0_INTERRUPT_HANDLER
+        label: EVIC_0_INTERRUPT_HANDLER
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: CORE_TIMER_Handler
+          type: Dynamic
+        type: Values
+      type: String
+    CORE_TIMER_INTERRUPT_HANDLER:
+      attributes:
+        id: CORE_TIMER_INTERRUPT_HANDLER
+        label: Vector Peripheral Handler
+      children:
+      - children:
+        - attributes:
+            id: core_timer
+            value: CORE_TIMER_Handler
+          type: Dynamic
+        type: Values
+      type: String
+  userData:
+    children:
+    - attributes:
+        canvasHeight: '0'
+        canvasWidth: '0'
+      type: GraphSettings
+    - children:
+      - attributes:
+          id: profile0
+          name: Main
+        type: Profile
+      type: PowerProfiles
+    type: UserData
