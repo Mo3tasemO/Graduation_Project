@@ -374,6 +374,83 @@ class AuthApi {
     body: preferences,
     authenticated: true,
   )) as Map<String, dynamic>;
+
+  static Future<Map<String, dynamic>> getCalibrationStatus() async =>
+      (await _request('GET', '/calibration/status', authenticated: true))
+          as Map<String, dynamic>;
+
+  static Future<Map<String, dynamic>> startCalibration({
+    String? deviceName,
+    String signalSource = 'headset',
+  }) async => (await _request(
+    'POST',
+    '/calibration/sessions',
+    body: {
+      'signal_source': signalSource,
+      'device_name': ?deviceName,
+    },
+    authenticated: true,
+  )) as Map<String, dynamic>;
+
+  static Future<Map<String, dynamic>> addCalibrationSample(
+    int sessionId,
+    String word,
+    List<List<int>> channels, {
+    int droppedFrames = 0,
+  }) async => (await _request(
+    'POST',
+    '/calibration/sessions/$sessionId/samples',
+    body: {
+      'word': word,
+      'channels': channels,
+      'dropped_frames': droppedFrames,
+    },
+    authenticated: true,
+  )) as Map<String, dynamic>;
+
+  static Future<List<dynamic>> getEegSessions() async =>
+      (await _request('GET', '/eeg/sessions', authenticated: true))
+          as List<dynamic>;
+
+  static Future<void> saveEegSession(Map<String, dynamic> session) async {
+    await _request(
+      'POST',
+      '/eeg/sessions',
+      body: session,
+      authenticated: true,
+    );
+  }
+
+  static Future<void> deleteEegSession(String id) async {
+    await _request(
+      'DELETE',
+      '/eeg/sessions/${Uri.encodeComponent(id)}',
+      authenticated: true,
+    );
+  }
+
+  static Future<void> clearEegSessions() async {
+    await _request('DELETE', '/eeg/sessions', authenticated: true);
+  }
+
+  /// Asks the AI model which word a recording means. Throws [AuthApiException]
+  /// with status 503 until the model is connected on the server.
+  static Future<Map<String, dynamic>> predictEeg(
+    List<List<double>> channels, {
+    int sampleRateHz = 250,
+  }) async => (await _request(
+    'POST',
+    '/eeg/predict',
+    body: {'sample_rate_hz': sampleRateHz, 'channels': channels},
+    authenticated: true,
+  )) as Map<String, dynamic>;
+
+  static Future<Map<String, dynamic>> completeCalibration(int sessionId) async =>
+      (await _request(
+        'POST',
+        '/calibration/sessions/$sessionId/complete',
+        authenticated: true,
+      )) as Map<String, dynamic>;
 }
 
 class AuthApiException implements Exception {

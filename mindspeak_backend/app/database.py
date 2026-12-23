@@ -47,6 +47,26 @@ def initialize_database(engine: Engine) -> None:
             if name not in existing_columns:
                 connection.exec_driver_sql(f"ALTER TABLE users ADD COLUMN {name} {sql_type}")
     _assign_user_codes(engine, existing_columns)
+    _add_calibration_columns(engine)
+
+
+def _add_calibration_columns(engine: Engine) -> None:
+    """Columns added to the calibration tables after they were first released."""
+    additions = {
+        "calibration_sessions": {
+            "signal_source": "VARCHAR(16) NOT NULL DEFAULT 'headset'",
+        },
+        "calibration_samples": {
+            "dropped_frames": "INTEGER NOT NULL DEFAULT 0",
+        },
+    }
+    inspector = inspect(engine)
+    with engine.begin() as connection:
+        for table, columns in additions.items():
+            existing = {column["name"] for column in inspector.get_columns(table)}
+            for name, sql_type in columns.items():
+                if name not in existing:
+                    connection.exec_driver_sql(f"ALTER TABLE {table} ADD COLUMN {name} {sql_type}")
 
 
 def _assign_user_codes(engine: Engine, existing_columns: set[str]) -> None:

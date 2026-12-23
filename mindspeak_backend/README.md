@@ -98,12 +98,75 @@ All auth paths below are prefixed by `/api/v1`.
 | `DELETE` | `/api/v1/home/history` | Clear only the signed-in user's history. |
 | `GET` | `/api/v1/home/preferences` | Get speech language/voice/rate/volume selections. |
 | `PUT` | `/api/v1/home/preferences` | Save the signed-in user's speech settings. |
+| `GET` | `/api/v1/calibration/status` | Whether the signed-in user has completed calibration, and any unfinished session. |
+| `POST` | `/api/v1/calibration/sessions` | Start a calibration session (cancels an unfinished one). |
+| `GET` | `/api/v1/calibration/sessions` | List the user's calibration sessions with progress. |
+| `GET` | `/api/v1/calibration/sessions/{session_id}` | One session's progress and the next word to record. |
+| `POST` | `/api/v1/calibration/sessions/{session_id}/samples` | Save one EEG sample for a word (re-sending a repetition replaces it). |
+| `GET` | `/api/v1/calibration/sessions/{session_id}/samples/{sample_id}` | Get a sample's raw channel data back. |
+| `POST` | `/api/v1/calibration/sessions/{session_id}/complete` | Finish the session once every sample is recorded. |
+| `POST` | `/api/v1/calibration/sessions/{session_id}/cancel` | Stop an unfinished session. |
+| `DELETE` | `/api/v1/calibration/sessions/{session_id}` | Delete a session and its samples. |
+| `GET` | `/api/v1/eeg/sessions` | The user's saved "speak with your mind" sessions, newest first (up to 100). |
+| `POST` | `/api/v1/eeg/sessions` | Save a session; saving the same `id` again updates it. |
+| `GET` | `/api/v1/eeg/sessions/{id}` | One saved session. |
+| `DELETE` | `/api/v1/eeg/sessions/{id}` | Delete one session. |
+| `DELETE` | `/api/v1/eeg/sessions` | Delete all of the user's sessions. |
+| `POST` | `/api/v1/eeg/predict` | Ask the AI model which word a recording means (503 until the model is connected). |
 
 Registration request example (this begins verification; it does not immediately create a user):
 
 ```json
 {"name":"Sara Ahmed Ali Hassan","email":"sara@example.com","password":"StrongPass1!"}
 ```
+
+## Calibration
+
+During calibration the user imagines each word while the app records EEG from the headset.
+Defaults match the headset firmware (ADS1299): 8 channels, 250 readings per second per channel,
+words `HELP`, `WATER`, `YES`, `NO`, `THANKS`, one sample per word. A session can set its own
+`words` (up to 20), `samples_per_word` (up to 10), `channel_count` and `sample_rate_hz`.
+
+Start a session (all fields are optional):
+
+```json
+{"device_name":"MindSpeak_Device","samples_per_word":1,"signal_source":"headset"}
+```
+
+`signal_source` is `headset` (default) for real EEG, or `simulated` for test data.
+Only a completed `headset` session makes `GET /calibration/status` report `calibrated: true`.
+The app only records while the headset is connected and sends `dropped_frames`
+(frames lost between headset and phone) with each sample.
+
+Each sample sends one list per channel of raw 24-bit signed counts (-8388608 to 8388607),
+0.5 to 10 seconds long (125 to 2500 readings at 250 Hz). Leave out `repetition` to record
+the next missing one. Shortened example:
+
+```json
+{"word":"HELP","channels":[[12, -40, 33], [8, 15, -2], [0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11], [12, 13, 14], [15, 16, 17]]}
+```
+
+Every session response includes `recorded_samples`, `total_samples` and `next_prompt`
+(the word and repetition to show next, or `null` when all are recorded). Samples are stored
+compactly as binary in the `calibration_samples` table and returned unchanged.
+
+## EEG sessions and the AI model
+
+The app's EEG screens (record, AI result, history) save each session with
+`POST /api/v1/eeg/sessions`, using the same JSON as the app's `EegSession.toJson()`:
+
+```json
+{"id":"1798065000000000","started_at":"2026-12-24T00:40:00Z","duration_ms":8250,
+ "word":"HELP","confidence":0.87,"signal":[0.125,-0.5,0.75],"is_demo":true}
+```
+
+`id` is chosen by the app; each user has their own ids. `signal` is the short copy used for the
+graph (at most 2000 numbers). `is_demo` marks results from the demo engine.
+
+`POST /api/v1/eeg/predict` takes `{"sample_rate_hz":250,"channels":[[...],[...]]}` and returns
+`{"word":"WATER","confidence":0.91}`. Until the AI model is connected it answers
+`503 {"detail":{"code":"model_not_connected"}}`, so the app never shows a made-up word as real.
+To connect the model, see `app/eeg_ai.py`.
 
 ## Run backend tests
 
