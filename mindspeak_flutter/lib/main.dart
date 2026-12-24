@@ -14,6 +14,7 @@ import 'design_tokens.dart';
 import 'home/home_screen.dart';
 import 'animated_waves.dart';
 import 'remember_session_prompt.dart';
+import 'server_settings.dart';
 import 'splash_screen.dart';
 
 final RouteObserver<PageRoute<dynamic>> _mindSpeakRouteObserver =
@@ -778,6 +779,23 @@ class WelcomeScreen extends StatelessWidget {
                       context,
                       'I already have an account · Log in',
                       'لدي حساب بالفعل · تسجيل الدخول',
+                    ),
+                  ),
+                ),
+                // Which backend the app uses; changeable without a new build.
+                ListenableBuilder(
+                  listenable: MindSpeakPreferences.instance,
+                  builder: (context, _) => TextButton.icon(
+                    key: const Key('welcome_server_address'),
+                    onPressed: () => showServerAddressDialog(context),
+                    icon: const Icon(Icons.dns_outlined, size: 16),
+                    label: Text(
+                      _tr(
+                        context,
+                        'Server: ${serverLabel(AuthApi.baseUrl)}',
+                        'الخادم: ${serverLabel(AuthApi.baseUrl)}',
+                      ),
+                      style: const TextStyle(fontSize: 12),
                     ),
                   ),
                 ),

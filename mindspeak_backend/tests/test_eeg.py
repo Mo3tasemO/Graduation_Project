@@ -192,3 +192,26 @@ def test_predict_reports_model_problems(tmp_path):
             response = client.post(f"{BASE}/predict", headers=user, json={"channels": [[0.1] * 250]})
             assert response.status_code == code
             assert response.json()["detail"]["code"] == "prediction_failed"
+
+
+def test_exact_json_the_app_sends_is_saved(tmp_path):
+    """Dart's EegSession.toJson(): ISO time with milliseconds and Z, 400 rounded points."""
+    settings, client = make_client(tmp_path)
+    with client:
+        user = create_user(client, settings, "app@example.com")
+        payload = {
+            "id": "1798066514301123",
+            "started_at": "2026-12-23T22:55:14.301Z",
+            "duration_ms": 8120,
+            "word": "THANKS",
+            "confidence": 0.8734216,
+            "signal": [round((i % 37) / 10 - 1.8, 3) for i in range(400)],
+            "is_demo": True,
+        }
+        response = client.post(f"{BASE}/sessions", headers=user, json=payload)
+        assert response.status_code == 201, response.text
+        back = client.get(f"{BASE}/sessions", headers=user).json()[0]
+        assert back["id"] == payload["id"]
+        assert back["started_at"] == "2026-12-23T22:55:14.301000Z"
+        assert back["signal"] == payload["signal"]
+        assert back["confidence"] == payload["confidence"]
