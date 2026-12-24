@@ -283,6 +283,10 @@ class FlutterBlueHeadsetGateway
     }
     final devices = _foundDevices.values.toList()
       ..sort((a, b) {
+        // The MindSpeak headset first, then other named devices.
+        final aOurs = a.name.toLowerCase().contains('mindspeak');
+        final bOurs = b.name.toLowerCase().contains('mindspeak');
+        if (aOurs != bOurs) return aOurs ? -1 : 1;
         final aUnnamed = a.name.startsWith('Unnamed');
         final bUnnamed = b.name.startsWith('Unnamed');
         if (aUnnamed != bUnnamed) return aUnnamed ? 1 : -1;
@@ -358,12 +362,31 @@ class FlutterBlueHeadsetGateway
       }
       if (!device.isConnected) throw StateError('BLE link was not confirmed.');
 
+      // Only the MindSpeak headset streams EEG over the Nordic UART Service.
+      // Any other BLE device (a phone, a watch...) is disconnected again.
+      final services = await device.discoverServices();
+      if (!services.any((service) => service.uuid == _nusService)) {
+        _hasBeenConnected = false;
+        await _connectionSubscription?.cancel();
+        _connectionSubscription = null;
+        try {
+          await device.disconnect();
+        } catch (_) {}
+        _update(
+          status: HeadsetConnectionStatus.connectionFailed,
+          batteryLevel: null,
+          message:
+              '${_displayNameFor(device.remoteId.str)} is not a MindSpeak headset. Choose MindSpeak_Device.',
+        );
+        return;
+      }
+
       _hasBeenConnected = true;
       _update(
         status: HeadsetConnectionStatus.connected,
         message: 'Connected to ${_displayNameFor(device.remoteId.str)}.',
       );
-      await _readBattery(device);
+      await _readBattery(device, services);
     } catch (_) {
       if (_snapshot.status != HeadsetConnectionStatus.connectionLost) {
         _update(
@@ -392,9 +415,11 @@ class FlutterBlueHeadsetGateway
     );
   }
 
-  Future<void> _readBattery(BluetoothDevice device) async {
+  Future<void> _readBattery(
+    BluetoothDevice device,
+    List<BluetoothService> services,
+  ) async {
     try {
-      final services = await device.discoverServices();
       if (!device.isConnected) {
         _update(batteryLevel: null);
         return;

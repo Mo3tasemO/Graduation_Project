@@ -10,6 +10,7 @@ import '../auth_api.dart';
 import '../biometric_service.dart';
 import '../design_tokens.dart';
 import '../bluetooth/headset_bluetooth.dart';
+import '../server_settings.dart';
 import 'home_repository.dart';
 import 'speech_controller.dart';
 
@@ -73,7 +74,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
         _avatarData = profile['avatar_data']?.toString();
       });
     } catch (error) {
-      if (mounted) setState(() => _error = _friendly(error));
+      if (mounted) {
+        setState(
+          () => _error = error is AuthApiException
+              ? error.message
+              : _t(
+                  context,
+                  'Your profile could not be loaded. Check the connection and the server address, then try again.',
+                  'تعذّر تحميل ملفك الشخصي. تأكد من الاتصال وعنوان الخادم ثم حاول مرة أخرى.',
+                ),
+        );
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -595,6 +606,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                   ],
                 ),
+              ),
+            ),
+            const SizedBox(height: 18),
+            _SectionTitle(_t(context, 'Server', 'الخادم')),
+            Card(
+              color: palette.surface,
+              child: ListTile(
+                key: const Key('settings_server_address'),
+                leading: const Icon(Icons.dns_outlined, color: blue),
+                title: Text(_t(context, 'Server address', 'عنوان الخادم')),
+                subtitle: Text(
+                  serverLabel(AuthApi.baseUrl),
+                  textDirection: TextDirection.ltr,
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () async {
+                  await showServerAddressDialog(context);
+                  if (mounted) setState(() {});
+                },
               ),
             ),
             const SizedBox(height: 18),

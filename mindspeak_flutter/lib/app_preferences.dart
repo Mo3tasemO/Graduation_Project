@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'auth_api.dart';
+
 class MindSpeakPreferences extends ChangeNotifier {
   MindSpeakPreferences._();
 
@@ -22,12 +24,17 @@ class MindSpeakPreferences extends ChangeNotifier {
   bool sessionStored = false;
   bool ready = false;
 
+  /// The server address the user chose, or null for the built-in one.
+  String? serverAddress;
+
   Future<void> load() async {
     final store = _store;
     final theme = await store?.getString('mindspeak.theme');
     final language = await store?.getString('mindspeak.language');
     biometricsEnabled = await store?.getBool('mindspeak.biometrics') ?? false;
     sessionStored = await store?.getBool('mindspeak.session_stored') ?? false;
+    serverAddress = await store?.getString('mindspeak.server_url');
+    AuthApi.useServer(serverAddress);
     themeMode = theme == 'dark' ? ThemeMode.dark : ThemeMode.light;
     // English and Arabic are the two spoken languages already documented by
     // this project. UI strings use the same locale preference.
@@ -51,6 +58,19 @@ class MindSpeakPreferences extends ChangeNotifier {
   Future<void> setBiometrics(bool enabled) async {
     biometricsEnabled = enabled;
     await _store?.setBool('mindspeak.biometrics', enabled);
+    notifyListeners();
+  }
+
+  /// Saves the server to use ([AuthApi.normalizeServerAddress] output), or
+  /// null to go back to the built-in address.
+  Future<void> setServerAddress(String? apiUrl) async {
+    serverAddress = apiUrl;
+    AuthApi.useServer(apiUrl);
+    if (apiUrl == null) {
+      await _store?.remove('mindspeak.server_url');
+    } else {
+      await _store?.setString('mindspeak.server_url', apiUrl);
+    }
     notifyListeners();
   }
 

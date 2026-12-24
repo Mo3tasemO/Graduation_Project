@@ -2,6 +2,6 @@
 # They are not part of the project and must not be pushed (the APK is 100+ MB).
 /_*
 
-# Made by _build_phone_app.bat for each phone build: lets the release app use plain
-# http:// to this computer's address only. Machine-specific, so not pushed.
+# Made by _build_phone_app.bat for each phone build: lets the release app reach the
+# laptop backend over plain http://. Generated locally, so not pushed.
 /mindspeak_flutter/android/app/src/release/

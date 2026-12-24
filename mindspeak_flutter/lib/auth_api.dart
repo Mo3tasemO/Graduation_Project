@@ -6,14 +6,79 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'app_preferences.dart';
 
 /// Small client for the independent MindSpeak API.
-/// Override the base URL with --dart-define when using a device/emulator.
+/// The built-in server address comes from --dart-define=MINDSPEAK_API_URL; the
+/// user can replace it in the app (Welcome screen or Settings) without a rebuild.
 class AuthApi {
   AuthApi._();
 
-  static const String _baseUrl = String.fromEnvironment(
+  static const String defaultBaseUrl = String.fromEnvironment(
     'MINDSPEAK_API_URL',
     defaultValue: 'http://127.0.0.1:8001/api/v1',
   );
+  static String? _customBaseUrl;
+
+  /// The server the app talks to now.
+  static String get baseUrl => _customBaseUrl ?? defaultBaseUrl;
+  static String get _baseUrl => baseUrl;
+
+  /// True when the user chose a server instead of the built-in one.
+  static bool get usesCustomServer => _customBaseUrl != null;
+
+  /// Switches to [apiUrl] (as returned by [normalizeServerAddress]), or back to
+  /// the built-in server when null.
+  static void useServer(String? apiUrl) => _customBaseUrl = apiUrl;
+
+  /// Turns what the user typed into a full API address, or null if it is not one.
+  ///
+  /// "10.26.166.68" or "10.26.166.68:8001" becomes http://10.26.166.68:8001/api/v1;
+  /// a name such as "mindspeak.onrender.com" becomes https://mindspeak.onrender.com/api/v1.
+  static String? normalizeServerAddress(String input) {
+    var text = input.trim();
+    if (text.isEmpty || text.contains(' ')) return null;
+    final hasScheme = text.contains('://');
+    if (!hasScheme) {
+      final host = text.split('/').first.split(':').first;
+      final local = host == 'localhost' ||
+          RegExp(r'^\d{1,3}(\.\d{1,3}){3}$').hasMatch(host);
+      text = '${local ? 'http' : 'https'}://$text';
+    }
+    final uri = Uri.tryParse(text);
+    if (uri == null ||
+        uri.host.isEmpty ||
+        (uri.scheme != 'http' && uri.scheme != 'https')) {
+      return null;
+    }
+    final isIp = RegExp(r'^\d{1,3}(\.\d{1,3}){3}$').hasMatch(uri.host) ||
+        uri.host == 'localhost';
+    final port = uri.hasPort ? uri.port : (isIp ? 8001 : null);
+    var path = uri.path.replaceAll(RegExp(r'/+$'), '');
+    if (path.isEmpty) path = '/api/v1';
+    return Uri(
+      scheme: uri.scheme,
+      host: uri.host,
+      port: port,
+      path: path,
+    ).toString();
+  }
+
+  /// Checks that a MindSpeak server answers at [apiUrl] (its /health page).
+  static Future<bool> checkServer(String apiUrl) async {
+    final api = Uri.parse(apiUrl);
+    final root = api.path.endsWith('/api/v1')
+        ? api.path.substring(0, api.path.length - '/api/v1'.length)
+        : api.path;
+    final health = api.replace(path: '$root/health');
+    try {
+      final response = await http
+          .get(health)
+          .timeout(const Duration(seconds: 5));
+      if (response.statusCode != 200) return false;
+      final body = jsonDecode(response.body);
+      return body is Map && body['status'] == 'ok';
+    } catch (_) {
+      return false;
+    }
+  }
   static String? _accessToken;
   static const _storage = FlutterSecureStorage();
   static const _tokenKey = 'mindspeak_access_token';
